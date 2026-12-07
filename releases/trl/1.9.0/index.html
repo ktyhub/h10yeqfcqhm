@@ -1,0 +1,496 @@
+<!DOCTYPE html><html lang="en" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.9.0 — STAGS NextStack</title><meta name="description" content="Long-standing request finally landed. GRPO and RLOO rely on RepeatSampler to repeat each prompt num_generations times and group them across processes — but samplers can't attach to iterable datasets (no length, no…"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking changes, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/releases/trl/1.9.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/trl/1.9.0/"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/trl/trl_v1.9.0"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/trl/1.9.0/"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.9.0 — STAGS NextStack"><meta property="og:description" content="Long-standing request finally landed. GRPO and RLOO rely on RepeatSampler to repeat each prompt num_generations times and group them across processes — but samplers can't attach to iterable datasets (no length, no…"><meta property="og:url" content="https://www.stags.cn/releases/trl/1.9.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"en","description":"STAGS indexes release notes from infrastructure and AI projects — breaking changes, deprecations and migrations — in one English-first feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/releases/trl/1.9.0/#article","headline":"trl v1.9.0 release notes","datePublished":"2026-07-21","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Skip to content</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/" class="brand" aria-label="STAGS NextStack — Open-source release intelligence"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/releases">Releases</a><a href="/projects">Projects</a><a href="/topics">Topics</a><a href="/compare">Compare</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/releases" class="navmenu-item">Releases</a><a href="/projects" class="navmenu-item">Projects</a><a href="/topics" class="navmenu-item">Topics</a><a href="/compare" class="navmenu-item">Compare</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Search releases"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">EN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/trl/1.9.0/" hreflang="en" lang="en" aria-current="true" data-on="true"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.9.0" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/trl/1.9.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/trl/1.9.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/trl/1.9.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/trl/1.9.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/trl/1.9.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/trl/1.9.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/trl/1.9.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/trl/1.9.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/trl/1.9.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/trl/1.9.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/trl/1.9.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/trl/1.9.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/trl/1.9.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/trl/1.9.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/trl/1.9.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/trl/1.9.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/trl/1.9.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/trl/1.9.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/trl/1.9.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/trl/1.9.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/trl/1.9.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/trl/1.9.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/trl/1.9.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/trl/1.9.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/trl/1.9.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/trl/1.9.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/trl/1.9.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/trl/1.9.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/trl/1.9.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/trl/1.9.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/trl/1.9.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/trl/1.9.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/trl/1.9.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/">Home</a> <span class="sep">/</span> <a href="/releases">Releases</a> <span class="sep">/</span> <a href="/releases/trl">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.9.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>2941 words · 14 min read</span>  <span class="by-mode mode-mirror">Verbatim mirror</span> </div> <div class="detail-meta"> <span class="chip chip--minor">minor</span> <span><span class="k">Published</span>Jul 21, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span class="k">Source</span>huggingface/trl </a>   <span class="sep" aria-hidden="true"></span> <a href="/zh/release_note/trl/trl_v1.9.0"> Chinese translation </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/releases/trl/1.9.0/">Copy link</button> </div> </header> <div class="article-body">     <figure data-strength="strong" aria-labelledby="map-h" class="diagram"> <span id="change-architecture" class="anchor-keep" aria-hidden="true"></span> <h2 id="map-h">Change architecture</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：trl v1.9.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">trl v1.9.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Config entri</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GRPOConfi</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">optional</text>
+<text x="340.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">required for i</text>
+<text x="340.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6351</text>
+<rect x="368.8" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="70" r="5" fill="var(--live)"></circle>
+<text x="382.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AsyncGRPO</text>
+<text x="382.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">token mode onl</text>
+<text x="527.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">opt-in 'messag</text>
+<text x="527.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6250</text>
+<rect x="555.6" y="54" width="174.8" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="70" r="5" fill="var(--amber)"></circle>
+<text x="569.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Distillat</text>
+<text x="569.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">on/off-policy </text>
+<text x="714.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="569.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">deprecated and</text>
+<text x="714.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6458, #6460</text>
+<rect x="742.4" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="899.2" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="756.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Distillat</text>
+<text x="756.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">messages-forma</text>
+<text x="901.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="756.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">accepts prompt</text>
+<text x="901.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6461, #6474</text>
+<rect x="929.2" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--accent)"></circle>
+<text x="943.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GKD paper</text>
+<text x="943.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">DistillationTr</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="943.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">points at GKDT</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6459</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Training flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="255.8" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GRPO/RLOO</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">sampler silent</text>
+<text x="257.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">repeat_iterabl</text>
+<text x="257.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6351</text>
+<rect x="285.8" y="186" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="359.6" cy="202" r="5" fill="var(--live)"></circle>
+<text x="299.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Environme</text>
+<text x="299.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">train_dataset </text>
+<text x="361.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="299.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">train_dataset </text>
+<text x="361.6" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6349</text>
+<rect x="389.6" y="186" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"></circle>
+<text x="403.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AsyncGRPO</text>
+<text x="403.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">token-level ro</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="403.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">message mode w</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6250</text>
+<rect x="493.3" y="186" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="567.1" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AsyncGRPO</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">built from rol</text>
+<text x="569.1" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">built from con</text>
+<text x="569.1" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6269</text>
+<rect x="597.1" y="186" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="670.9" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="611.1" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Distillat</text>
+<text x="611.1" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">monolithic exp</text>
+<text x="672.9" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="611.1" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">refactored: Se</text>
+<text x="672.9" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6454, #6453, #6455, #6456, #6460</text>
+<rect x="700.9" y="186" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="714.9" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Distillat</text>
+<text x="714.9" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">num_items_in_b</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="714.9" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">counts generat</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6478</text>
+<rect x="804.7" y="186" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="878.4" cy="202" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">token_bud</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">defaulted to g</text>
+<text x="880.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">waits for /hea</text>
+<text x="880.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6269</text>
+<rect x="908.4" y="186" width="91.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="922.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GRPOTrain</text>
+<text x="922.4" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1012.2" y="186" width="91.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="1026.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AsyncGRPO</text>
+<text x="1026.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="268.8" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">RepeatSam</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">RepeatSampler </text>
+<text x="270.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">new repeat_ite</text>
+<text x="270.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6351</text>
+<rect x="298.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"></circle>
+<text x="312.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VLLMClien</text>
+<text x="312.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">HTTP calls sca</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">dedicated stat</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6269</text>
+<rect x="415.5" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="502.2" cy="334" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">WeightTra</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="504.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">new injectable</text>
+<text x="504.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6269</text>
+<rect x="532.2" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="546.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">IW-OPD di</text>
+<text x="546.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">importance-wei</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6191</text>
+<rect x="649.0" y="318" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="735.8" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Teacher v</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">tokenizer iden</text>
+<text x="737.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">vocab size val</text>
+<text x="737.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6457</text>
+<rect x="765.8" y="318" width="104.8" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="334" r="5" fill="var(--amber)"></circle>
+<text x="779.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Generaliz</text>
+<text x="779.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">supported top-</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="779.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">top-k support </text>
+<text x="854.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6456</text>
+<rect x="882.5" y="318" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Rollout w</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="318" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="1013.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Scoring b</text>
+<text x="1013.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Dataset hand</text>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="338.8" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Iterable/</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">not supported </text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">supported via </text>
+<text x="340.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6351</text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="525.6" cy="466" r="5" fill="var(--live)"></circle>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cached vL</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">cached when us</text>
+<text x="527.6" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6191</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="712.4" cy="466" r="5" fill="var(--accent)"></circle>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Multi-env</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">required promp</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">can be environ</text>
+<text x="714.4" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6349</text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">trl-lib/D</text>
+<text x="756.4" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">train_dat</text>
+<text x="943.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A substantial async-RL and distillation upgrade: iterable-dataset support fixes silent advantage corruption, environment-owned data removes dummy-dataset boilerplate, message-level rollouts and a decoupled VLLMClient harden AsyncGRPO, while the DistillationTrainer refactor trades breaking loss-value changes for future stability.</text>
+</svg></div> <figcaption>Drawn by STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1 id="trl-v190">trl v1.9.0</h1>
+
+<h2 id="features">Features</h2>
+<h3 id="iterable--streaming-datasets-in-grpo-and-rloo">Iterable / streaming datasets in GRPO and RLOO</h3>
+<p>Long-standing request finally landed. GRPO and RLOO rely on <code>RepeatSampler</code> to repeat each prompt <code>num_generations</code> times and group them across processes — but samplers can’t attach to iterable datasets (no length, no indexing), and the old behavior silently bypassed the sampler, quietly corrupting advantage computation.</p>
+<p>A new <code>repeat_iterable_dataset</code> generator reproduces <code>RepeatSampler</code>’s exact ordering by transforming the stream itself instead of reordering indices. Trainers wrap iterable datasets via <code>IterableDataset.from_generator</code>, force <code>dispatch_batches=False</code>, and shard the stream per-process to preserve prompt groups after cross-process gathering.</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> datasets </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> load_dataset</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> trl </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> GRPOConfig, GRPOTrainer</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">dataset </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> load_dataset(</span><span style="color:#032563">"trl-lib/DeepMath-103K"</span><span style="color:#0E1116">, </span><span style="color:#702C00">split</span><span style="color:#A0111F">=</span><span style="color:#032563">"train"</span><span style="color:#0E1116">, </span><span style="color:#702C00">streaming</span><span style="color:#A0111F">=</span><span style="color:#023B95">True</span><span style="color:#0E1116">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">trainer </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> GRPOTrainer(</span></span>
+<span class="line"><span style="color:#702C00">    model</span><span style="color:#A0111F">=</span><span style="color:#032563">"Qwen/Qwen3-4B"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#702C00">    args</span><span style="color:#A0111F">=</span><span style="color:#0E1116">GRPOConfig(</span><span style="color:#702C00">max_steps</span><span style="color:#A0111F">=</span><span style="color:#023B95">1000</span><span style="color:#0E1116">),  </span><span style="color:#66707B"># required for iterable datasets</span></span>
+<span class="line"><span style="color:#702C00">    train_dataset</span><span style="color:#A0111F">=</span><span style="color:#0E1116">dataset,</span></span>
+<span class="line"><span style="color:#702C00">    reward_funcs</span><span style="color:#A0111F">=</span><span style="color:#0E1116">accuracy_reward,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+<p><code>max_steps</code> is required for iterable datasets (no length). A clear error also fires if <code>dispatch_batches=True</code> is combined with an iterable dataset.</p>
+<p>by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6351">https://github.com/huggingface/trl/pull/6351</a></p>
+<h3 id="environment-owned-datasets">Environment-owned datasets</h3>
+<p>When an <code>environment_factory</code> is provided, the environment can now own the data. <code>train_dataset</code> becomes optional: <code>reset()</code> returns the prompt. No more fabricating a dummy dataset just to drive the loop.</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">class</span><span style="color:#702C00"> WordleEnv</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#A0111F">    def</span><span style="color:#622CBC"> reset</span><span style="color:#0E1116">(self, </span><span style="color:#A0111F">**</span><span style="color:#0E1116">kwargs) -> </span><span style="color:#023B95">str</span><span style="color:#0E1116">:      </span><span style="color:#66707B"># returns the prompt</span></span>
+<span class="line"><span style="color:#023B95">        self</span><span style="color:#0E1116">._target </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> sample(words)</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#A0111F"> f</span><span style="color:#032563">"Guess a </span><span style="color:#A0111F">{</span><span style="color:#023B95">len</span><span style="color:#0E1116">(</span><span style="color:#023B95">self</span><span style="color:#0E1116">._target)</span><span style="color:#A0111F">}</span><span style="color:#032563">-letter word."</span></span>
+<span class="line"><span style="color:#A0111F">    def</span><span style="color:#622CBC"> get_reward</span><span style="color:#0E1116">(self) -> </span><span style="color:#023B95">float</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#023B95"> 1.0</span><span style="color:#A0111F"> if</span><span style="color:#023B95"> self</span><span style="color:#0E1116">._solved </span><span style="color:#A0111F">else</span><span style="color:#023B95"> 0.0</span></span>
+<span class="line"><span style="color:#A0111F">    def</span><span style="color:#622CBC"> guess</span><span style="color:#0E1116">(self, word: </span><span style="color:#023B95">str</span><span style="color:#0E1116">) -> </span><span style="color:#023B95">str</span><span style="color:#0E1116">:     </span><span style="color:#66707B"># exposed tool</span></span>
+<span class="line"><span style="color:#023B95">        self</span><span style="color:#0E1116">._solved </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> word </span><span style="color:#A0111F">==</span><span style="color:#023B95"> self</span><span style="color:#0E1116">._target</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> _feedback(word, </span><span style="color:#023B95">self</span><span style="color:#0E1116">._target)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">trainer </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> GRPOTrainer(</span></span>
+<span class="line"><span style="color:#702C00">    model</span><span style="color:#A0111F">=</span><span style="color:#032563">"Qwen/Qwen3-4B"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#702C00">    args</span><span style="color:#A0111F">=</span><span style="color:#0E1116">GRPOConfig(</span><span style="color:#702C00">max_steps</span><span style="color:#A0111F">=</span><span style="color:#023B95">1000</span><span style="color:#0E1116">),</span></span>
+<span class="line"><span style="color:#702C00">    environment_factory</span><span style="color:#A0111F">=</span><span style="color:#0E1116">WordleEnv,          </span><span style="color:#66707B"># no train_dataset needed</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+<p>Applies to both <code>GRPOTrainer</code> and <code>AsyncGRPOTrainer</code>. A provided <code>train_dataset</code> still works exactly as before; multi-environment routing datasets can now be <strong><code>environment</code>-only</strong> (no <code>prompt</code> column required).</p>
+<p>by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6349">https://github.com/huggingface/trl/pull/6349</a></p>
+<h3 id="message-level-rollouts-in-asyncgrpo">Message-level rollouts in AsyncGRPO</h3>
+<p>An opt-in way to build training rows from a multi-turn conversation. Message mode keeps the conversation as messages and <strong>re-tokenizes the whole thing each turn</strong>, then checks whether the fresh tokens still start with the tokens held so far. If yes → append the new part (same as token mode). If no → a rewrite happened → close the row and open a new one that matches what the model actually read.</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#0E1116">AsyncGRPOConfig(</span></span>
+<span class="line"><span style="color:#702C00">    rollout_protocol</span><span style="color:#A0111F">=</span><span style="color:#032563">"message"</span><span style="color:#0E1116">,   </span><span style="color:#66707B"># "token" (default) | "message"</span></span>
+<span class="line"><span style="color:#702C00">    fork_threshold_tokens</span><span style="color:#A0111F">=</span><span style="color:#023B95">1024</span><span style="color:#0E1116">,   </span><span style="color:#66707B"># message-mode only</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+<p>Per-turn drift is classified as <strong>CLEAN</strong> (append), <strong>REALIGN</strong> (last-answer tail wobble → overwrite same row), or <strong>FORK</strong> (real rewrite → new row). One advantage per conversation, stamped on every row it produced; under token-mean loss a fork is invisible. Sets up the plumbing for future tree-trajectory support — scoring is already branch-agnostic (groups by <code>rollout_id</code>).</p>
+<p>by @AmineDiro in <a href="https://github.com/huggingface/trl/pull/6250">https://github.com/huggingface/trl/pull/6250</a></p>
+<h3 id="asyncgrpo-vllmclient-and-decoupled-weight-sync">AsyncGRPO: <code>VLLMClient</code> and decoupled weight sync</h3>
+<p>A follow-up to v1.8’s rollout worker split. A small <code>VLLMClient</code> becomes the single place that speaks HTTP to the vLLM server (named methods for <code>wait_for_server_ready</code>, <code>get_max_model_len</code>, <code>pause</code>/<code>resume</code>, weight-update endpoints — stateless, so picklable). Generation deliberately stays on its own async <code>aiohttp</code> session in the rollout child.</p>
+<p>Weight sync is now built from config independent of <code>rollout_worker</code> (previously a custom rollout worker force-set it to <code>None</code>), and is injectable via a new <code>WeightTransferProtocol</code>. <code>token_budget</code> now waits for <code>/health</code> before defaulting to <code>get_max_model_len()</code>, so a slow-starting vLLM waits instead of failing the run.</p>
+<p>by @AmineDiro in <a href="https://github.com/huggingface/trl/pull/6269">https://github.com/huggingface/trl/pull/6269</a></p>
+<h3 id="distillationtrainer-refactor"><code>DistillationTrainer</code> refactor</h3>
+<p>A ~13-PR sweep that reshapes the experimental <code>DistillationTrainer</code> for future stability:</p>
+<ul>
+<li><strong>Extract <code>ServerDistillationTrainer</code></strong> for the teacher-server path (#6454)</li>
+<li><strong>Move IW-OPD</strong> to a dedicated experimental trainer (#6453)</li>
+<li><strong>Remove the local sparse top-1 loss path</strong> from the base trainer (#6455)</li>
+<li><strong>Remove top-k support</strong> from the base generalized JSD loss (#6456)</li>
+<li><strong>Validate the teacher by vocab size</strong> instead of tokenizer identity (#6457)</li>
+<li><strong>Deprecate &#x26; remove <code>lmbda</code></strong> on/off-policy mixing and the off-policy training branch (#6458, #6460); GKD paper reproduction now points at <code>GKDTrainer</code> (#6459)</li>
+<li><strong>Accept a <code>prompt</code> column</strong> alongside <code>messages</code> (#6461); <strong>deprecate messages-format datasets</strong> (#6474)</li>
+<li>⚠️ <strong>Fix <code>num_items_in_batch</code></strong> to count generated completion tokens — the loss denominator was wrong for on-policy training (counted dataset completions, not generated ones) and <strong>NaN’d on prompt-only datasets</strong>. This changes loss values for anyone on the old path (#6478)</li>
+<li>Preparatory pins on the objective and on/off-policy behavior end to end (#6450, #6451, #6452)</li>
+</ul>
+<p>All by @qgallouedec.</p>
+<h3 id="new-iw-opd-distillation-objective">New IW-OPD distillation objective</h3>
+<p>Importance-Weighted On-Policy Distillation lands as an optional objective on the experimental <code>DistillationTrainer</code> — detached IW-OPD advantages built from sampled-token teacher and rollout logprobs (with cached vLLM rollout logprobs when <code>use_vllm=True</code>).</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#0E1116">DistillationConfig(</span></span>
+<span class="line"><span style="color:#702C00">    distillation_objective</span><span style="color:#A0111F">=</span><span style="color:#032563">"iw_opd"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#702C00">    iw_opd_gamma</span><span style="color:#A0111F">=</span><span style="color:#023B95">1.0</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#702C00">    iw_opd_epsilon</span><span style="color:#A0111F">=</span><span style="color:#023B95">0.2</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#702C00">    lmbda</span><span style="color:#A0111F">=</span><span style="color:#023B95">1.0</span><span style="color:#0E1116">, </span><span style="color:#702C00">reverse_kl_top_1_mode</span><span style="color:#A0111F">=</span><span style="color:#032563">"sampled"</span><span style="color:#0E1116">,  </span><span style="color:#66707B"># required</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+<p>Now split into its own experimental trainer as part of the refactor above.</p>
+<p>by @kashif in <a href="https://github.com/huggingface/trl/pull/6191">https://github.com/huggingface/trl/pull/6191</a></p>
+<h3 id="log_multimodal-for-grpo--rloo"><code>log_multimodal</code> for GRPO / RLOO</h3>
+<p>New config toggle to control whether images from multimodal completions are logged to trackers. Also applied to experimental DPPO and GRPO-with-replay-buffer.</p>
+<p>by @apardyl in <a href="https://github.com/huggingface/trl/pull/5408">https://github.com/huggingface/trl/pull/5408</a> and by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6352">https://github.com/huggingface/trl/pull/6352</a></p>
+<h3 id="vllm-version-sweep">vLLM version sweep</h3>
+<ul>
+<li>Support vLLM 0.24.0 by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6355">https://github.com/huggingface/trl/pull/6355</a></li>
+<li>Support vLLM 0.25.0 and 0.25.1 by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6406">https://github.com/huggingface/trl/pull/6406</a></li>
+<li>Drop vLLM 0.16 by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6404">https://github.com/huggingface/trl/pull/6404</a></li>
+</ul>
+<h3 id="other">Other</h3>
+<ul>
+<li>Simplify KTO KL completion construction into a single batched map by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6335">https://github.com/huggingface/trl/pull/6335</a></li>
+<li>Add security policy to the repo by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6362">https://github.com/huggingface/trl/pull/6362</a></li>
+<li>Removed <code>generate_rollout_completions</code> by @sergiopaniego in <a href="https://github.com/huggingface/trl/pull/5870">https://github.com/huggingface/trl/pull/5870</a></li>
+<li>Set explicit neutral <code>top_p</code> in GKD on-policy generation by @sergiopaniego in <a href="https://github.com/huggingface/trl/pull/6337">https://github.com/huggingface/trl/pull/6337</a></li>
+<li>Support <code>DatasetDict</code> and <code>IterableDatasetDict</code> as <code>eval_dataset</code> in <code>evaluate</code> by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6326">https://github.com/huggingface/trl/pull/6326</a></li>
+<li>AsyncGRPO fork-independent epoch counting by @AmineDiro in <a href="https://github.com/huggingface/trl/pull/6385">https://github.com/huggingface/trl/pull/6385</a></li>
+<li>Align <code>AsyncGRPOTrainer</code> args handling with stable trainers by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6377">https://github.com/huggingface/trl/pull/6377</a></li>
+<li>Reject <code>auto_find_batch_size</code> in GRPO and RLOO by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6411">https://github.com/huggingface/trl/pull/6411</a></li>
+<li>Drop fully-masked examples after truncation in SFT by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6320">https://github.com/huggingface/trl/pull/6320</a></li>
+<li>Drop examples with no completion left after truncation in DPO and KTO by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6321">https://github.com/huggingface/trl/pull/6321</a></li>
+<li>Add <code>GMPOTrainer</code> to the telemetry allowlist by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6410">https://github.com/huggingface/trl/pull/6410</a></li>
+<li><code>[GRPO]</code> Treat explicit <code>max_tool_calling_iterations=0</code> as zero, not unlimited by @Strongich in <a href="https://github.com/huggingface/trl/pull/6423">https://github.com/huggingface/trl/pull/6423</a></li>
+<li>Add a tip to the Paper Index on reading papers with the <code>hf</code> CLI by @davanstrien in <a href="https://github.com/huggingface/trl/pull/6422">https://github.com/huggingface/trl/pull/6422</a></li>
+</ul>
+<h2 id="deprecations-and-removals">Deprecations and removals</h2>
+<ul>
+<li><strong>Remove the experimental DPPO trainer</strong> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6402">https://github.com/huggingface/trl/pull/6402</a></li>
+<li><strong>Deprecate <code>messages</code>-format datasets in <code>DistillationTrainer</code></strong> — use <code>prompt</code> column instead — by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6474">https://github.com/huggingface/trl/pull/6474</a></li>
+<li><strong>Deprecate <code>lmbda</code> on/off-policy mixing</strong> in <code>DistillationTrainer</code> — off-policy path fully removed by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6458">https://github.com/huggingface/trl/pull/6458</a> and <a href="https://github.com/huggingface/trl/pull/6460">https://github.com/huggingface/trl/pull/6460</a></li>
+</ul>
+<h2 id="fixes">Fixes</h2>
+<ul>
+<li><strong>Fix biased cross-rank aggregation of token-weighted metrics</strong> in GRPO / RLOO — mean-of-means was biased when per-rank token counts differ; now reduces numerator + count jointly for a true global mean. Also fixes <code>clip_ratio/low_min</code> / <code>high_max</code> to be per-completion instead of per-rank-batch-mean (DP-layout-independent). Logging-only, no loss change. By @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6380">https://github.com/huggingface/trl/pull/6380</a></li>
+<li><strong>Fix DPO/KTO <code>use_liger_kernel</code> under DeepSpeed ZeRO-3</strong> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6372">https://github.com/huggingface/trl/pull/6372</a></li>
+<li><strong>Force <code>use_reentrant=True</code> for PEFT + ZeRO-3 + gradient checkpointing</strong> across all trainers by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6356">https://github.com/huggingface/trl/pull/6356</a></li>
+<li><strong>Fix <code>precompute_ref_log_probs=True</code> with DeepSpeed in DPO and KTO</strong> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6403">https://github.com/huggingface/trl/pull/6403</a></li>
+<li><strong>Fix <code>cast_lm_head_to_fp32</code> under FSDP2 / DeepSpeed ZeRO-3</strong> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6330">https://github.com/huggingface/trl/pull/6330</a></li>
+<li><strong>Fix corrupted reasoning blocks in Qwen3-family training chat templates</strong> — the both-tags guard broke replay of self-generated thinking traces (SFT / distillation on model outputs); reverted to the original <code>&#x3C;/think></code>-only check. By @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6363">https://github.com/huggingface/trl/pull/6363</a></li>
+<li><strong>Fix EOS being masked when <code>pad_token_id == eos_token_id</code> in GKD and GOLD</strong> by @roycho96 in <a href="https://github.com/huggingface/trl/pull/6357">https://github.com/huggingface/trl/pull/6357</a></li>
+<li><strong>Fix GRPO truncated-completion loss normalization</strong> by @Functionhx in <a href="https://github.com/huggingface/trl/pull/6439">https://github.com/huggingface/trl/pull/6439</a></li>
+<li><strong>Fix <code>apply_chat_template</code> dropping leading tokens from <code>chosen</code></strong> when the prompt common prefix shrinks against <code>rejected</code> by @sohumt123 in <a href="https://github.com/huggingface/trl/pull/6433">https://github.com/huggingface/trl/pull/6433</a></li>
+<li>Fix crash when reward function is a <code>functools.partial</code> or callable instance by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6313">https://github.com/huggingface/trl/pull/6313</a></li>
+<li>Fix QLoRA + FSDP1 mixed-dtype crash in <code>prepare_peft_model</code> by @sergiopaniego in <a href="https://github.com/huggingface/trl/pull/6343">https://github.com/huggingface/trl/pull/6343</a></li>
+<li>Truncate GOLD on-policy prompts before generation, keeping the prompt end by @roycho96 in <a href="https://github.com/huggingface/trl/pull/6359">https://github.com/huggingface/trl/pull/6359</a></li>
+<li>Fix <code>FileNotFoundError</code> in DPO/KTO <code>precompute_ref_log_probs</code> by @Functionhx in <a href="https://github.com/huggingface/trl/pull/6348">https://github.com/huggingface/trl/pull/6348</a></li>
+<li>Fix <code>GeometricMixtureWrapper.generate()</code> crash after transformers’ MoE decode optimization change by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6413">https://github.com/huggingface/trl/pull/6413</a></li>
+<li>Fix GKD <code>vocab_size</code> check for multimodal model configs by @sergiopaniego in <a href="https://github.com/huggingface/trl/pull/6340">https://github.com/huggingface/trl/pull/6340</a></li>
+<li>Fix OpenEnv docker-image example bootstrap by @sergiopaniego in <a href="https://github.com/huggingface/trl/pull/6329">https://github.com/huggingface/trl/pull/6329</a></li>
+<li>Fix error type for <code>IterableDataset</code> in GRPO and RLOO by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6324">https://github.com/huggingface/trl/pull/6324</a></li>
+<li>Fix KTO evaluate crash on streaming datasets with unpaired-preference data by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6325">https://github.com/huggingface/trl/pull/6325</a></li>
+<li>Fix DPO/KTO evaluate crash with a dict <code>eval_dataset</code> and <code>precompute_ref_log_probs</code> by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6370">https://github.com/huggingface/trl/pull/6370</a></li>
+<li>Fix DPO/KTO double-preprocessing <code>eval_dataset</code> dict passed to <code>evaluate()</code> by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6434">https://github.com/huggingface/trl/pull/6434</a></li>
+<li>Raise when DPO/KTO cannot precompute correct reference log-probs at eval time by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6443">https://github.com/huggingface/trl/pull/6443</a></li>
+<li>Avoid in-place mutation of input prompts in GRPO and DPPO environment loops by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6364">https://github.com/huggingface/trl/pull/6364</a> and <a href="https://github.com/huggingface/trl/pull/6366">https://github.com/huggingface/trl/pull/6366</a></li>
+<li>Align KTO with DPO: drop <code>hasattr</code> guards on <code>lm_head.bias</code> in the Liger path by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6425">https://github.com/huggingface/trl/pull/6425</a></li>
+<li>Align KTO with DPO: fix <code>logits/chosen</code> and <code>logits/rejected</code> metrics by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6424">https://github.com/huggingface/trl/pull/6424</a></li>
+<li>Fix missing <code>eos_token_id</code> in non-vLLM on-policy GOLD test stubs by @kashif in <a href="https://github.com/huggingface/trl/pull/6394">https://github.com/huggingface/trl/pull/6394</a></li>
+<li>Fix <code>BEMACallback</code> <code>bias_power</code> docstring by @DaoyuanLi2816 in <a href="https://github.com/huggingface/trl/pull/6390">https://github.com/huggingface/trl/pull/6390</a></li>
+</ul>
+<h2 id="documentation-and-examples">Documentation and Examples</h2>
+<ul>
+<li>Document <code>max_steps</code> requirement for iterable datasets in GRPO and RLOO by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6432">https://github.com/huggingface/trl/pull/6432</a></li>
+<li>Align <code>AsyncGRPOConfig.max_completion_length</code> description with <code>GRPOConfig</code> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6374">https://github.com/huggingface/trl/pull/6374</a></li>
+<li>Align <code>AsyncGRPOTrainer.processing_class</code> docstring with <code>GRPOTrainer</code> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6375">https://github.com/huggingface/trl/pull/6375</a></li>
+<li>Align <code>AsyncGRPOTrainer</code> clip-ratio comment with <code>GRPOTrainer</code> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6376">https://github.com/huggingface/trl/pull/6376</a></li>
+<li>Fix formatting of error message for <code>loss_type</code> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6373">https://github.com/huggingface/trl/pull/6373</a></li>
+<li>Fix misleading name of <code>BEMACallback</code> <code>bias_power=0.0</code> test by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6464">https://github.com/huggingface/trl/pull/6464</a></li>
+</ul>
+<h2 id="ci">CI</h2>
+<ul>
+<li>Destroy vLLM colocate mode process group after each CI test by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6353">https://github.com/huggingface/trl/pull/6353</a></li>
+<li>Test KTO training on iterable datasets with the KL loss by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6338">https://github.com/huggingface/trl/pull/6338</a></li>
+<li>Test all supported <code>eval_dataset</code> input types in core trainer <code>init</code> / <code>evaluate()</code> tests by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6336">https://github.com/huggingface/trl/pull/6336</a> and <a href="https://github.com/huggingface/trl/pull/6371">https://github.com/huggingface/trl/pull/6371</a></li>
+<li>Add <code>eval_dataset</code> init tests for experimental GRPO / Online-DPO / SFT &#x26; distillation / preference / BCO+CPO+ORPO+PRM trainers by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6395">https://github.com/huggingface/trl/pull/6395</a>, <a href="https://github.com/huggingface/trl/pull/6396">https://github.com/huggingface/trl/pull/6396</a>, <a href="https://github.com/huggingface/trl/pull/6397">https://github.com/huggingface/trl/pull/6397</a>, <a href="https://github.com/huggingface/trl/pull/6398">https://github.com/huggingface/trl/pull/6398</a> and <a href="https://github.com/huggingface/trl/pull/6399">https://github.com/huggingface/trl/pull/6399</a></li>
+<li>Silence experimental <code>environment_factory</code> warning in GRPO tests by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6445">https://github.com/huggingface/trl/pull/6445</a></li>
+<li>Silence PEFT <code>ensure_weight_tying</code> warning on newer PEFT in GRPO tests / DPO+KTO liger tests by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6446">https://github.com/huggingface/trl/pull/6446</a> and <a href="https://github.com/huggingface/trl/pull/6463">https://github.com/huggingface/trl/pull/6463</a></li>
+<li>Ignore benign <code>bitsandbytes</code> <code>_check_is_size</code> <code>FutureWarning</code> in CI by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6448">https://github.com/huggingface/trl/pull/6448</a></li>
+<li>Ignore benign <code>IndexPutBackward0</code> warning from Liger SAPO loss by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6436">https://github.com/huggingface/trl/pull/6436</a></li>
+<li>Filter reworded <code>torch.jit.script_method</code> warning on Python 3.14 by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6465">https://github.com/huggingface/trl/pull/6465</a></li>
+<li>Filter triton <code>AnnAssign</code> <code>DeprecationWarning</code> on Python 3.14 by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6467">https://github.com/huggingface/trl/pull/6467</a></li>
+<li>Fix <code>create_reference_model</code> deprecation warning by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6418">https://github.com/huggingface/trl/pull/6418</a></li>
+<li>Fix uncaptured cross-architecture VLM warning in GOLD trainer CI tests by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6419">https://github.com/huggingface/trl/pull/6419</a></li>
+<li>Re-record the <code>dpo</code> invariant reference after #6321 by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6421">https://github.com/huggingface/trl/pull/6421</a></li>
+<li>Remove redundant <code>torch.tensor</code> re-wrapping of batch labels in KTO by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6431">https://github.com/huggingface/trl/pull/6431</a></li>
+<li>Bump the actions group across 1 directory with 10 updates by @dependabot[bot] in <a href="https://github.com/huggingface/trl/pull/6442">https://github.com/huggingface/trl/pull/6442</a></li>
+</ul>
+<h2 id="new-contributors">New Contributors</h2>
+<ul>
+<li>@Functionhx made their first contribution in <a href="https://github.com/huggingface/trl/pull/6348">https://github.com/huggingface/trl/pull/6348</a></li>
+<li>@sohumt123 made their first contribution in <a href="https://github.com/huggingface/trl/pull/6433">https://github.com/huggingface/trl/pull/6433</a></li>
+</ul>
+<h2 id="whats-changed">What’s Changed</h2>
+<ul>
+<li>⬆️ Bump dev version by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6347">https://github.com/huggingface/trl/pull/6347</a></li>
+<li>Fix FileNotFoundError in DPO/KTO precompute_ref_log_probs by @Functionhx in <a href="https://github.com/huggingface/trl/pull/6348">https://github.com/huggingface/trl/pull/6348</a></li>
+<li>Add <code>log_multimodal</code> param to GRPOConfig and RLOOConfig to control image logging by @apardyl in <a href="https://github.com/huggingface/trl/pull/5408">https://github.com/huggingface/trl/pull/5408</a></li>
+<li>Set explicit neutral top_p in GKD on-policy generation by @sergiopaniego in <a href="https://github.com/huggingface/trl/pull/6337">https://github.com/huggingface/trl/pull/6337</a></li>
+<li>Fix GKD vocab_size check for multimodal model configs by @sergiopaniego in <a href="https://github.com/huggingface/trl/pull/6340">https://github.com/huggingface/trl/pull/6340</a></li>
+<li>Fix OpenEnv docker-image example bootstrap by @sergiopaniego in <a href="https://github.com/huggingface/trl/pull/6329">https://github.com/huggingface/trl/pull/6329</a></li>
+<li>Align log_multimodal in the DPPO and GRPO-with-replay-buffer experimental trainers by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6352">https://github.com/huggingface/trl/pull/6352</a></li>
+<li>Fix QLoRA + FSDP1 mixed-dtype crash in prepare_peft_model by @sergiopaniego in <a href="https://github.com/huggingface/trl/pull/6343">https://github.com/huggingface/trl/pull/6343</a></li>
+<li>Destroy vLLM colocate mode process group after each CI test by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6353">https://github.com/huggingface/trl/pull/6353</a></li>
+<li>Fix error type for IterableDataset in GRPO and RLOO by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6324">https://github.com/huggingface/trl/pull/6324</a></li>
+<li>Fix KTO evaluate crash on streaming datasets with unpaired-preference data by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6325">https://github.com/huggingface/trl/pull/6325</a></li>
+<li>Support DatasetDict and IterableDatasetDict as eval_dataset in evaluate by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6326">https://github.com/huggingface/trl/pull/6326</a></li>
+<li>Simplify KTO KL completion construction into a single batched map by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6335">https://github.com/huggingface/trl/pull/6335</a></li>
+<li>implement message level rollout with linear trajectories by @AmineDiro in <a href="https://github.com/huggingface/trl/pull/6250">https://github.com/huggingface/trl/pull/6250</a></li>
+<li>Add security policy to the repo by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6362">https://github.com/huggingface/trl/pull/6362</a></li>
+<li>Removed <code>generate_rollout_completions</code> by @sergiopaniego in <a href="https://github.com/huggingface/trl/pull/5870">https://github.com/huggingface/trl/pull/5870</a></li>
+<li>Fix crash when reward function is a <code>functools.partial</code> or callable instance by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6313">https://github.com/huggingface/trl/pull/6313</a></li>
+<li>Drop fully-masked examples after truncation in SFT by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6320">https://github.com/huggingface/trl/pull/6320</a></li>
+<li>Fix <code>cast_lm_head_to_fp32</code> under FSDP2 / DeepSpeed ZeRO-3 by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6330">https://github.com/huggingface/trl/pull/6330</a></li>
+<li>Add support for vLLM 0.24.0 by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6355">https://github.com/huggingface/trl/pull/6355</a></li>
+<li>Fix DPO/KTO <code>use_liger_kernel</code> under DeepSpeed ZeRO-3 by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6372">https://github.com/huggingface/trl/pull/6372</a></li>
+<li>Test KTO training on iterable datasets with the KL loss by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6338">https://github.com/huggingface/trl/pull/6338</a></li>
+<li>Avoid in-place mutation of input prompts in GRPO environments loop by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6364">https://github.com/huggingface/trl/pull/6364</a></li>
+<li>Avoid in-place mutation of input prompts in DPPO environments loop by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6366">https://github.com/huggingface/trl/pull/6366</a></li>
+<li>Fix DPO/KTO evaluate crash with a dict eval_dataset and precompute_ref_log_probs by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6370">https://github.com/huggingface/trl/pull/6370</a></li>
+<li>Test all supported eval_dataset input types in core trainer init tests by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6336">https://github.com/huggingface/trl/pull/6336</a></li>
+<li>Test all supported eval_dataset input types in core trainer evaluate() tests by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6371">https://github.com/huggingface/trl/pull/6371</a></li>
+<li>Drop examples with no completion left after truncation in DPO and KTO by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6321">https://github.com/huggingface/trl/pull/6321</a></li>
+<li>Fix EOS being masked when pad_token_id equals eos_token_id in GKD and GOLD by @roycho96 in <a href="https://github.com/huggingface/trl/pull/6357">https://github.com/huggingface/trl/pull/6357</a></li>
+<li>Truncate GOLD on-policy prompts before generation, keeping the prompt end by @roycho96 in <a href="https://github.com/huggingface/trl/pull/6359">https://github.com/huggingface/trl/pull/6359</a></li>
+<li>Fix missing eos_token_id in non-vLLM on-policy GOLD test stubs by @kashif in <a href="https://github.com/huggingface/trl/pull/6394">https://github.com/huggingface/trl/pull/6394</a></li>
+<li>add iw-opd distillation by @kashif in <a href="https://github.com/huggingface/trl/pull/6191">https://github.com/huggingface/trl/pull/6191</a></li>
+<li>Force <code>use_reentrant=True</code> for PEFT + ZeRO-3 + gradient checkpointing in all trainers by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6356">https://github.com/huggingface/trl/pull/6356</a></li>
+<li>Fix GeometricMixtureWrapper.generate() crash after transformers’ MoE decode optimization change by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6413">https://github.com/huggingface/trl/pull/6413</a></li>
+<li>Add eval_dataset init tests for experimental GRPO-family trainers by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6395">https://github.com/huggingface/trl/pull/6395</a></li>
+<li>Add eval_dataset init tests for experimental Online-DPO-family trainers by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6396">https://github.com/huggingface/trl/pull/6396</a></li>
+<li>Add eval_dataset init tests for experimental SFT and distillation trainers by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6397">https://github.com/huggingface/trl/pull/6397</a></li>
+<li>Add eval_dataset init tests for experimental preference trainers by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6398">https://github.com/huggingface/trl/pull/6398</a></li>
+<li>Add eval_dataset init tests for experimental BCO, CPO, ORPO and PRM trainers by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6399">https://github.com/huggingface/trl/pull/6399</a></li>
+<li>Fix corrupted reasoning blocks in Qwen3-family training chat templates by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6363">https://github.com/huggingface/trl/pull/6363</a></li>
+<li>Fix uncaptured cross-architecture VLM warning in GOLD trainer CI tests by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6419">https://github.com/huggingface/trl/pull/6419</a></li>
+<li>Fix create_reference_model deprecation warning by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6418">https://github.com/huggingface/trl/pull/6418</a></li>
+<li>Add <code>GMPOTrainer</code> to the telemetry allowlist by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6410">https://github.com/huggingface/trl/pull/6410</a></li>
+<li>Async grpo vllm client by @AmineDiro in <a href="https://github.com/huggingface/trl/pull/6269">https://github.com/huggingface/trl/pull/6269</a></li>
+<li>Re-record the <code>dpo</code> invariant reference after #6321 by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6421">https://github.com/huggingface/trl/pull/6421</a></li>
+<li>Add a tip to the Paper Index on reading papers with the hf CLI by @davanstrien in <a href="https://github.com/huggingface/trl/pull/6422">https://github.com/huggingface/trl/pull/6422</a></li>
+<li>[GRPO] Treat explicit max_tool_calling_iterations=0 as zero, not unlimited  by @Strongich in <a href="https://github.com/huggingface/trl/pull/6423">https://github.com/huggingface/trl/pull/6423</a></li>
+<li>Align KTO with DPO: Drop <code>hasattr</code> guards on <code>lm_head.bias</code> in the Liger path by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6425">https://github.com/huggingface/trl/pull/6425</a></li>
+<li>Align KTO with DPO: Fix <code>logits/chosen</code> and <code>logits/rejected</code> metrics by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6424">https://github.com/huggingface/trl/pull/6424</a></li>
+<li>Support iterable datasets in GRPO and RLOO by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6351">https://github.com/huggingface/trl/pull/6351</a></li>
+<li>Align <code>AsyncGRPOTrainer</code> clip-ratio comment with <code>GRPOTrainer</code> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6376">https://github.com/huggingface/trl/pull/6376</a></li>
+<li>Ignore benign IndexPutBackward0 warning from Liger SAPO loss by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6436">https://github.com/huggingface/trl/pull/6436</a></li>
+<li>Align <code>AsyncGRPOConfig.max_completion_length</code> description with <code>GRPOConfig</code> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6374">https://github.com/huggingface/trl/pull/6374</a></li>
+<li>Fix formatting of error message for loss_type by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6373">https://github.com/huggingface/trl/pull/6373</a></li>
+<li>Align <code>AsyncGRPOTrainer.processing_class</code> docstring with <code>GRPOTrainer</code> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6375">https://github.com/huggingface/trl/pull/6375</a></li>
+<li>Remove redundant torch.tensor re-wrapping of batch labels in KTO by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6431">https://github.com/huggingface/trl/pull/6431</a></li>
+<li>Document max_steps requirement for iterable datasets in GRPO and RLOO by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6432">https://github.com/huggingface/trl/pull/6432</a></li>
+<li>Fix DPO/KTO double-preprocessing eval_dataset dict passed to evaluate() by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6434">https://github.com/huggingface/trl/pull/6434</a></li>
+<li>Bump the actions group across 1 directory with 10 updates by @dependabot[bot] in <a href="https://github.com/huggingface/trl/pull/6442">https://github.com/huggingface/trl/pull/6442</a></li>
+<li>Fix GRPO truncated-completion loss normalization by @Functionhx in <a href="https://github.com/huggingface/trl/pull/6439">https://github.com/huggingface/trl/pull/6439</a></li>
+<li>Environment-owned dataset: make <code>train_dataset</code> optional by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6349">https://github.com/huggingface/trl/pull/6349</a></li>
+<li>Align <code>AsyncGRPOTrainer</code> args handling with stable trainers by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6377">https://github.com/huggingface/trl/pull/6377</a></li>
+<li>Fix biased cross-rank aggregation of token-weighted metrics (GRPO, RLOO) by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6380">https://github.com/huggingface/trl/pull/6380</a></li>
+<li>Silence experimental environment_factory warning in GRPO tests by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6445">https://github.com/huggingface/trl/pull/6445</a></li>
+<li>Ignore benign bitsandbytes _check_is_size FutureWarning in CI by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6448">https://github.com/huggingface/trl/pull/6448</a></li>
+<li>Silence PEFT ensure_weight_tying warning on newer PEFT in GRPO tests by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6446">https://github.com/huggingface/trl/pull/6446</a></li>
+<li>Fix BEMACallback bias_power docstring, which described the opposite of the actual behavior by @DaoyuanLi2816 in <a href="https://github.com/huggingface/trl/pull/6390">https://github.com/huggingface/trl/pull/6390</a></li>
+<li>AsyncGRPO fork-independent epoch counting by @AmineDiro in <a href="https://github.com/huggingface/trl/pull/6385">https://github.com/huggingface/trl/pull/6385</a></li>
+<li>Add support for vLLM 0.25.0 and 0.25.1 by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6406">https://github.com/huggingface/trl/pull/6406</a></li>
+<li>Drop vLLM 0.16 support by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6404">https://github.com/huggingface/trl/pull/6404</a></li>
+<li>Remove the experimental DPPO trainer by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6402">https://github.com/huggingface/trl/pull/6402</a></li>
+<li>Reject <code>auto_find_batch_size</code> in GRPO and RLOO by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6411">https://github.com/huggingface/trl/pull/6411</a></li>
+<li>Fix <code>precompute_ref_log_probs=True</code> with DeepSpeed in DPO and KTO by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6403">https://github.com/huggingface/trl/pull/6403</a></li>
+<li>[DistillationTrainer refactor] Pin the distillation objective before refactoring by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6450">https://github.com/huggingface/trl/pull/6450</a></li>
+<li>[DistillationTrainer refactor] Pin on-policy and off-policy training end to end by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6451">https://github.com/huggingface/trl/pull/6451</a></li>
+<li>[DistillationTrainer refactor] Document the num_items_in_batch denominator bug by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6452">https://github.com/huggingface/trl/pull/6452</a></li>
+<li>Fix <code>apply_chat_template</code> dropping leading tokens from <code>chosen</code> when the prompt common prefix shrinks against <code>rejected</code> by @sohumt123 in <a href="https://github.com/huggingface/trl/pull/6433">https://github.com/huggingface/trl/pull/6433</a></li>
+<li>[DistillationTrainer refactor] Move IW-OPD to a dedicated experimental trainer by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6453">https://github.com/huggingface/trl/pull/6453</a></li>
+<li>[DistillationTrainer refactor] Extract the teacher-server path into ServerDistillationTrainer by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6454">https://github.com/huggingface/trl/pull/6454</a></li>
+<li>[DistillationTrainer refactor] Remove the local sparse top-1 loss path from the base trainer by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6455">https://github.com/huggingface/trl/pull/6455</a></li>
+<li>[DistillationTrainer refactor] Remove top-k support from the base generalized JSD loss by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6456">https://github.com/huggingface/trl/pull/6456</a></li>
+<li>[DistillationTrainer refactor] Validate the teacher by vocab size instead of tokenizer identity by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6457">https://github.com/huggingface/trl/pull/6457</a></li>
+<li>[DistillationTrainer refactor] Deprecate <code>lmbda</code> on/off-policy mixing by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6458">https://github.com/huggingface/trl/pull/6458</a></li>
+<li>[DistillationTrainer refactor] Point the GKD paper reproduction at <code>GKDTrainer</code> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6459">https://github.com/huggingface/trl/pull/6459</a></li>
+<li>[DistillationTrainer refactor] Remove <code>lmbda</code> and the off-policy training branch by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6460">https://github.com/huggingface/trl/pull/6460</a></li>
+<li>Raise when DPO/KTO cannot precompute correct reference log-probs at eval time by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6443">https://github.com/huggingface/trl/pull/6443</a></li>
+<li>Silence PEFT ensure_weight_tying warning in DPO and KTO liger tests by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6463">https://github.com/huggingface/trl/pull/6463</a></li>
+<li>Fix misleading name of BEMACallback bias_power=0.0 test by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6464">https://github.com/huggingface/trl/pull/6464</a></li>
+<li>Filter reworded torch.jit.script_method warning on Python 3.14 by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6465">https://github.com/huggingface/trl/pull/6465</a></li>
+<li>Filter triton AnnAssign DeprecationWarning on Python 3.14 by @albertvillanova in <a href="https://github.com/huggingface/trl/pull/6467">https://github.com/huggingface/trl/pull/6467</a></li>
+<li>[DistillationTrainer refactor] Accept a <code>prompt</code> column alongside <code>messages</code> by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6461">https://github.com/huggingface/trl/pull/6461</a></li>
+<li>[DistillationTrainer refactor] Deprecate <code>messages</code>-format datasets by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6474">https://github.com/huggingface/trl/pull/6474</a></li>
+<li>[DistillationTrainer refactor] Fix <code>num_items_in_batch</code> to count generated completion tokens ⚠️ changes loss values by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6478">https://github.com/huggingface/trl/pull/6478</a></li>
+<li>Release: v1.9 by @qgallouedec in <a href="https://github.com/huggingface/trl/pull/6495">https://github.com/huggingface/trl/pull/6495</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/huggingface/trl/compare/v1.8.0...v1.9.0">https://github.com/huggingface/trl/compare/v1.8.0…v1.9.0</a></p>
+<hr>
+<blockquote>
+<p><strong>Source</strong> <a href="https://github.com/huggingface/trl">huggingface/trl</a> · <code>v1.9.0</code> · 2026-07-21 · <a href="https://github.com/huggingface/trl/releases/tag/v1.9.0">upstream release</a></p>
+</blockquote>
+<p><em>Mirrored verbatim for indexing. All rights belong to the upstream project.</em></p></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes come from the upstream project and are kept in full below. The upgrade verdict, diagram and analysis on this page are written by STAGS. Copyright remains with the upstream authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.9.1"> <span class="k">← Next</span> <span class="t">v1.9.1</span> </a> <a href="/releases/trl/1.8.0"> <span class="k">Previous →</span> <span class="t">v1.8.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.9.0" target="_blank" rel="noopener"> <span>Original on GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">On this page</summary> <nav> <a href="#change-architecture" class>Change Architecture</a><a href="#features" class>Features</a><a href="#iterable--streaming-datasets-in-grpo-and-rloo" class="lv3">Iterable / streaming datasets in GRPO and RLOO</a><a href="#environment-owned-datasets" class="lv3">Environment-owned datasets</a><a href="#message-level-rollouts-in-asyncgrpo" class="lv3">Message-level rollouts in AsyncGRPO</a><a href="#asyncgrpo-vllmclient-and-decoupled-weight-sync" class="lv3">AsyncGRPO: VLLMClient and decoupled weight sync</a><a href="#distillationtrainer-refactor" class="lv3">DistillationTrainer refactor</a><a href="#new-iw-opd-distillation-objective" class="lv3">New IW-OPD distillation objective</a><a href="#log_multimodal-for-grpo--rloo" class="lv3">log_multimodal for GRPO / RLOO</a><a href="#vllm-version-sweep" class="lv3">vLLM version sweep</a><a href="#other" class="lv3">Other</a><a href="#deprecations-and-removals" class>Deprecations and removals</a><a href="#fixes" class>Fixes</a><a href="#documentation-and-examples" class>Documentation and Examples</a><a href="#ci" class>CI</a><a href="#new-contributors" class>New Contributors</a><a href="#whats-changed" class>What’s Changed</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Version history</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/releases/trl" class="mono rail-all"> View all 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, published daily.</p> </div> <div class="footer-col"> <h3>Track</h3> <ul> <li><a href="/releases">Releases</a></li> <li><a href="/projects">Projects</a></li> <li><a href="/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Archive</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Chinese archive</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Technical notes</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privacy policy</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes belong to their upstream projects.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Search releases"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Search releases, projects, versions…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

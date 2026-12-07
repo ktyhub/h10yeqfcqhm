@@ -1,0 +1,1347 @@
+<!DOCTYPE html><html lang="en" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.63 — STAGS NextStack</title><meta name="description" content="The macOS keychain helper's lookup paths and tests are correct on Windows CI. The macOS install locations (the OmO.app runtime and helper copies) are built with POSIX separators on every host, and the #11262…"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking changes, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/releases/oh-my-openagent/5.1.63/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/releases.xml"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.63 — STAGS NextStack"><meta property="og:description" content="The macOS keychain helper's lookup paths and tests are correct on Windows CI. The macOS install locations (the OmO.app runtime and helper copies) are built with POSIX separators on every host, and the #11262…"><meta property="og:url" content="https://www.stags.cn/releases/oh-my-openagent/5.1.63/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"en","description":"STAGS indexes release notes from infrastructure and AI projects — breaking changes, deprecations and migrations — in one English-first feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/releases/oh-my-openagent/5.1.63/#article","headline":"oh-my-openagent v5.1.63 release notes","datePublished":"2026-11-07","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Skip to content</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/" class="brand" aria-label="STAGS NextStack — Open-source release intelligence"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/releases">Releases</a><a href="/projects">Projects</a><a href="/topics">Topics</a><a href="/compare">Compare</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/releases" class="navmenu-item">Releases</a><a href="/projects" class="navmenu-item">Projects</a><a href="/topics" class="navmenu-item">Topics</a><a href="/compare" class="navmenu-item">Compare</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Search releases"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">EN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/oh-my-openagent/5.1.63/" hreflang="en" lang="en" aria-current="true" data-on="true"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/oh-my-openagent/5.1.63/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/oh-my-openagent/5.1.63/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/oh-my-openagent/5.1.63/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/oh-my-openagent/5.1.63/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/oh-my-openagent/5.1.63/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/oh-my-openagent/5.1.63/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/oh-my-openagent/5.1.63/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/oh-my-openagent/5.1.63/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/oh-my-openagent/5.1.63/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/oh-my-openagent/5.1.63/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/oh-my-openagent/5.1.63/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/oh-my-openagent/5.1.63/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/oh-my-openagent/5.1.63/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/oh-my-openagent/5.1.63/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/oh-my-openagent/5.1.63/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/oh-my-openagent/5.1.63/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/oh-my-openagent/5.1.63/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/oh-my-openagent/5.1.63/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/oh-my-openagent/5.1.63/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/oh-my-openagent/5.1.63/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/oh-my-openagent/5.1.63/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/oh-my-openagent/5.1.63/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/oh-my-openagent/5.1.63/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/oh-my-openagent/5.1.63/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/oh-my-openagent/5.1.63/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/oh-my-openagent/5.1.63/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/oh-my-openagent/5.1.63/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/oh-my-openagent/5.1.63/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/oh-my-openagent/5.1.63/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/oh-my-openagent/5.1.63/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/oh-my-openagent/5.1.63/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/oh-my-openagent/5.1.63/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/oh-my-openagent/5.1.63/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/">Home</a> <span class="sep">/</span> <a href="/releases">Releases</a> <span class="sep">/</span> <a href="/releases/oh-my-openagent">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.63 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>6920 words · 32 min read</span>  <span class="by-mode mode-mirror">Verbatim mirror</span> </div> <div class="detail-meta"> <span class="chip chip--patch">patch</span> <span><span class="k">Published</span>Nov 7, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span class="k">Source</span>code-yeongyu/oh-my-openagent </a>   <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/releases/oh-my-openagent/5.1.63/">Copy link</button> </div> </header> <div class="article-body">       <section data-strength="weak" class="prose analysis-body"><h1 id="oh-my-openagent-v5163">oh-my-openagent v5.1.63</h1>
+<p><strong>The macOS keychain helper’s lookup paths and tests are correct on Windows CI.</strong> The macOS install locations (the OmO.app runtime and helper copies) are built with POSIX separators on every host, and the #11262 keychain-helper tests use platform-correct paths, so dev’s Windows test legs pass again. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12690">#12690</a>, part of <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11262">#11262</a>)</p>
+<p>Fixed: the first device listing no longer waits about 10 seconds for each signed-out or otherwise unsupported device; the bunshin SDK answers such a device’s tool list as empty at once instead of trying to describe it. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12680">#12680</a>)</p>
+<p>Internal: the vendored bunshin SDK imports its own pinned typebox through omo-senpi’s <code>#bunshin-ts-dep/</code> imports instead of the bare package name, so senpi’s extension registry can no longer hand it a different typebox; no user-visible change. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12676">#12676</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12680">#12680</a>)</p>
+<p>Thread ops on another device spend fewer relay round trips: the session’s attach is kept across ops, and the session’s model catalog is held on it, so a model switch to an exact <code>provider/id</code> that catalog lists is one <code>set_model</code>. A set that may have run is still reported as <code>idempotency_uncertain</code>; a refused one re-reads the catalog and answers as a fresh catalog would. Status and transcript reads (<code>get_state</code>, <code>get_messages</code>) still go to the device every time, because the engine’s in-memory state changes without a record on the attach. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12672">#12672</a>)</p>
+<p>Starting omo no longer reinstalls and restarts a running device service that is only slow to answer: on macOS and Linux a handshake timeout is retried once and then reported as degraded, instead of being treated as a stopped service. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12665">#12665</a>)</p>
+<p>A message sent to a thread on another device whose engine answers <code>started</code> without a turn id (senpi 2026.11.2) is now confirmed with the running turn that <code>get_state</code> reports, instead of <code>idempotency_uncertain</code>. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12660">#12660</a>)</p>
+<p>Fixed: closing a thread on another device answers closed instead of uncertain (reply_lost); the close was applied there, but its answer was dropped when the other device ended the session’s attachment. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12655">#12655</a>)</p>
+<p>Fixed: a thread created on another device (thread_create with a device, or a fork there) is named by the id that device lists it by, so reading, messaging, interrupting, switching the model of and closing it work instead of answering session_not_found. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12651">#12651</a>)</p>
+<p>Internal: knip ignores the closed-device-login preload fixture (a —preload test file, nothing imports it); no behavior change. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12648">#12648</a>)</p>
+<p><strong>A delegated child whose own model chain has no connected provider now fails with one message that names every model in that chain and the exact fix, instead of an opaque “no available model”.</strong> The chain is listed in order with the providers each model needs, the refusal says which providers are not connected, and it names the key the app’s Settings editor writes (<code>categories.&#x3C;name>.model</code> for a category, <code>agents.&#x3C;name>.model</code> for an agent), so the parent session can act on the first line instead of retrying a dead binding. The same refusal now covers a lane pinned to a model this machine’s registry does not serve, naming the pin and the Settings key. Nothing is substituted and no child is spawned (#12634). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12636">#12636</a>)</p>
+<p>Internal (tests only): in the omo-native trust-stage TLS probe, a channel that hangs now reports <code>"timeout"</code> instead of <code>false</code>, so a hang can no longer pass an assertion that expects a TLS rejection. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12629">#12629</a>)</p>
+<p><strong>The skills audit’s third pass corrects three search commands and one retired category name in the shipped skills (#12525).</strong></p>
+<ul>
+<li>Three <code>rg</code> examples used <code>rg -iE</code>. In ripgrep <code>-E</code> is <code>--encoding</code>, not a pattern-type flag, so the combined form consumes the next argument and the examples did not do what they claimed; they now use <code>rg -i</code>.</li>
+<li>One <code>refactor</code> guidance line told an agent to fall back from <code>deep</code>; that category was split into <code>deep-low</code> / <code>deep-high</code>, so it now names <code>deep-high</code>. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12615">#12615</a>)</li>
+</ul>
+<p>The <code>refactor-squad</code> member prompts keep <code>team_send_message</code> + <code>team_task_update</code>. The team-mode surface does not expose <code>task_send</code> to members, so an earlier draft of this change that rewrote those prompts to <code>task_send({ to: "lead" })</code> was wrong and has been reverted here. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12615">#12615</a>)</p>
+<p><strong>The skills audit’s second pass fixed 24 more places where shipped text disagreed with the code.</strong> The 591-row community audit left 213 rows “partial”; re-reading them against the current sources, plus the 83 reference rows an earlier pass rejected, found these real ones (#12525). ast-grep’s examples now put the search path before <code>--lang</code> (the helper rejects it after, on the Python 3.9 that stock macOS ships) and describe <code>$$$</code> as the lazy matcher ast-grep 0.51 actually is. refactor’s ast-grep call sites now say the helper lives in the ast-grep skill, and mass-ulw’s graph example uses <code>new Bun.Glob(...)</code> instead of a <code>glob()</code> the eval kernel does not have. Contradictions inside one surface are gone too: the refactor trigger threshold, browser’s WAF routing, ulw-loop’s different-goal and self-execution rules, ulw-plan’s review-round count and <code>git</code> category, ulw-execute’s next-wave <code>amend</code>, mass-ulw’s SDK surface and delivery-gate list, ulw-research’s sum context fields, visual-qa’s 1920 captures, debugging’s post-cleanup evidence line, the accent-on-two-primaries line, and git-master’s commit gate versus the workflows that mandate commits. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12614">#12614</a>)</p>
+<p><strong>Shipped skills no longer give agents contradictory instructions or describe commands that do not work.</strong> A community audit of the installed skills listed 591 places where two skills, or a skill and the code, disagree; two model families confirmed 118 root causes in this repo, and 117 are fixed (#12525). The ultrawork verification gate now spawns <code>omo-native-gate-reviewer</code> instead of <code>plan-reviewer</code>, which only reviews plan files. <code>ulw-execute --make-pr</code> hands off with the PR URL and merges only when asked, while <code>--ship</code> merges. ultrawork, review-work, ulw-execute and ulw-loop now agree on who runs final QA. Skills now use the real <code>task_send({ to })</code> shape, <code>codexGoalJson</code>, session-scoped <code>.omo/ulw-loop/&#x3C;session-id>/</code> paths, the <code>lsp_*</code> tool names and LSP config paths each harness reads, ast-grep commands and rule shapes that ast-grep accepts, and the dag SDK’s result envelope. The 250-line split rule, the no-refactor rules for bugfixes and legacy code, the Miri ship gate, the <code>SIZE_OK</code> and catch opt-out markers, the ulw-research gate order, and the visual-qa spacing and motion checks no longer contradict each other. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12528">#12528</a>)</p>
+<p>Computer use is ready for the tool side of a split session: there the audit file goes to the call owner’s audit directory on the device, audit records carry the calling session’s id, and capture sizing follows the policy sent with the call instead of a model the device does not have; local sessions behave exactly as before. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12452">#12452</a>)</p>
+<p><strong>omo-senpi sessions on macOS no longer wake for every file write in HOME.</strong> The config watch added a “a <code>.omo</code> may appear here” target for the cwd and every parent up to and including HOME, and a directory watch on macOS receives every change beneath it, so each session handled every write in HOME. Those creation targets now stop at the project root (the first parent holding <code>.git</code>), and never include the user config directory’s parent (HOME, which the user-config target already covers), any directory that contains it, or the filesystem root. <code>.omo</code> directories that already exist are still watched up to HOME; a brand-new <code>.omo</code> above the project root is picked up at the next session start. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12397">#12397</a>)</p>
+<p><strong><code>omo remote attach</code> forwards every engine command to the remote session and shows the engine’s own answer.</strong> The attach view no longer keeps its own list of allowed commands: apart from its handshake, every record the attach TUI sends goes unchanged to the remote device, whose engine decides it. The engine’s reply comes back on the same request with its data (a large reply is reassembled and checked first), refusals are shown exactly as the remote side states them, and dialogs and events the engine sends for those commands reach the TUI. The device-service client speaks the current local API: one engine record per command, the delegated command channel, <code>session.endpoints</code>, listing rows with kind and parent, and the newer refusal and detach reasons. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12261">#12261</a>)</p>
+<p><strong>Desktop memory sync now uses the desktop’s account instead of the CLI’s.</strong> An engine the desktop launches claims its private <code>memory-sync</code> channel at startup, answers with the bootstrap handshake and resolves the sync account through the desktop. A launch without that channel still uses the account <code>omo login</code> keeps, and a declared channel that fails reports memory sync as unavailable rather than falling back to CLI credentials. Windows keeps refusing the channel until its pipe-pair path lands. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12008">#12008</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12064">#12064</a>)</p>
+<p><strong>Desktop memory sync now attaches on Windows.</strong> The engine’s receiver no longer refuses win32: it uses the stream senpi hands over for the declared <code>memory-sync</code> channel, which senpi builds from two one-way pipes with their inherit flag already cleared, so the omo side opens no descriptor and spawns nothing. A declared channel that senpi did not adopt still reports memory sync as unavailable, never falling back to CLI credentials. This replaces the Windows refusal that #12008 noted. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12025">#12025</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12064">#12064</a>)</p>
+<p><strong>macOS sign-in gets the client side of its signed keychain owner.</strong> New modules check the keychain helper’s Developer ID signature (an unsigned or ad-hoc copy is never run), find a verified copy, talk to it under the session lock, and keep one approval per process; sign-in uses them through the keychain store below. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11586">#11586</a>, part of <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11262">#11262</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11613">#11613</a>)</p>
+<p><strong>Session locks can be handed to a child process for one call.</strong> <code>withLock</code> now gives its callback a lease: <code>handOver(pid)</code> makes a child the lock’s live holder and <code>restore()</code> takes it back, aborting the critical section if the lock changed meanwhile. The macOS keychain helper uses it so no other writer can enter while a keychain change is landing. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11578">#11578</a>, part of <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11262">#11262</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11613">#11613</a>)</p>
+<p><strong>macOS sign-in stops asking for keychain access again and again.</strong> With OmO’s signed keychain helper installed, the sign-in item moves to the helper the first time a token is used, after which reads need no dialog; an item another app created asks at most once per machine with a plain dialog, never a password dialog. Windows and Linux are unchanged. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11589">#11589</a>, part of <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11262">#11262</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11613">#11613</a>)</p>
+<p><strong><code>omo doctor</code> checks the macOS keychain helper.</strong> It reports a missing or damaged helper as a warning (sign-in keeps working through the previous path), and an item the OmO desktop app created is now moved to the helper by the app itself before the CLI would ask for keychain access. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11613">#11613</a>, part of <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11262">#11262</a>)</p>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>thread_send</code> and <code>thread_handoff</code> to a session on another device no longer read the session’s state before the prompt: the prompt goes out first as a follow-up, and the other device’s engine decides whether it starts a turn or waits behind the running one. On today’s engines a send takes two sequential relay round trips instead of three: the prompt, then one state read for the started turn’s id (idle session) or for the queue position (busy session). A send that starts a turn drops to one round trip once the other device’s engine carries senpi#6135 (which fixes senpi#5999). A send that arrives while the other session has claimed a turn but not yet started it now answers <code>queued</code> instead of failing as <code>unsupported</code>. A steer still reads the session’s state first. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12679">#12679</a>)</li>
+<li>The <code>visualize</code>, <code>data-scientist</code> and <code>frontend</code> skills now teach how to build a chart page shown inline beside a reply. Figures are computed at their source (SQL in the database the data lives in, DuckDB or Polars over files). An inline chart is drawn in HTML instead of a matplotlib PNG, with <code>:root { color-scheme: light dark; }</code> so <code>light-dark()</code> fallbacks follow the theme. Bars are HTML elements in a fixed-height container, the first and last axis labels are aligned to the chart edges so neither clips at 390 px, days are cut in the reader’s time zone with a partial day marked on its own bar, and one figure is cross-checked against a second source. The preview step now measures each chart’s largest bar and legend colours in dark and light at the reply width and 390 px. <code>frontend</code> exempts an inline page from its <code>DESIGN.md</code> gate, Lighthouse audit and research lanes, which <code>visualize</code> already assumed. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12612">#12612</a>)</li>
+<li>Internal: the memory component’s launch classification is one shared function, so the compiled-executable desktop-sync test exercises the same check omo.js runs. No behavior change. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12053">#12053</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12064">#12064</a>)</li>
+<li>Internal: a test now guards that the memory component’s shared launch classification module imports nothing, so omo.js’s registration half cannot pick up sidecar or private-fds code through it. No behavior change. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12064">#12064</a>)</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>A thread create or fork whose endpoint lookup on the other device times out or loses its connection is now reported as refused, since nothing was sent, instead of uncertain. A timeout after the command was sent stays uncertain. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12650">#12650</a>, part of <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12320">#12320</a>)</li>
+<li><code>omo login --device</code> and <code>omo login --no-browser</code> now sign in while OmO accounts are still closed, so a computer with no browser or desktop app (for example a server you reach over SSH) can sign in by approving a code on another device. Plain <code>omo login</code>, <code>omo logout</code> and <code>omo whoami</code> still point you to the desktop app. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12640">#12640</a>)</li>
+<li>A published omo build can no longer ship the all-zero device-service release key placeholder: the <code>service-auth</code> release step now refuses a key set that is not a strict ed25519 set, and a build with no usable key reports the build defect instead of telling a current user to update. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12602">#12602</a>)</li>
+<li>A received memory-sync key naming a path that exists as a FIFO (or another non-regular file) no longer hangs the cycle: the leaf is refused with a receipt before it is read, so the rest of the batch still applies. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12568">#12568</a>, refs <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12158">#12158</a>)</li>
+<li>The memory-core exec-timeout diagnostics case no longer fails under host load: the record’s process table is asserted by contract (a table naming the timed-out git, or the <code>process snapshot failed: &#x3C;reason></code> form when the snapshot itself times out) instead of requiring the table (#12145). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12545">#12545</a>)</li>
+<li>The onboarding context no longer embeds the absolute filesystem path of the installed built-in skills root, so the session context is identical for identical builds whatever the install location. The tour now names the built-in <code>onboarding</code> skill, which the skills listing resolves by name (#12150). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12544">#12544</a>)</li>
+<li>When a user or project skill named <code>onboarding</code> shadows the built-in in the skills listing, the tour falls back to the built-in skill’s absolute path instead of silently following the shadowing skill; the EQ goldens are re-recorded for the new pointer text (#12544 review). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12544">#12544</a>)</li>
+<li>Contributed skills (computer-use, x-search) again yield to any loaded same-name skill, even when the listing carries no path for it, so no duplicate surfaces as a skill-conflict collision; with <code>onboarding</code> in <code>disabled_skills</code> the tour falls back to the built-in path instead of naming a hidden skill (#12544 review). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12544">#12544</a>)</li>
+<li>With only your own memory identity on disk, <code>ls</code>, <code>find</code>, <code>grep</code> and <code>glob</code> on <code>~/.omo</code>, <code>~/.omo/memory</code> or any other folder above the memory area are no longer refused as “belongs to another memory identity”, including when Finder or Explorer left a <code>.DS_Store</code> or <code>desktop.ini</code> there. The guard now refuses a search from above the memory area only while another identity’s directory (durable, repo-less, or a live task run) exists there, and the refusal says that one was found without naming it. (<a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12301">#12301</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12476">#12476</a>)</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li>
+<p>Thread tools use this device’s device service to reach your other devices, on in every session with no setting; a device without the service keeps today’s local behavior. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12336">#12336</a>, part of <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12320">#12320</a>)</p>
+</li>
+<li>
+<p>Thread tools take a thread’s account-wide alias and a <code>device</code> to create a thread on, the groundwork for reaching your other signed-in devices: every call answers exactly as it would on this device, and a Free account gets a clear error. Reaching another device arrives with the device-service wiring that follows. A new <code>thread_close</code> ends a session on this device or on another one for every client that holds it; a thread with no live session answers <code>closed: false</code>, and a terminal’s own session stays with its terminal. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12335">#12335</a>, part of <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12320">#12320</a>)</p>
+</li>
+<li>
+<p>The headless desktop fake backend (<code>senpi-desktop-backend-fake</code>) can script window identity and identity changes, key-priming focus reads and focus-record outcomes, hit reads, a timed user-input history with the frontmost pid, an accessibility deadline and dense-tree knob, epoch events, a display change, and a stop marker. Every new hook records a sink op, every field defaults to today’s behavior, and a timeline that could never fire (<code>nth: 0</code>, a press more than an hour away) is rejected at load. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12313">#12313</a>, part of <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12232">#12232</a>)</p>
+</li>
+<li>
+<p>The desktop engine protocol gains an opt-in action-report vocabulary on protocol 1, with no version or ABI change. <code>engine.hello</code> lists <code>features: ["action-report"]</code>, and a session opened with <code>reportMode: "object"</code> gets an <code>ActionReport</code> from every mutating request. The report says whether input reached the target and whether retrying is safe: one of seven <code>{delivery, retry}</code> pairs. Errors from those requests carry the same <code>disposition</code>. Sessions that don’t opt in see the same replies as before, apart from the new <code>features</code> list. The protocol also gains the error codes <code>AmbiguousTarget</code>, <code>CaptureConsentRequired</code> and <code>ProtectedProcess</code>, the <code>epoch.changed</code> notification, and optional window-identity and accessibility-evidence fields that later changes will fill in. Frame ids are now unique per engine process, so a frame id from before a session re-open can never match a new capture. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12260">#12260</a>, part of <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12234">#12234</a>)</p>
+</li>
+<li>
+<p>omo Native eval cells can reach this user’s machines through the bunshin TypeScript SDK: the plugin bundles <code>@sisyphuslabs/bunshin-ts</code> and <code>@sisyphuslabs/bunshin-ts-relay</code> (vendored build output pinned per file, not npm dependencies) into <code>runtime/bunshin-ts/sdk.js</code>, publishes its directory as <code>OMO_BUNSHIN_TS_SDK_ROOT</code> at activation, and the installer requires it. <code>pickTransport</code> (<code>BUNSHIN_TS_TRANSPORT</code> = <code>auto</code>, <code>relay</code> or <code>hub</code>) uses the local device service when it reports connected; this build bundles no hub transport. Over the relay, one device that is slow, offline or refused on <code>machine.describe</code> no longer fails <code>connect()</code>, <code>listMachines()</code> or <code>fanout()</code> for every machine: it is listed <code>unsupported</code> with <code>attention</code> naming why and after how long, fanout skips it, and the device the cell runs on is listed too (unsupported, since the service runs no machine operation on its own device). A <code>bunshin</code> skill pointer and removed-tool hint teach the import. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12258">#12258</a>, fixes <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12251">#12251</a>)</p>
+</li>
+<li>
+<p>629f2adf30 Merge pull request #12690 from code-yeongyu/fix/11262-windows-keychain-tests</p>
+</li>
+<li>
+<p>e6557756ea Merge pull request #12544 from surlymochan/fix/12150-onboarding-context-install-path</p>
+</li>
+<li>
+<p>3dae0cd516 Merge pull request #12736 from cynkai/fix/12733-registrant-wait-diagnostics</p>
+</li>
+<li>
+<p>80cb4abe4a test(device-service-core): name the registrant events seen when a recorder wait runs out (refs #12733)</p>
+</li>
+<li>
+<p>208502fc2f Merge pull request #12727 from cynkai/fix/12693-redact-pem-time-bound</p>
+</li>
+<li>
+<p>fb81108bb0 Merge pull request #12653 from code-yeongyu/feat/omodev-renewal-draft</p>
+</li>
+<li>
+<p>b2fe6edcb2 test(memory-core): assert the malformed-PEM scan scales linearly instead of a wall-clock bound (#12693)</p>
+</li>
+<li>
+<p>a21b4b0d21 Merge pull request #12726 from cynkai/fix/12609-audit-skip-changes-md</p>
+</li>
+<li>
+<p>45c66fa940 test(memory-core): give the malformed-PEM redaction bound room for loaded runners (#12693)</p>
+</li>
+<li>
+<p>a4fd0b2fe9 fix(audit): keep changes.md logs out of the agent-command-string scan (#12609)</p>
+</li>
+<li>
+<p>51085f9078 Merge pull request #12679 from code-yeongyu/perf/remote-send-one-rtt</p>
+</li>
+<li>
+<p>fdc60ea37f Merge origin/dev (c5932ec466) into perf/remote-send-one-rtt</p>
+</li>
+<li>
+<p>f6dd82d728 Merge origin/dev (2b589cdbe4) into perf/remote-send-one-rtt</p>
+</li>
+<li>
+<p>c5932ec466 Merge pull request #12680 from code-yeongyu/chore/revendor-bunshin-ts-696</p>
+</li>
+<li>
+<p>b1941d4318 Merge remote-tracking branch ‘origin/dev’ into feat/omodev-renewal-draft</p>
+</li>
+<li>
+<p>8b1baeb62b Merge remote-tracking branch ‘origin/dev’ into fix/11262-windows-keychain-tests</p>
+</li>
+<li>
+<p>cacd346697 Merge pull request #12697 from code-yeongyu/fix/12694-memory-selection-test-win32-paths</p>
+</li>
+<li>
+<p>9948ae3eae Merge remote-tracking branch ‘origin/dev’ into gh-feed-regen-12544a</p>
+</li>
+<li>
+<p>2b589cdbe4 Merge pull request #12545 from surlymochan/fix/12145-exec-timeout-diagnostics-flake</p>
+</li>
+<li>
+<p>7667172844 Merge remote-tracking branch ‘origin/dev’ into gh-feed-regen-12545b</p>
+</li>
+<li>
+<p>cd26f01568 Merge remote-tracking branch ‘origin/dev’ into feat/omodev-renewal-draft</p>
+</li>
+<li>
+<p>1dc315f1cc Merge pull request #12672 from code-yeongyu/feat/remote-thread-one-rtt</p>
+</li>
+<li>
+<p>6e87f2f8f1 Merge remote-tracking branch ‘origin/dev’ into perf/remote-send-one-rtt</p>
+</li>
+<li>
+<p>fa658d94f8 Merge remote-tracking branch ‘origin/dev’ into chore/revendor-bunshin-ts-696</p>
+</li>
+<li>
+<p>d990289796 Merge dev into feat/remote-thread-one-rtt (generated bundles regenerated)</p>
+</li>
+<li>
+<p>3fb0bbcee4 test(memory): run the three POSIX inherited-socket cases on POSIX only (#12694, win32 versions #12698)</p>
+</li>
+<li>
+<p>e1667551af test(memory): spawn the selection and engine fixtures by native path on win32 (#12694)</p>
+</li>
+<li>
+<p>ee0d0de563 docs(changes): fragment for #12690</p>
+</li>
+<li>
+<p>bec7d963cb fix(service-auth): make the #11262 keychain-helper code and tests correct on Windows CI</p>
+</li>
+<li>
+<p>4edeb9e4ed changes: #12672’s fragment is 12672.md and names only what it does (no session_key: relayd never hands it to a local client)</p>
+</li>
+<li>
+<p>2ccb13a641 Merge remote-tracking branch ‘origin/dev’ into fix/12145-exec-timeout-diagnostics-flake</p>
+</li>
+<li>
+<p>9afd6e6c30 Merge pull request #12681 from code-yeongyu/fix/changelog-fragment-names</p>
+</li>
+<li>
+<p>e692141a6e Merge remote-tracking branch ‘origin/dev’ into fix/changelog-fragment-names</p>
+</li>
+<li>
+<p>e248136add Merge pull request #12064 from code-yeongyu/fix/11997-launch-classification-guard</p>
+</li>
+<li>
+<p>5b1d565d29 fix(changes): name fragments by PR number so the release stamp parses</p>
+</li>
+<li>
+<p>65c08c11ed docs(changes): name #12679’s fragment by PR number and state today’s round trips</p>
+</li>
+<li>
+<p>fa9ecde5e7 Merge remote-tracking branch ‘origin/dev’ into feat/omodev-renewal-draft</p>
+</li>
+<li>
+<p>86d8e920eb docs(changes): add the 12680 fragment (with the missing #12676 internal note)</p>
+</li>
+<li>
+<p>e25b69bccc Merge remote-tracking branch ‘origin/dev’ into stack/12064</p>
+</li>
+<li>
+<p>dc80987718 Merge pull request #12676 from code-yeongyu/fix/bunshin-vendor-typebox-isolation</p>
+</li>
+<li>
+<p>0a0354a7fa perf(thread): a remote thread_send is one relay round trip (no get_state before the prompt)</p>
+</li>
+<li>
+<p>afb3ea18ea fix(thread): fold review of #12672 (uncertain set, unused page cache, later-rung match)</p>
+</li>
+<li>
+<p>c18787d992 fix(thread): keep get_state and get_messages remote</p>
+</li>
+<li>
+<p>73ada10b4e Merge remote-tracking branch ‘origin/dev’ into stack/12064</p>
+</li>
+<li>
+<p>a8ad98e3e8 Merge pull request #12568 from surlymochan/fix/12158-memory-sync-non-regular-leaf</p>
+</li>
+<li>
+<p>109eb24376 fix(web): keep the phone menu on screen and the header inside 320 px</p>
+</li>
+<li>
+<p>d4bfd6df2c fix(thread): a held model catalog decides only an exact provider/id</p>
+</li>
+<li>
+<p>13556144db fix(thread): one relay round trip per remote thread op</p>
+</li>
+<li>
+<p>a68c13f431 Merge remote-tracking branch ‘origin/dev’ into stack/12064</p>
+</li>
+<li>
+<p>91c2965d5a Merge pull request #12671 from code-yeongyu/fix/bunshin-sdk-raw-tls-guard</p>
+</li>
+<li>
+<p>0e0899d061 Merge commit ‘c57458fdbc8826f0207c1f93cf178a128edd77d2’ into gh-feed-regen-12568a</p>
+</li>
+<li>
+<p>c57458fdbc Merge pull request #12397 from viiqswim/fix/config-watch-creation-scope</p>
+</li>
+<li>
+<p>367ceda90c fix(web): lower the lint baseline, keep the nav stars live, scope color-scheme to the root</p>
+</li>
+<li>
+<p>7289f9e158 test(security): reviewed TLS-guard entry for the embedded bunshin SDK’s transport.connect() (local unix socket / loopback, no TLS)</p>
+</li>
+<li>
+<p>3cc73f561a Merge dev into fix/config-watch-creation-scope</p>
+</li>
+<li>
+<p>206ce7976b Merge pull request #12668 from code-yeongyu/fix/packed-plugin-sdk-artifact</p>
+</li>
+<li>
+<p>aa97998212 test(script): stage the bunshin-ts SDK runtime in the packed-layout fixture (#12258 made it a required artifact)</p>
+</li>
+<li>
+<p>d08370e31c Merge pull request #12660 from code-yeongyu/fix/remote-prompt-started-no-turnid</p>
+</li>
+<li>
+<p>748414130e Merge origin/dev into fix/remote-prompt-started-no-turnid (generated bundles regenerated)</p>
+</li>
+<li>
+<p>b2af1d1022 Merge pull request #12667 from code-yeongyu/fix/knip-ended-command-wait</p>
+</li>
+<li>
+<p>13553759b0 fix(device-service-core): ENDED_COMMAND_WAIT_MS is module-internal (knip unused export)</p>
+</li>
+<li>
+<p>6a12c0787f Merge pull request #12665 from code-yeongyu/fix/device-service-handshake-timeout-not-stopped</p>
+</li>
+<li>
+<p>81ca7ebb75 fix(device-service-core): a handshake timeout from a running service is not a stopped service (no reinstall)</p>
+</li>
+<li>
+<p>2f49a4c3a6 Merge pull request #12313 from code-yeongyu/cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</p>
+</li>
+<li>
+<p>3dc6cecda9 Merge pull request #12258 from code-yeongyu/feat/bunshin-ts-sdk-embed</p>
+</li>
+<li>
+<p>9182621ab8 Merge origin/dev into feat/bunshin-ts-sdk-embed (generated bundles regenerated)</p>
+</li>
+<li>
+<p>3826e84eb7 Merge pull request #12650 from code-yeongyu/fix/endpoint-lookup-not-sent</p>
+</li>
+<li>
+<p>1e957d2a3f Merge origin/dev into fix/endpoint-lookup-not-sent (generated bundles regenerated)</p>
+</li>
+<li>
+<p>f387817782 Merge pull request #12655 from code-yeongyu/fix/remote-close-reply</p>
+</li>
+<li>
+<p>61d96a422d Merge origin/dev into fix/remote-close-reply (generated bundles regenerated)</p>
+</li>
+<li>
+<p>4e3f35d4a0 fix(web): keep language links on the current page, translate the home, add the phone menu</p>
+</li>
+<li>
+<p>1bf0ee61b6 test(backend-fake): initialize DesktopWindow.identity after #12260</p>
+</li>
+<li>
+<p>e42dff33d7 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</p>
+</li>
+<li>
+<p>38da142ade feat(web): carry the doriterm theme across the whole site and keep the workflow graph</p>
+</li>
+<li>
+<p>1e245ee17c Merge pull request #12260 from code-yeongyu/cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</p>
+</li>
+<li>
+<p>65bcdecebd Merge remote-tracking branch ‘origin/dev’ into fix/remote-close-reply</p>
+</li>
+<li>
+<p>bcc020882f Merge remote-tracking branch ‘origin/dev’ into adopt-12650</p>
+</li>
+<li>
+<p>a4a926d428 Merge pull request #12654 from code-yeongyu/fix/regen-service-auth-locate</p>
+</li>
+<li>
+<p>37b6ed6f1a docs(changes): add the 12655 fragment (#12320)</p>
+</li>
+<li>
+<p>26aadb4ee7 fix(device-service-core): settle a command that ends its own attach</p>
+</li>
+<li>
+<p>b0ea8464f0 fix(omo-native): regenerate service-auth.generated.js for session.locate (#12651)</p>
+</li>
+<li>
+<p>7bfd166de9 Merge remote-tracking branch ‘origin/dev’ into fix/12258-settle-per-machine</p>
+</li>
+<li>
+<p>a5dd4f0373 Merge dev into fix/config-watch-creation-scope</p>
+</li>
+<li>
+<p>12d383da06 feat(web): omo.dev home renewal draft in the doriterm.com landing system</p>
+</li>
+<li>
+<p>ff88fe833b Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</p>
+</li>
+<li>
+<p>a3f7877ead Merge pull request #12652 from code-yeongyu/fix/knip-endpoint-wait</p>
+</li>
+<li>
+<p>f5eb777f5d fix(device-service-core): ENDPOINT_COMMAND_WAIT_MS is module-internal (knip unused export)</p>
+</li>
+<li>
+<p>b7cb23d2e3 docs(device-service-core): endpointCommand rejects pre-send lookup failures as not_sent</p>
+</li>
+<li>
+<p>6dcd86d8e8 Merge remote-tracking branch ‘origin/dev’ into stack/12064</p>
+</li>
+<li>
+<p>757f32f538 Merge pull request #12651 from code-yeongyu/fix/12320-remote-followup-session-id</p>
+</li>
+<li>
+<p>8c6bc8d77f Merge remote-tracking branch ‘origin/dev’ into stack/12064</p>
+</li>
+<li>
+<p>f728bd36f1 docs(changes): add the 12651 fragment (#12320)</p>
+</li>
+<li>
+<p>9ad4828d5a fix(thread): address a session created on another device by its listing key</p>
+</li>
+<li>
+<p>e5476a55e8 docs(changes): note the endpoint lookup refusal</p>
+</li>
+<li>
+<p>1897b71bb3 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</p>
+</li>
+<li>
+<p>a222fb8ca6 Merge remote-tracking branch ‘origin/dev’ into fix/12258-settle-per-machine</p>
+</li>
+<li>
+<p>53dc8ae402 Merge pull request #12336 from code-yeongyu/feat/12320-thread-device-service</p>
+</li>
+<li>
+<p>c075cae1f4 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</p>
+</li>
+<li>
+<p>27e3f2a85d Merge pull request #12649 from code-yeongyu/fix/knip-threadcloseparams</p>
+</li>
+<li>
+<p>556ec6c112 fix(thread): ThreadCloseParams is module-internal (knip unused export)</p>
+</li>
+<li>
+<p>b5b14ac69f Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</p>
+</li>
+<li>
+<p>3f9cdc0c99 Merge remote-tracking branch ‘origin/dev’ into w12336-endpoint</p>
+</li>
+<li>
+<p>9904d2e550 Merge pull request #12235 from code-yeongyu/cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</p>
+</li>
+<li>
+<p>2ca5305be1 Merge remote-tracking branch ‘origin/dev’ into w12336-endpoint</p>
+</li>
+<li>
+<p>9ca4dcf271 Merge pull request #12335 from code-yeongyu/feat/12320-thread-cross-device</p>
+</li>
+<li>
+<p>b95d179a06 Merge pull request #12648 from code-yeongyu/fix/knip-closed-device-login-fixture</p>
+</li>
+<li>
+<p>54bf500481 Merge remote-tracking branch ‘origin/dev’ into w12336-endpoint</p>
+</li>
+<li>
+<p>354e56206f Merge remote-tracking branch ‘origin/feat/12320-thread-cross-device’ into w12336-endpoint</p>
+</li>
+<li>
+<p>c225276464 changes: fragment for #12648</p>
+</li>
+<li>
+<p>4875c2d11c fix(knip): ignore the closed-device-login preload fixture (#12639 follow-up)</p>
+</li>
+<li>
+<p>8a5f3af0e9 Merge pull request #12263 from code-yeongyu/cu-v2/task-3-p5a-threat-model-and-compatibility-matri</p>
+</li>
+<li>
+<p>97558e2751 Merge remote-tracking branch ‘origin/dev’ into stack/12064</p>
+</li>
+<li>
+<p>463059d0eb Merge remote-tracking branch ‘origin/dev’ into HEAD</p>
+</li>
+<li>
+<p>bf84cca672 Merge remote-tracking branch ‘origin/feat/12320-thread-cross-device’ into w12336-endpoint</p>
+</li>
+<li>
+<p>cf67f9bcb4 Merge pull request #12636 from code-yeongyu/fix/child-inherit-session-model</p>
+</li>
+<li>
+<p>05e23289fd Merge pull request #12640 from code-yeongyu/fix/closed-device-login</p>
+</li>
+<li>
+<p>0ba4b8d27b Merge origin/dev into fix/child-inherit-session-model</p>
+</li>
+<li>
+<p>93afb429f2 Merge dev into fix/config-watch-creation-scope</p>
+</li>
+<li>
+<p>a1ca46503e Merge remote-tracking branch ‘origin/dev’ into w12336-endpoint</p>
+</li>
+<li>
+<p>b8cf44e9dd Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</p>
+</li>
+<li>
+<p>294defcb5d Merge pull request #12644 from code-yeongyu/fix/11262-lint-ratchet-nonnull</p>
+</li>
+<li>
+<p>b43cfe4ab9 Merge remote-tracking branch ‘origin/dev’ into fix/closed-device-login</p>
+</li>
+<li>
+<p>f7eaaac828 test(service-auth): replace the non-null assertion in approval-cache.test.ts with an explicit guard (#11262)</p>
+</li>
+<li>
+<p>43389216a8 Merge pull request #11613 from code-yeongyu/feat/11262-keychain-handoff</p>
+</li>
+<li>
+<p>15d44d1ceb Merge commit ‘81ed5934013aeb173fa87b190e357e0ad8bdc4c7’ into kc11262-handoff</p>
+</li>
+<li>
+<p>ef6d152416 docs(changes): unreleased note for #12640</p>
+</li>
+<li>
+<p>81ed593401 Merge pull request #12261 from code-yeongyu/feat/ds2b-remote-attach-forward-all</p>
+</li>
+<li>
+<p>e86ede6aa7 fix(service-auth): run the device-code login while accounts are closed (#12639)</p>
+</li>
+<li>
+<p>93bdf9bcd2 feat(thread): add thread_close for a session on this device or another one (#12320)</p>
+</li>
+<li>
+<p>8f84a8e972 test(service-auth): closed accounts run the device-code login (#12639), RED first</p>
+</li>
+<li>
+<p>67c64262eb fix(thread): confirm a remote start only from the engine started disposition and its turn id (#12320)</p>
+</li>
+<li>
+<p>e07954f828 Merge pull request #12629 from code-yeongyu/fix/10762-probe-timeout-distinct</p>
+</li>
+<li>
+<p>e269534fa4 Merge remote-tracking branch ‘origin/dev’ into o-12261</p>
+</li>
+<li>
+<p>e26037613e test(thread): split remote fixtures and send cases</p>
+</li>
+<li>
+<p>5189346a5d Merge remote-tracking branch ‘origin/dev’ into o-12335</p>
+</li>
+<li>
+<p>8ba84815b8 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-3-p5a-threat-model-and-compatibility-matri</p>
+</li>
+<li>
+<p>a2ef565fe7 Merge pull request #12612 from code-yeongyu/skills/learn-from-aside-viz</p>
+</li>
+<li>
+<p>e748e735fd chore(changes): add fragment for #12629</p>
+</li>
+<li>
+<p>d785f1c578 test(omo-native): report a hung TLS probe channel as a timeout, never a rejection (#10762)</p>
+</li>
+<li>
+<p>2e1b80eef6 Merge remote-tracking branch ‘origin/dev’ into skills/learn-from-aside-viz</p>
+</li>
+<li>
+<p>f13e1ee918 feat(desktop-core): protocol v1 wire vocabulary and result envelope (P1a)</p>
+</li>
+<li>
+<p>5df8d1caca Merge pull request #12615 from code-yeongyu/fix/skill-conflicts-12525-pass3</p>
+</li>
+<li>
+<p>881b9f74d7 Merge commit ‘45665ef24291d3dc94ed554db3ca236215f28a9e’ into kc11262-handoff</p>
+</li>
+<li>
+<p>45665ef242 Merge pull request #12602 from code-yeongyu/fix/12601-release-key</p>
+</li>
+<li>
+<p>206e993bfb docs(changes): list the package-log sections newest first</p>
+</li>
+<li>
+<p>164ed9b2b8 Merge remote-tracking branch ‘origin/dev’ into stack/12064</p>
+</li>
+<li>
+<p>6f49c29090 chore(changes): name the real cause of the rg -iE fix</p>
+</li>
+<li>
+<p>e82556816b chore(changes): describe the third pass accurately</p>
+</li>
+<li>
+<p>b98a091783 fix(skills): keep team-mode calls in the refactor squad prompts</p>
+</li>
+<li>
+<p>d9ea72d372 chore(changes): add the fragment for the third skills pass</p>
+</li>
+<li>
+<p>621a009029 merge dev into fix/skill-conflicts-12525-pass3</p>
+</li>
+<li>
+<p>acfeaccddc Merge pull request #12614 from code-yeongyu/fix/skill-conflicts-12525-pass2</p>
+</li>
+<li>
+<p>8a36a00a2e Merge pull request #12610 from code-yeongyu/fix/12580-release-key-followups</p>
+</li>
+<li>
+<p>d7744c9552 Merge remote-tracking branch ‘origin/dev’ into fix/12580-release-key-followups</p>
+</li>
+<li>
+<p>d3750f737e merge dev into fix/skill-conflicts-12525-pass2</p>
+</li>
+<li>
+<p>2b12d2f8bd Merge pull request #12528 from code-yeongyu/fix/skill-context-conflicts-12525</p>
+</li>
+<li>
+<p>7bb76f4c17 Merge commit ‘f920436f216ca870a91b50a5b5635e7321babadb’ into kc11262-handoff</p>
+</li>
+<li>
+<p>193cc4fe10 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</p>
+</li>
+<li>
+<p>ac526275f1 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-3-p5a-threat-model-and-compatibility-matri</p>
+</li>
+<li>
+<p>f920436f21 Merge pull request #12595 from code-yeongyu/fix/12557-o01-probe-suite-order</p>
+</li>
+<li>
+<p>509da9eacd Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-3-p5a-threat-model-and-compatibility-matri</p>
+</li>
+<li>
+<p>58a5bf8ebb Merge pull request #12447 from code-yeongyu/feat/o9-telemetry-hand-context</p>
+</li>
+<li>
+<p>e3c2852a79 Merge pull request #12446 from code-yeongyu/feat/o5-lsp-scope</p>
+</li>
+<li>
+<p>02ce8bc781 Merge dev into fix/config-watch-creation-scope</p>
+</li>
+<li>
+<p>d86f571170 Merge origin/dev f2a520fff532b30223c9ca785bf845c11898f58a into fix/12601-release-key</p>
+</li>
+<li>
+<p>04d750db46 Merge remote-tracking branch ‘origin/dev’ into fix/12580-release-key-followups</p>
+</li>
+<li>
+<p>a5c339988d Merge remote-tracking branch ‘origin/dev’ into feat/o9-telemetry-hand-context</p>
+</li>
+<li>
+<p>9b430f20d2 Merge remote-tracking branch ‘origin/dev’ into feat/o5-lsp-scope</p>
+</li>
+<li>
+<p>f2a520fff5 Merge pull request #12452 from code-yeongyu/feat/o13-computer-use-hand-audit-scope</p>
+</li>
+<li>
+<p>eaf945faae Merge remote-tracking branch ‘origin/dev’ into fix/12557-o01-probe-suite-order</p>
+</li>
+<li>
+<p>299fe14edb Merge remote-tracking branch ‘origin/dev’ into fix/skill-context-conflicts-12525</p>
+</li>
+<li>
+<p>a577841e0a Merge origin/dev into fix/12601-release-key</p>
+</li>
+<li>
+<p>f17d58281c Merge pull request #12476 from code-yeongyu/fix/12301-guard-ancestor-root</p>
+</li>
+<li>
+<p>2e6972a576 chore(bundle): regenerate O13 computer use on the dev merge</p>
+</li>
+<li>
+<p>eff4a357ca fix(skills): say create-goals, not createGoals, in the shared define-goal copy</p>
+</li>
+<li>
+<p>79afa33508 fix(skills): give refactor members the tools they actually have, and fix the rg examples</p>
+</li>
+<li>
+<p>12609e64b0 fix(skills): run the ast-grep helper examples in the order python 3.9 accepts</p>
+</li>
+<li>
+<p>ae7d3aeccb Merge origin/dev into fix/12601-release-key</p>
+</li>
+<li>
+<p>78ed39bc03 fix(skills): fold the #12614 review findings</p>
+</li>
+<li>
+<p>8a0b227e8f test(eq): re-record the EQ.omo linux goldens for the computer-use skill hash</p>
+</li>
+<li>
+<p>7ff3b56bd6 docs(skills): mention visualize only where it ships; rewrap placement rule</p>
+</li>
+<li>
+<p>cddbca57db Merge remote-tracking branch ‘origin/dev’ into feat/o13-computer-use-hand-audit-scope</p>
+</li>
+<li>
+<p>8e0e0df1a5 fix(skills): name the create-goals handoff harness-neutrally in both define-goal copies</p>
+</li>
+<li>
+<p>a388be862e Merge remote-tracking branch ‘origin/dev’ into fix/12301-guard-ancestor-root</p>
+</li>
+<li>
+<p>992187090f Merge pull request #12607 from code-yeongyu/release/v5.1.62-source-state</p>
+</li>
+<li>
+<p>cfdc22fa4e docs(changes): note the second-pass skills audit fixes</p>
+</li>
+<li>
+<p>e313b72ba1 fix(skills): correct the second-pass audit rows the first fold left behind</p>
+</li>
+<li>
+<p>4c6d576b2a docs(changes): add fragment for #12612</p>
+</li>
+<li>
+<p>0472192d54 docs(skills): fold inline-chart review lessons into visualize, data-scientist and frontend</p>
+</li>
+<li>
+<p>58020188dc test(device-service-core): keep the release key pin and drop the bundle-input edit (#12580)</p>
+</li>
+<li>
+<p>5f35884ea0 test(device-service-core): pin the release key set and assert the whole bin dir stays absent (#12580)</p>
+</li>
+<li>
+<p>0922b967cd Merge remote-tracking branch ‘origin/dev’ into feat/o9-telemetry-hand-context</p>
+</li>
+<li>
+<p>ab0afeb958 Merge remote-tracking branch ‘origin/dev’ into feat/o5-lsp-scope</p>
+</li>
+<li>
+<p>355fe03ecb Merge remote-tracking branch ‘origin/dev’ into fix/skill-context-conflicts-12525</p>
+</li>
+<li>
+<p>c327e5c36c fix(skills): fold the #12528 review findings for the Codex edition</p>
+</li>
+<li>
+<p>4a1f3f1887 docs(changelog): add the #12602 fragment</p>
+</li>
+<li>
+<p>44ea4355a1 fix(device-service): fail the release on a placeholder key and stop advising an update that cannot help</p>
+</li>
+<li>
+<p>d41e35b35c Merge dev into fix/config-watch-creation-scope</p>
+</li>
+<li>
+<p>cf9d32c853 Merge remote-tracking branch ‘origin/dev’ into fix/12301-guard-ancestor-root</p>
+</li>
+<li>
+<p>a82ad13428 Merge remote-tracking branch ‘origin/dev’ into fix/skill-context-conflicts-12525</p>
+</li>
+<li>
+<p>a5e849504f fix(desktop-backend-fake): keep the user-press record in press order when take runs late</p>
+</li>
+<li>
+<p>56fc8f0561 Merge remote-tracking branch ‘origin/dev’ into feat/bunshin-ts-sdk-embed</p>
+</li>
+<li>
+<p>c093047833 docs(threat-model): fold review nits (exit path step 0, Start retry scope, glossary + WHERE TO LOOK row)</p>
+</li>
+<li>
+<p>4235addb0c Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</p>
+</li>
+<li>
+<p>e06537ba57 docs(changes): fold the stack members fragments into one for the landing PR</p>
+</li>
+<li>
+<p>506878dee0 Merge remote-tracking branch ‘origin/dev’ into fix/12301-guard-ancestor-root</p>
+</li>
+<li>
+<p>87cbf9e983 docs(changes): the folded #11586 entry no longer says the modules are unwired (#11262)</p>
+</li>
+<li>
+<p>6aaf30da91 fix(service-auth): report the unreadable discard before row 8b retires the old keychain item (#11262)</p>
+</li>
+<li>
+<p>d1ec714cd2 Merge remote-tracking branch ‘origin/dev’ into stack/12064</p>
+</li>
+<li>
+<p>2ccff341a9 test(service-auth): pass beforeKeysDiscarded to the fake keychain session after merging dev (#11262)</p>
+</li>
+<li>
+<p>be8ac940d4 Merge commit ‘4ab979a883132b998676853e63edf4cd61c9a5e5’ into kc11262-handoff</p>
+</li>
+<li>
+<p>27b2acf8ab fix(memory): run the ancestor re-check from the guard’s existing tool_result hook (#12301)</p>
+</li>
+<li>
+<p>dfcc50d59b Merge remote-tracking branch ‘origin/dev’ into kc11262-handoff</p>
+</li>
+<li>
+<p>39ae5feed2 chore(bundle): regenerate O13 computer use after sync</p>
+</li>
+<li>
+<p>c1ca9bc36b Merge remote-tracking branch ‘origin/dev’ into feat/o13-computer-use-hand-audit-scope</p>
+</li>
+<li>
+<p>5085e5362e fix(memory-core): narrow exec-timeout snapshot excuse to ETIMEDOUT, parameterize snapshot-contract cases</p>
+</li>
+<li>
+<p>49a50e2bff Merge commit ‘03b7812e9dd5a032bc7fc243a1bb22e7dd0c32f9’ into kc11262-handoff</p>
+</li>
+<li>
+<p>4126f4acda Merge commit ‘efb4259f15e62010d6a4a21494e012a2acce86f7’ into kc11262-handoff</p>
+</li>
+<li>
+<p>5de2e6c92b test(memory-core): clear the landing race timer once prepareLanding wins (#12568 review)</p>
+</li>
+<li>
+<p>36e43a8ec8 test(audit): allowlist the keychain helper doctor test’s omo doctor label</p>
+</li>
+<li>
+<p>f93cb1326f docs(changes): fold the keychain stack’s fragments into #11613</p>
+</li>
+<li>
+<p>0c38adda91 fix(memory-sync): refuse non-regular leaf files on landing</p>
+</li>
+<li>
+<p>13ee7107a5 fix(memory): clear tool details on a replaced ancestor result and release pending checks when a call ends (#12301)</p>
+</li>
+<li>
+<p>6265718dd0 fix(memory-core): assert the timeout-diagnostics contract, not the host’s snapshot</p>
+</li>
+<li>
+<p>92e0d4bc01 docs(changes): add the #12528 fragment</p>
+</li>
+<li>
+<p>f78e95cee8 fix(skills): resolve the context conflicts from the community skills audit</p>
+</li>
+<li>
+<p>2a795c8165 fix(memory): skip regular files and list memory areas by canonical form in the ancestor scan (#12301)</p>
+</li>
+<li>
+<p>a2edfa5725 chore(bundle): regenerate O13 computer use after sync</p>
+</li>
+<li>
+<p>ed9edc26cf fix(memory): deny ancestor enumeration only when a foreign identity exists (#12301)</p>
+</li>
+<li>
+<p>bccdba87e3 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-3-p5a-threat-model-and-compatibility-matri</p>
+</li>
+<li>
+<p>20316dd30d Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-3-p5a-threat-model-and-compatibility-matri</p>
+</li>
+<li>
+<p>6316786e6c Merge remote-tracking branch ‘origin/dev’ into feat/o13-computer-use-hand-audit-scope</p>
+</li>
+<li>
+<p>281b221b84 Merge remote-tracking branch ‘origin/dev’ into feat/12320-thread-cross-device</p>
+</li>
+<li>
+<p>d76c508479 chore(changes): fragment for #12452</p>
+</li>
+<li>
+<p>d9bc46b213 Merge branch ‘dev’ into feat/ds2b-remote-attach-forward-all (#12261)</p>
+</li>
+<li>
+<p>703cea9a2d feat(desktop-tool): audit file and capture policy from a hand’s execution scope (O13)</p>
+</li>
+<li>
+<p>eed7d59314 Merge remote-tracking branch ‘origin/dev’ into feat/bunshin-ts-sdk-embed</p>
+</li>
+<li>
+<p>dd17f894c7 test(desktop-tool): audit file and capture policy from a hand’s execution scope (O13, RED)</p>
+</li>
+<li>
+<p>c4af9ee315 Merge remote-tracking branch ‘origin/dev’ into feat/bunshin-ts-sdk-embed</p>
+</li>
+<li>
+<p>fc76a9a9bf Merge branch ‘kc11262-store’ into kc11262-handoff</p>
+</li>
+<li>
+<p>c271974adc Merge branch ‘kc11262-lease’ into kc11262-store</p>
+</li>
+<li>
+<p>c0c17021dc Merge branch ‘kc11262-client’ into kc11262-store</p>
+</li>
+<li>
+<p>ee815546e1 Merge remote-tracking branch ‘origin/dev’ into kc11262-lease</p>
+</li>
+<li>
+<p>246e489732 Merge remote-tracking branch ‘origin/dev’ into kc11262-client</p>
+</li>
+<li>
+<p>adebd530b5 Merge remote-tracking branch ‘origin/dev’ into feat/12320-thread-cross-device</p>
+</li>
+<li>
+<p>7c7bba873e fix(service-auth): a throwing signature check is a typed result at every call site (#11262)</p>
+</li>
+<li>
+<p>445c2ba02e Add changelog fragment for #12397</p>
+</li>
+<li>
+<p>dd7af71c15 fix(service-auth): an older helper skipped retire gets the old-slots-full guidance on re-login (#11262)</p>
+</li>
+<li>
+<p>51de6c419c fix(service-auth): a throwing signature check is a typed unavailable, not a cached rejection (#11262)</p>
+</li>
+<li>
+<p>37441f1649 Merge branch ‘kc11262-store’ into kc11262-handoff</p>
+</li>
+<li>
+<p>2b7929b407 fix(service-auth): register the helper beside the runtime and accept older helper answers (#11262)</p>
+</li>
+<li>
+<p>aa049b242f Merge branch ‘kc11262-store’ into kc11262-handoff</p>
+</li>
+<li>
+<p>13325a33ec Merge branch ‘kc11262-client’ into kc11262-store</p>
+</li>
+<li>
+<p>5c935334a4 fix(service-auth): keep pin failures typed and the approval clock runtime-neutral (#11262)</p>
+</li>
+<li>
+<p>f1d56c2ce3 Merge branch ‘kc11262-store’ into kc11262-handoff</p>
+</li>
+<li>
+<p>b17e9d6b41 Merge branch ‘kc11262-lease’ into kc11262-store</p>
+</li>
+<li>
+<p>6a0683eb7d Merge branch ‘kc11262-client’ into kc11262-store</p>
+</li>
+<li>
+<p>a18d52ed50 Merge remote-tracking branch ‘origin/dev’ into kc11262-lease</p>
+</li>
+<li>
+<p>3270acb4a0 Merge remote-tracking branch ‘origin/dev’ into kc11262-client</p>
+</li>
+<li>
+<p>3ccb1d89bf Merge remote-tracking branch ‘origin/dev’ into feat/bunshin-ts-sdk-embed</p>
+</li>
+<li>
+<p>387cd7997a Merge remote-tracking branch ‘origin/dev’ into feat/ds2b-remote-attach-forward-all</p>
+</li>
+<li>
+<p>1fc95bb0f3 Merge remote-tracking branch ‘origin/dev’ into feat/ds2b-remote-attach-forward-all</p>
+</li>
+<li>
+<p>931cbeecb4 Merge commit ‘7d511d1b7dc70e01d7834418de04751fbf5cd81d’ into cu-v2/task-3-p5a-threat-model-and-compatibility-matri</p>
+</li>
+<li>
+<p>57d1f65058 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</p>
+</li>
+<li>
+<p>688fbea545 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</p>
+</li>
+<li>
+<p>ea36ddd0d2 Merge branch ‘stack/12053’ into stack/12064</p>
+</li>
+<li>
+<p>4e5c2ef75c Merge branch ‘stack/12025’ into stack/12053</p>
+</li>
+<li>
+<p>9b5bb80a02 Merge branch ‘stack/12008’ into stack/12025</p>
+</li>
+<li>
+<p>0573928d65 Merge remote-tracking branch ‘origin/dev’ into stack/12008</p>
+</li>
+<li>
+<p>2aae7138dc Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</p>
+</li>
+<li>
+<p>96e707f482 Merge commit ‘5487861bd8fa24390a1ac6a07896ee6fc9de0043’ into cu-v2/task-3-p5a-threat-model-and-compatibility-matri</p>
+</li>
+<li>
+<p>f81eac8ed3 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</p>
+</li>
+<li>
+<p>db12c5a006 fix(device-service-core): drop PATH_MAX_CHARS from knip’s unused-export rows</p>
+</li>
+<li>
+<p>6997ffecae Merge remote-tracking branch ‘origin/dev’ into feat/12320-thread-cross-device</p>
+</li>
+<li>
+<p>ceae7f0d4e style(desktop-backend-fake): rustfmt the new scripting files</p>
+</li>
+<li>
+<p>988c77410f Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</p>
+</li>
+<li>
+<p>7bc6e0668e docs(desktop): re-pin the run sandbox matrix to dev 7adadfb805</p>
+</li>
+<li>
+<p>aa957fdf65 Merge commit ‘7adadfb805cf0fa309db8c44cd41686d9a0fd317’ into cu-v2/task-3-p5a-threat-model-and-compatibility-matri</p>
+</li>
+<li>
+<p>41b0b7277b Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</p>
+</li>
+<li>
+<p>a0240f9238 Merge branch ‘feat/12320-thread-cross-device’ of <a href="https://github.com/code-yeongyu/oh-my-openagent">https://github.com/code-yeongyu/oh-my-openagent</a> into feat/12320-thread-device-service</p>
+</li>
+<li>
+<p>3d27bacc8c Merge branch ‘feat/12320-thread-cross-device’ of <a href="https://github.com/code-yeongyu/oh-my-openagent">https://github.com/code-yeongyu/oh-my-openagent</a> into feat/12320-thread-device-service</p>
+</li>
+<li>
+<p>0ef17708e7 fix(desktop-backend-fake): fold #12313 review - frontmost sink op, bounded timeline, nth 0 rejected, focus read window check</p>
+</li>
+<li>
+<p>db2f210eb0 docs(desktop): mark the client start retry as a required P3b change, not current behavior</p>
+</li>
+<li>
+<p>2078851a05 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</p>
+</li>
+<li>
+<p>3b6d7d4725 Merge remote-tracking branch ‘origin/feat/12320-thread-cross-device’ into feat/12320-thread-device-service</p>
+</li>
+<li>
+<p>3baebe287c Merge branch ‘o8-12335-prestage’ of <a href="https://github.com/code-yeongyu/oh-my-openagent">https://github.com/code-yeongyu/oh-my-openagent</a> into feat/12320-thread-device-service</p>
+</li>
+<li>
+<p>de0f8575ac Merge remote-tracking branch ‘origin/feat/12320-thread-cross-device’ into feat/12320-thread-device-service</p>
+</li>
+<li>
+<p>42d97dce47 chore(bundle): raise omo.js budget for the cross-device thread contracts (+5.4 KB)</p>
+</li>
+<li>
+<p>5522382f42 Merge branch ‘o8-12320c-prestage’ of <a href="https://github.com/code-yeongyu/oh-my-openagent">https://github.com/code-yeongyu/oh-my-openagent</a> into feat/12320-thread-device-service</p>
+</li>
+<li>
+<p>78f0a719eb Merge branch ‘o8-12320c-prestage’ of <a href="https://github.com/code-yeongyu/oh-my-openagent">https://github.com/code-yeongyu/oh-my-openagent</a> into feat/12320-thread-device-service</p>
+</li>
+<li>
+<p>4517c59e2a docs(changes): fragment for #12336</p>
+</li>
+<li>
+<p>c240da3921 Merge remote-tracking branch ‘origin/feat/12320-thread-cross-device’ into feat/12320-thread-device-service</p>
+</li>
+<li>
+<p>47a7787cc4 docs(changes): fragment for #12335</p>
+</li>
+<li>
+<p>3741ac636a Merge commit ‘46d0ceb8d2abccb1b93d77926ff0d157cf2d9238’ into cu-v2/task-3-p5a-threat-model-and-compatibility-matri</p>
+</li>
+<li>
+<p>4492a8e029 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</p>
+</li>
+<li>
+<p>5202f7495d Merge branch ‘feat/12320-thread-cross-device’ into feat/12320-thread-device-service</p>
+</li>
+<li>
+<p>142a4a26d6 docs(desktop): fold review nits into the run sandbox threat model</p>
+</li>
+<li>
+<p>58ca08581e build(omo-native): regenerate service-auth.generated.js for the delegated-channel fix</p>
+</li>
+<li>
+<p>b836abc740 fix(device-service-core): the delegated channel rides the attach’s own event listener</p>
+</li>
+<li>
+<p>918029c8a1 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</p>
+</li>
+<li>
+<p>11a3a8a2a0 feat(device-service-core,omo-native): delegated replies for remote attach; local API client synced (DS2b D5)</p>
+</li>
+<li>
+<p>145f44e41a Merge origin/dev (8c08758767) into feat/ds2b-remote-attach-forward-all</p>
+</li>
+<li>
+<p>e9f7e11aaf docs(changes): add unreleased fragment for #12313</p>
+</li>
+<li>
+<p>ed2ab37a08 Merge remote-tracking branch ‘origin/dev’ into cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</p>
+</li>
+<li>
+<p>67f3cb9a5c docs(desktop): one non-blocking instance-lock semantics through idle exit</p>
+</li>
+<li>
+<p>f53a08ec93 Merge remote-tracking branch ‘origin/feat/11262-keychain-store’ into feat/11262-keychain-handoff</p>
+</li>
+<li>
+<p>7bc204551f Merge remote-tracking branch ‘origin/feat/11262-session-lock-lease’ into feat/11262-keychain-store</p>
+</li>
+<li>
+<p>52ae9e4045 Merge remote-tracking branch ‘origin/feat/11262-keychain-client’ into feat/11262-keychain-store</p>
+</li>
+<li>
+<p>08e3827109 Merge remote-tracking branch ‘origin/dev’ into feat/11262-session-lock-lease</p>
+</li>
+<li>
+<p>72489d7aa9 Merge remote-tracking branch ‘origin/dev’ into feat/11262-keychain-client</p>
+</li>
+<li>
+<p>6b91d87e61 Merge remote-tracking branch ‘origin/feat/11262-keychain-store’ into feat/11262-keychain-handoff</p>
+</li>
+<li>
+<p>37d3739107 fix(service-auth): the hermetic test store is never helper-eligible; locked reads stay on the view (#11589 review)</p>
+</li>
+<li>
+<p>4a91c7d55a Merge remote-tracking branch ‘origin/feat/11262-keychain-store’ into feat/11262-keychain-handoff</p>
+</li>
+<li>
+<p>928bbb9fd1 fix(service-auth): a launcher-injected Bun.secrets never counts as the real macOS store (#11262)</p>
+</li>
+<li>
+<p>551500a1b0 docs(desktop): fold #12235 review receipt (stale-socket race, UDS stop restart test, client server-uid check)</p>
+</li>
+<li>
+<p>625cc6d7a1 Merge remote-tracking branch ‘origin/feat/11262-keychain-store’ into feat/11262-keychain-handoff</p>
+</li>
+<li>
+<p>8f6f76bbb9 Merge remote-tracking branch ‘origin/feat/11262-keychain-base’ into feat/11262-keychain-store</p>
+</li>
+<li>
+<p>affc79bfc3 Merge remote-tracking branch ‘origin/feat/11262-session-lock-lease’ into feat/11262-keychain-base</p>
+</li>
+<li>
+<p>a43f98f316 Merge remote-tracking branch ‘origin/dev’ into feat/11262-session-lock-lease</p>
+</li>
+<li>
+<p>78ea421361 Merge remote-tracking branch ‘origin/dev’ into feat/11262-keychain-client</p>
+</li>
+<li>
+<p>00e2218641 test(release): run the chained restore and verify steps in their own shells, as CI does (#11262 RULING-77)</p>
+</li>
+<li>
+<p>d44c1aaa69 fix(service-auth): hand-off spawns through the runtime shims; #11613 tests on the merged lock and session contracts (#11262)</p>
+</li>
+<li>
+<p>6586b20c7d docs(desktop): cover already-running daemons in the threat model startup order</p>
+</li>
+<li>
+<p>9f6c700ab6 Merge remote-tracking branch ‘origin/feat/11262-keychain-store’ into feat/11262-keychain-handoff</p>
+</li>
+<li>
+<p>a38323ddc9 fix(service-auth): keep keychain helper switches module-private for knip (#11262)</p>
+</li>
+<li>
+<p>c6e9c29371 Merge remote-tracking branch ‘origin/feat/11262-keychain-client’ into feat/11262-keychain-store</p>
+</li>
+<li>
+<p>49e6a359c2 fix(service-auth): keep the helper path on dev’s credential contracts (#11262)</p>
+</li>
+<li>
+<p>3429f57777 fix(service-auth): spawn the helper and codesign through the shared runtime shims (#11262)</p>
+</li>
+<li>
+<p>dafef61c60 fix(service-auth): load the keychain interaction switch through the bun-ffi shim (#11262)</p>
+</li>
+<li>
+<p>c387722106 Merge remote-tracking branch ‘origin/feat/11262-session-lock-lease’ into feat/11262-keychain-store</p>
+</li>
+<li>
+<p>ca75f44806 Merge remote-tracking branch ‘origin/feat/11262-keychain-client’ into feat/11262-keychain-store</p>
+</li>
+<li>
+<p>4db6b4a694 Merge remote-tracking branch ‘origin/dev’ into feat/11262-session-lock-lease</p>
+</li>
+<li>
+<p>6973a21899 fix(service-auth): keep module-private helpers unexported until a consumer lands (#11262)</p>
+</li>
+<li>
+<p>e337947729 Merge remote-tracking branch ‘origin/dev’ into feat/11262-keychain-client</p>
+</li>
+<li>
+<p>ee84143223 feat(omo-native): remote attach forwards every non-plumbing record to the host (DS2b G1, M6)</p>
+</li>
+<li>
+<p>38521eacbb docs(changes): name the bunshin-ts SDK fragment after #12258</p>
+</li>
+<li>
+<p>902957b842 docs(desktop): re-pin the run sandbox matrix to dev 7ad7757ad9</p>
+</li>
+<li>
+<p>6648324cb5 docs(desktop): fold advisory review round 2 into the run sandbox threat model</p>
+</li>
+<li>
+<p>bc1958e614 docs(desktop): fold advisory review round 1 into the run sandbox threat model</p>
+</li>
+<li>
+<p>3abab5ea6b docs(desktop): computer.run QuickJS sandbox threat model and compatibility matrix</p>
+</li>
+<li>
+<p>8bbf92ac47 feat(desktop-backend-fake): scripting surface for identity, focus reads, hits, user input, epochs</p>
+</li>
+<li>
+<p>10caee86f9 docs(desktop): fold threat model review round 2 (fd-based daemon check, startup order, notifications, attach guard)</p>
+</li>
+<li>
+<p>78575b8be3 docs(desktop): fold threat model review round 1 (squatting, Windows pipe, citations)</p>
+</li>
+<li>
+<p>ce06efcc89 docs(desktop): attach and —serve multi-connection threat model</p>
+</li>
+<li>
+<p>11b2ee2e64 fix(team-core): write the process-start line when a lock is handed over</p>
+</li>
+<li>
+<p>e2d66a23be test(team-core): await the async lock record builder the base now returns</p>
+</li>
+<li>
+<p>d36ddc1507 Merge remote-tracking branch ‘origin/dev’ into bw-redbatch/11578-merge</p>
+</li>
+<li>
+<p>5a8c2f2d59 Merge remote-tracking branch ‘origin/fix/11997-fixture-classifier’ into wt12064</p>
+</li>
+<li>
+<p>83988f9368 Merge remote-tracking branch ‘origin/feat/11997-win32-memsync-channel’ into wt12053</p>
+</li>
+<li>
+<p>66e9118a57 chore(knip): register the compiled channel fixture as a by-path entry (#11997)</p>
+</li>
+<li>
+<p>7bfd74a3a6 docs(changes): add the #12064 fragment (#11997)</p>
+</li>
+<li>
+<p>5c57e554fa Merge remote-tracking branch ‘origin/fix/11997-fixture-classifier’ into wt12064</p>
+</li>
+<li>
+<p>a4952f047c Merge remote-tracking branch ‘origin/feat/11997-win32-memsync-channel’ into fix/11997-fixture-classifier</p>
+</li>
+<li>
+<p>a7a3604038 chore(bundle): raise omo.js budget for the win32 memsync channel stack</p>
+</li>
+<li>
+<p>0da98477f7 Merge #12053 head 0ead4eeef6 into the launch-classification guard (#11997)</p>
+</li>
+<li>
+<p>3500f5dcab Merge #12025 top 6b81eb64a (dev ebaf17c7fa) into the #12053 follow-up (#11997)</p>
+</li>
+<li>
+<p>ca3db0a512 Merge dev (ebaf17c7fa) into the #12008 &#x3C;- #12025 stack top (#11997)</p>
+</li>
+<li>
+<p>067e9dfa55 test(memory): guard that the launch classification module imports nothing (#11997)</p>
+</li>
+<li>
+<p>855a0237ed docs(changes): fragment for #12053</p>
+</li>
+<li>
+<p>d01a4c98ad refactor(memory): share the launch classification between omo.js and the compiled fixture (#11997)</p>
+</li>
+<li>
+<p>76940ff623 Merge dev (6385b29a5a) into the #12008 &#x3C;- #12025 stack top (#11997)</p>
+</li>
+<li>
+<p>b9552978ab test(memory): compiled-engine fixture uses #12008’s sidecar selection API (#11997)</p>
+</li>
+<li>
+<p>b04fb326ff Merge #12008 (67758ea4f8: dev merge + omo.js slim) into the #11997 win32 receiver</p>
+</li>
+<li>
+<p>65786dd30d fix(memory): move the Worker-port answer and launch read out of omo.js</p>
+</li>
+<li>
+<p>c95a11289f Merge remote-tracking branch ‘origin/dev’ into feat/memsync-host-source-selector</p>
+</li>
+<li>
+<p>75a225e6ab refactor(memory): drop the unreachable platform_not_supported reason; channel tests stop overriding process.platform (#11997 review LOWs)</p>
+</li>
+<li>
+<p>3a8145347a test(memory): compiled-engine fixture claims through #12008’s lazy desktop claim (#11997)</p>
+</li>
+<li>
+<p>cd95702521 Merge #12008 (8006d93e7f) into the #11997 win32 receiver</p>
+</li>
+<li>
+<p>83ef8c061d fix(memory): keep the memory-sync selector out of omo.js</p>
+</li>
+<li>
+<p>2e5271cd4a fix(memory): changelog fragment, drained fixture exit, ignored spare fds in the compiled test (#11997 review)</p>
+</li>
+<li>
+<p>4da286068c docs(changes): note desktop memory sync selecting the desktop account</p>
+</li>
+<li>
+<p>e4a535162c chore(knip): name the engine fixture’s default export as loaded by path</p>
+</li>
+<li>
+<p>c534a444a9 test(memory): launch the real engine with a fresh environment</p>
+</li>
+<li>
+<p>b2788fe6c4 test(memory): prove the real engine claims the desktop memory-sync channel at startup</p>
+</li>
+<li>
+<p>ee5495928f fix(memory): observe workers with injected accounts</p>
+</li>
+<li>
+<p>42c9958b48 feat(memory): prestage host account source selection</p>
+</li>
+<li>
+<p>4f8d888476 Merge remote-tracking branch ‘origin/dev’ into feat/11262-session-lock-lease</p>
+</li>
+<li>
+<p>9be8431861 Merge remote-tracking branch ‘origin/dev’ into feat/11262-session-lock-lease</p>
+</li>
+<li>
+<p>e794cfa959 Merge remote-tracking branch ‘origin/dev’ into feat/11262-session-lock-lease</p>
+</li>
+<li>
+<p>70e99d0bde Merge remote-tracking branch ‘origin/dev’ into feat/11262-session-lock-lease</p>
+</li>
+<li>
+<p>d8660ba54b test(service-auth): pin the in-flight attach and the release order directly (#11262)</p>
+</li>
+<li>
+<p>e87aa7a2b8 ci(release): omo-runtime-capabilities.json is an unconditionally required release asset (#11262 RULING-77)</p>
+</li>
+<li>
+<p>6ab56a81f2 Merge remote-tracking branch ‘origin/feat/11262-keychain-ci’ into feat/11262-keychain-handoff</p>
+</li>
+<li>
+<p>f02ea5a1c1 fix(service-auth): #11589 delta folds; merges after #11580 (RULING-75) (#11262)</p>
+</li>
+<li>
+<p>965b3366e2 Merge remote-tracking branch ‘origin/feat/11262-keychain-ci’ into feat/11262-keychain-handoff</p>
+</li>
+<li>
+<p>8e0d0ccb56 fix(service-auth): RULING-74 desktop layout and a runtime-declared hand-off capability (#11262)</p>
+</li>
+<li>
+<p>37788fee92 test(service-auth): an already-shipped runtime gets no hand-off and the CLI shows exactly one dialog (#11262)</p>
+</li>
+<li>
+<p>ad35b8839a Merge remote-tracking branch ‘origin/feat/11262-keychain-store’ into feat/11262-keychain-handoff</p>
+</li>
+<li>
+<p>e63d9b6079 fix(service-auth): regenerate bundles from this worktree; race-free prompt lock; tests for every fold (#11262)</p>
+</li>
+<li>
+<p>5b918d441a fix(service-auth): hand off only to a runtime that ships the helper; a marked child never prompts (#11262)</p>
+</li>
+<li>
+<p>cdedc60d56 fix(service-auth): verify the whole desktop bundle before a hand-off; the hand-off child never prompts (#11262)</p>
+</li>
+<li>
+<p>d1a807df4b Merge remote-tracking branch ‘origin/feat/11262-keychain-store’ into feat/11262-keychain-handoff</p>
+</li>
+<li>
+<p>d509403b08 fix(service-auth): one keychain state per process; rotating retire slots; compiled helper for every command (#11262)</p>
+</li>
+<li>
+<p>1bd153ce29 docs(changes): fragment for #11613</p>
+</li>
+<li>
+<p>1a5550919a feat(service-auth): creator hand-off before any prompt; omo doctor keychain helper line (#11262)</p>
+</li>
+<li>
+<p>7ce3af4ebd test(service-auth): a no-UI approve answering locked is never remembered as a Deny (#11262)</p>
+</li>
+<li>
+<p>1b2ab0c08d fix(service-auth): typed pin failures, no cached failure; folds from the #11586 delta (#11262)</p>
+</li>
+<li>
+<p>f2f180d102 Merge remote-tracking branch ‘origin/feat/11262-keychain-client’ into feat/11262-keychain-store</p>
+</li>
+<li>
+<p>55349b77e0 test(service-auth): label the native-build hook budget a backstop, cause unconfirmed (#11607)</p>
+</li>
+<li>
+<p>f641e99340 Merge remote-tracking branch ‘origin/feat/11262-keychain-helper’ into feat/11262-keychain-client</p>
+</li>
+<li>
+<p>1996fa3a5e refactor(service-auth): move the helper wiring out of keystore.ts; exact lease temp names (#11262)</p>
+</li>
+<li>
+<p>cfb083c015 Merge remote-tracking branch ‘origin/feat/11262-keychain-client’ into feat/11262-keychain-store</p>
+</li>
+<li>
+<p>d2cf502406 fix(service-auth): reuse one pinned helper copy and report pin failures as a typed result (#11262)</p>
+</li>
+<li>
+<p>662d2748a3 test(service-auth): give the keychain-fixture hooks a native-build budget (#11262)</p>
+</li>
+<li>
+<p>20dd678233 fix(service-auth): run only a pinned helper copy, re-checked before every spawn (#11262)</p>
+</li>
+<li>
+<p>e612f587b0 feat(service-auth): read and write the macOS sign-in through the signed keychain helper (#11262)</p>
+</li>
+<li>
+<p>fd4a15500a Merge remote-tracking branch ‘origin/feat/11262-session-lock-lease’ into feat/11262-keychain-store</p>
+</li>
+<li>
+<p>75993ef4dd docs(changes): fragment for #11586</p>
+</li>
+<li>
+<p>2ffb19e27f test(service-auth): pin verified fall-through past an invalid helper copy (#11262)</p>
+</li>
+<li>
+<p>450101bf3d feat(service-auth): keychain helper client modules (#11262)</p>
+</li>
+<li>
+<p>1154fb2e93 fix(team-core): restore a handed-over lock under the record’s reclaim guard (#11262)</p>
+</li>
+<li>
+<p>c0f9bf7927 docs(changes): fragment for #11578</p>
+</li>
+<li>
+<p>b4f4260234 feat(team-core): session-lock lease that hands the lock to a child process (#11262)</p>
+</li>
+</ul>
+<p><strong>Thank you to 1 community contributor:</strong></p>
+<ul>
+<li>@cynkai:
+<ul>
+<li>fix(audit): keep changes.md logs out of the agent-command-string scan (#12609)</li>
+<li>test(memory-core): give the malformed-PEM redaction bound room for loaded runners (#12693)</li>
+<li>test(memory-core): assert the malformed-PEM scan scales linearly instead of a wall-clock bound (#12693)</li>
+<li>test(device-service-core): name the registrant events seen when a recorder wait runs out (refs #12733)</li>
+<li>test(device-service-core): time each registrant event relative to the wait in a run-out message (#12733)</li>
+</ul>
+</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#702C00">bun</span><span style="color:#032563"> add</span><span style="color:#023B95"> -g</span><span style="color:#032563"> omo-ai</span></span></code></pre>
+<hr>
+<blockquote>
+<p><strong>Source</strong> <a href="https://github.com/code-yeongyu/oh-my-openagent">code-yeongyu/oh-my-openagent</a> · <code>v5.1.63</code> · 2026-11-07 · <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.63">upstream release</a></p>
+</blockquote>
+<p><em>Mirrored verbatim for indexing. All rights belong to the upstream project.</em></p></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes come from the upstream project and are kept in full below. The upgrade verdict, diagram and analysis on this page are written by STAGS. Copyright remains with the upstream authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.64"> <span class="k">← Next</span> <span class="t">v5.1.64</span> </a> <a href="/releases/oh-my-openagent/5.1.62"> <span class="k">Previous →</span> <span class="t">v5.1.62</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.63" target="_blank" rel="noopener"> <span>Original on GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">On this page</summary> <nav> <a href="#changed" class="lv3">Changed</a><a href="#fixed" class="lv3">Fixed</a><a href="#added" class="lv3">Added</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Version history</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/releases/oh-my-openagent" class="mono rail-all"> View all 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, published daily.</p> </div> <div class="footer-col"> <h3>Track</h3> <ul> <li><a href="/releases">Releases</a></li> <li><a href="/projects">Projects</a></li> <li><a href="/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Archive</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Chinese archive</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Technical notes</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privacy policy</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes belong to their upstream projects.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Search releases"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Search releases, projects, versions…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

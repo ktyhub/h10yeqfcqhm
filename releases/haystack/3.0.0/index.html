@@ -1,0 +1,979 @@
+<!DOCTYPE html><html lang="en" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>haystack v3.0.0 — STAGS NextStack</title><meta name="description" content="Haystack 3.0 is a major release for building production-grade agents with full control and flexibility. It ships a wave of new capabilities: a more capable Agent with hooks and first-class skills, built-in run…"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking changes, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/releases/haystack/3.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/releases.xml"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="haystack v3.0.0 — STAGS NextStack"><meta property="og:description" content="Haystack 3.0 is a major release for building production-grade agents with full control and flexibility. It ships a wave of new capabilities: a more capable Agent with hooks and first-class skills, built-in run…"><meta property="og:url" content="https://www.stags.cn/releases/haystack/3.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"en","description":"STAGS indexes release notes from infrastructure and AI projects — breaking changes, deprecations and migrations — in one English-first feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/releases/haystack/3.0.0/#article","headline":"haystack v3.0.0 release notes","datePublished":"2026-07-20","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/deepset-ai/haystack"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Skip to content</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/" class="brand" aria-label="STAGS NextStack — Open-source release intelligence"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/releases">Releases</a><a href="/projects">Projects</a><a href="/topics">Topics</a><a href="/compare">Compare</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/releases" class="navmenu-item">Releases</a><a href="/projects" class="navmenu-item">Projects</a><a href="/topics" class="navmenu-item">Topics</a><a href="/compare" class="navmenu-item">Compare</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Search releases"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">EN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/haystack/3.0.0/" hreflang="en" lang="en" aria-current="true" data-on="true"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/releases" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/haystack/3.0.0/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/haystack/3.0.0/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/haystack/3.0.0/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/haystack/3.0.0/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/haystack/3.0.0/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/haystack/3.0.0/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/haystack/3.0.0/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/haystack/3.0.0/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/haystack/3.0.0/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/haystack/3.0.0/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/haystack/3.0.0/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/haystack/3.0.0/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/haystack/3.0.0/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/haystack/3.0.0/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/haystack/3.0.0/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/haystack/3.0.0/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/haystack/3.0.0/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/haystack/3.0.0/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/haystack/3.0.0/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/haystack/3.0.0/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/haystack/3.0.0/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/haystack/3.0.0/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/haystack/3.0.0/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/haystack/3.0.0/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/haystack/3.0.0/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/haystack/3.0.0/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/haystack/3.0.0/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/haystack/3.0.0/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/haystack/3.0.0/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/haystack/3.0.0/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/haystack/3.0.0/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/haystack/3.0.0/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/haystack/3.0.0/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/">Home</a> <span class="sep">/</span> <a href="/releases">Releases</a> <span class="sep">/</span> <a href="/releases/haystack">haystack</a> </nav> <h1 class="detail-title"> <span class="p">haystack</span> v3.0.0 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>11594 words · 53 min read</span>  <span class="by-mode mode-mirror">Verbatim mirror</span> </div> <div class="detail-meta"> <span class="chip chip--major">major</span> <span><span class="k">Published</span>Jul 20, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/deepset-ai/haystack" target="_blank" rel="noopener"> <span class="k">Source</span>deepset-ai/haystack </a>   <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/releases/haystack/3.0.0/">Copy link</button> </div> </header> <div class="article-body">       <section data-strength="weak" class="prose analysis-body"><h1 id="haystack-v300">haystack v3.0.0</h1>
+<h2 id="highlights">Highlights</h2>
+<ul>
+<li>
+<p><strong>Unified <code>Pipeline</code></strong> — <code>AsyncPipeline</code> is removed; replace it with <code>Pipeline</code> and use <code>run_async</code>, <code>run_async_generator</code>, or <code>stream</code>. Unlike the old async wrapper, synchronous <code>Pipeline.run</code> executes components sequentially and does not accept <code>concurrency_limit</code>; serving applications should adopt async execution, concurrent tool calls, and streaming.</p>
+</li>
+<li>
+<p><strong><code>Agent</code> redesign</strong> — Agents now own tool execution, so standalone <code>ToolInvoker</code> usage must be replaced. New hooks (<code>before_run</code>, <code>before_llm</code>, <code>before_tool</code>, <code>after_tool</code>, <code>on_exit</code>, <code>after_run</code>), first-class <code>SkillToolset</code>, runtime <code>tools=...</code>, async tools, built-in usage metrics, and step-level tracing enable guardrails, human-in-the-loop flows, and better observability; migrate human confirmation to <code>ConfirmationHook</code>.</p>
+</li>
+<li>
+<p><strong>Dependency and API migration required</strong> — Legacy generators including <code>OpenAIGenerator</code> and <code>AzureOpenAIGenerator</code> are removed; use Chat Generators, whose <code>replies</code> now contain <code>ChatMessage</code> objects with text in <code>.text</code>. Thirty components—including Sentence Transformers, Whisper, spaCy, SerperDev, and Datadog/OpenTelemetry tracers—moved to independently installed <code>haystack-integrations</code> packages, requiring installation and import changes; <code>DALLEImageGenerator</code> is now <code>OpenAIImageGenerator</code>.</p>
+</li>
+<li>
+<p><strong>Security and lifecycle changes</strong> — <code>Pipeline.load</code>, <code>loads</code>, and <code>from_dict</code> now enforce a trusted-module allowlist; custom components require <code>allowed_modules=["mypkg.*"]</code>, <code>HAYSTACK_DESERIALIZATION_ALLOWLIST</code>, or <code>allow_deserialization_module(...)</code>—use <code>unsafe=True</code> only for fully trusted data. External resources and missing API-key errors now surface during <code>warm_up</code>, tracing must be explicitly enabled, and logging no longer reconfigures <code>structlog</code> globally.</p>
+</li>
+<li>
+<p><strong>Data/behavioral breaks and upgrade verdict</strong> — This is a substantial major release, not a re-tag: templates now require all variables by default (<code>required_variables=None</code> restores prior behavior), state-injected tool arguments must use <code>inputs_from_state</code>, and built-in names such as <code>continue_run</code>, <code>step_count</code>, <code>token_usage</code>, and <code>tool_call_counts</code> are reserved in <code>Agent.state_schema</code>. Documents with non-empty <code>meta</code> receive different auto-generated <code>Document.id</code> values and may need re-ingestion; async-serving and advanced-agent users should upgrade, while stable 2.x applications can skip until these migrations are handled.</p>
+</li>
+</ul>
+<h2 id="️-highlights">⭐️ Highlights</h2>
+<p>Haystack 3.0 is a major release for building <strong>production-grade agents with full control and flexibility</strong>. It ships a wave of new capabilities: a more capable <code>Agent</code> with hooks and first-class skills, built-in run introspection, first-class async for serving, a leaner core, and safer pipeline loading.</p>
+<p>A few small, intentional breaking changes come with it but our <a href="https://docs.haystack.deepset.ai/docs/migration">Migration Guide</a> and <strong>Upgrading to Haystack 3.0</strong> make it easy to upgrade.</p>
+<h3 id="-a-more-capable-adaptable-agent">🤖 A more capable, adaptable <code>Agent</code></h3>
+<p>The <code>Agent</code> gained a general-purpose <strong>hooks system</strong> and now owns tool execution end to end (the standalone <code>ToolInvoker</code> has been <strong>removed</strong>). Hooks at <code>before_run</code>, <code>before_llm</code>, <code>before_tool</code>, <code>after_tool</code>, <code>on_exit</code>, and <code>after_run</code> let you shape behavior, enforce guardrails, and add human-in-the-loop checkpoints without touching the agent’s internals:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.agents </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Agent</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators.chat </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIChatGenerator</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.hooks </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> hook</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">@hook</span></span>
+<span class="line"><span style="color:#A0111F">def</span><span style="color:#622CBC"> audit_tool_calls</span><span style="color:#0E1116">(state):</span></span>
+<span class="line"><span style="color:#0E1116">    pending </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> state.data[</span><span style="color:#032563">"messages"</span><span style="color:#0E1116">][</span><span style="color:#A0111F">-</span><span style="color:#023B95">1</span><span style="color:#0E1116">].tool_calls</span></span>
+<span class="line"><span style="color:#023B95">    print</span><span style="color:#0E1116">(</span><span style="color:#A0111F">f</span><span style="color:#032563">"about to run: </span><span style="color:#A0111F">{</span><span style="color:#0E1116">[tc.tool_name </span><span style="color:#A0111F">for</span><span style="color:#0E1116"> tc </span><span style="color:#A0111F">in</span><span style="color:#0E1116"> pending]</span><span style="color:#A0111F">}</span><span style="color:#032563">"</span><span style="color:#0E1116">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">agent </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Agent(</span></span>
+<span class="line"><span style="color:#702C00">    chat_generator</span><span style="color:#A0111F">=</span><span style="color:#0E1116">OpenAIChatGenerator(),</span></span>
+<span class="line"><span style="color:#702C00">    tools</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[</span><span style="color:#023B95">...</span><span style="color:#0E1116">],</span></span>
+<span class="line"><span style="color:#702C00">    hooks</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span><span style="color:#032563">"before_tool"</span><span style="color:#0E1116">: [audit_tool_calls]},</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+<p>Built on this foundation:</p>
+<ul>
+<li><strong>Skills as first-class citizens</strong> — <code>SkillToolset</code> discovers skills through <strong>progressive disclosure</strong>, so the model sees only names and one-line descriptions until it loads one, keeping context lean.</li>
+<li><strong>Dynamic tool selection at runtime</strong> — pass <code>tools=...</code> to <code>run</code> / <code>run_async</code> so one reusable Agent serves different teams, tenants, and tasks.</li>
+<li><strong>Native async tools</strong> — <code>@tool</code> routes <code>async def</code> callables to a <code>Tool</code>’s new <code>async_function</code>.</li>
+<li><strong>Human-in-the-Loop is now a <code>before_tool</code> hook</strong> (<code>ConfirmationHook</code>). ⚠️</li>
+<li><strong>Tool result offloading</strong> (<code>ToolResultOffloadHook</code>) writes large results to a store and leaves a compact pointer in the conversation.</li>
+</ul>
+<h3 id="-built-in-introspection-and-observability">🔎 Built-in introspection and observability</h3>
+<p>Agents now expose <code>step_count</code>, <code>token_usage</code>, and <code>tool_call_counts</code> as built-in state. React to them to compact context when the window fills, cap runaway tool loops, or route to a cheaper approach past a budget threshold. Tracing now emits dedicated step-level spans (<code>haystack.agent.step</code> with nested <code>.llm</code> / <code>.tool</code> children) tagged with the tools actually used, so you can see exactly what your agent did. ⚠️</p>
+<h3 id="-a-core-built-for-serving-first-class-async">⚡ A core built for serving: first-class async</h3>
+<p><code>Pipeline</code> and <code>AsyncPipeline</code> are now <strong>one class</strong> — no more switching between them. A single <code>Pipeline</code> exposes <code>run</code>, <code>run_async</code>, <code>run_async_generator</code>, and <code>stream</code>; serialized pipelines, <code>SuperComponent</code>s, and <code>PipelineTool</code>s load as <code>Pipeline</code> instances. ⚠️</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Pipeline</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">pipeline </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Pipeline()</span></span>
+<span class="line"><span style="color:#0E1116">result </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> pipeline.run(data)                 </span><span style="color:#66707B"># synchronous</span></span>
+<span class="line"><span style="color:#0E1116">result </span><span style="color:#A0111F">=</span><span style="color:#A0111F"> await</span><span style="color:#0E1116"> pipeline.run_async(data)     </span><span style="color:#66707B"># asynchronous</span></span></code></pre>
+<p>Concurrent tool calls and token-by-token streaming come standard: <code>Pipeline.stream()</code> yields <code>StreamingChunk</code>s as they’re produced and exposes the final output on <code>handle.result</code> — the lower latency and streaming UX serving apps need. Components and <code>Pipeline</code> also get a symmetric lifecycle — <code>warm_up</code> to acquire, <code>close</code> to release — so long-running services don’t leak connections, GPU memory, or file handles. External resources (and API keys) are now created at <code>warm_up</code>, not in <code>__init__</code>. ⚠️</p>
+<h3 id="-a-leaner-faster-moving-framework-️">🧱 A leaner, faster-moving framework ⚠️</h3>
+<p>Legacy Generators are gone, <code>haystack-experimental</code> is no longer a core dependency, and 30 components now live in independently released packages in <a href="https://github.com/deepset-ai/haystack-core-integrations">haystack-core-integrations</a>: Sentence Transformers, local &#x26; API Hugging Face, Whisper, spaCy/langdetect, Tika and Azure OCR, SerperDev/SearchApi, OpenAPI connectors, and the Datadog/OpenTelemetry tracers. As a result, there are fewer transitive dependencies to audit and we can ship independent of the core release cycle. Migration is an install plus an import change:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#66707B"># pip install sentence-transformers-haystack</span></span>
+<span class="line"><span style="color:#66707B"># Before: from haystack.components.embedders import SentenceTransformersTextEmbedder</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.embedders.sentence_transformers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> SentenceTransformersTextEmbedder</span></span></code></pre>
+<p>The full old → new import table is in <a href="https://github.com/deepset-ai/haystack/blob/main/MIGRATION.md#components-moved-to-external-packages">MIGRATION.md</a>.</p>
+<h3 id="-chat-generators-everywhere-legacy-generators-removed-️">💬 Chat Generators everywhere (legacy Generators removed) ⚠️</h3>
+<p><code>OpenAIGenerator</code>, <code>AzureOpenAIGenerator</code>, <code>HuggingFaceAPIGenerator</code>, and <code>HuggingFaceLocalGenerator</code> have been <strong>removed</strong> in favor of their Chat Generator counterparts. To ease the switch, all Chat Generators now accept a plain <code>str</code> for <code>messages</code>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#66707B"># Before</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIGenerator</span></span>
+<span class="line"><span style="color:#0E1116">text </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> OpenAIGenerator().run(</span><span style="color:#032563">"What is NLP?"</span><span style="color:#0E1116">)[</span><span style="color:#032563">"replies"</span><span style="color:#0E1116">][</span><span style="color:#023B95">0</span><span style="color:#0E1116">]        </span><span style="color:#66707B"># str</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B"># After</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators.chat </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIChatGenerator</span></span>
+<span class="line"><span style="color:#0E1116">reply </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> OpenAIChatGenerator().run(</span><span style="color:#032563">"What is NLP?"</span><span style="color:#0E1116">)[</span><span style="color:#032563">"replies"</span><span style="color:#0E1116">][</span><span style="color:#023B95">0</span><span style="color:#0E1116">]    </span><span style="color:#66707B"># ChatMessage</span></span>
+<span class="line"><span style="color:#0E1116">text </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> reply.text                                                 </span><span style="color:#66707B"># str; metadata in reply.meta</span></span></code></pre>
+<p><code>DALLEImageGenerator</code> was also renamed to <code>OpenAIImageGenerator</code>. ⚠️</p>
+<h3 id="-safer-pipeline-loading-️">🔒 Safer pipeline loading ⚠️</h3>
+<p>Pipeline deserialization (<code>Pipeline.load</code> / <code>loads</code> / <code>from_dict</code>) is now gated by a <strong>trusted-module allowlist</strong> (<code>haystack</code>, <code>haystack_integrations</code>, <code>haystack_experimental</code>, <code>builtins</code>, <code>typing</code>, <code>collections</code> by default), and dangerous builtins like <code>eval</code>, <code>exec</code>, <code>open</code>, and <code>getattr</code> can no longer be resolved. Allowlist custom modules when needed:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#0E1116">Pipeline.load(fp, </span><span style="color:#702C00">allowed_modules</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[</span><span style="color:#032563">"mypkg.*"</span><span style="color:#0E1116">])   </span><span style="color:#66707B"># or HAYSTACK_DESERIALIZATION_ALLOWLIST / allow_deserialization_module(...)</span></span>
+<span class="line"><span style="color:#0E1116">Pipeline.load(fp, </span><span style="color:#702C00">unsafe</span><span style="color:#A0111F">=</span><span style="color:#023B95">True</span><span style="color:#0E1116">)                    </span><span style="color:#66707B"># only if you fully trust the source</span></span></code></pre>
+<h3 id="-testing-without-the-api-bill">🧪 Testing without the API bill</h3>
+<p>Newly added mock components mean no API keys, no network, no flaky CI for testing and prototyping. <code>MockChatGenerator</code> returns predefined responses, <code>MockTextEmbedder</code> and <code>MockDocumentEmbedder</code> return stable, hash-derived embeddings.</p>
+<h3 id="a-few-smaller-breaking-changes-to-know-about">A few smaller breaking changes to know about</h3>
+<ul>
+<li><strong>Required template variables by default</strong> — <code>Agent</code>, <code>PromptBuilder</code>, and <code>ChatPromptBuilder</code> now treat every Jinja2 variable as required (<code>required_variables=None</code> restores the old behavior); a new <code>{% insert %}</code> tag interleaves runtime messages. ⚠️</li>
+<li><strong>No more implicit <code>State</code> injection by name</strong> — tools must declare <code>inputs_from_state</code> explicitly to read a <code>State</code> value; same-named parameters no longer fill in automatically. ⚠️</li>
+<li><strong>Deterministic <code>Document.id</code></strong> — computed from canonical, key-sorted JSON of <code>meta</code>, so documents with non-empty <code>meta</code> get different IDs than in 2.x. ⚠️</li>
+<li><strong>Scoped logging</strong> — <code>configure_logging</code> attaches to Haystack’s own loggers; importing Haystack no longer reconfigures <code>structlog</code> process-wide. ⚠️</li>
+<li><strong>Explicit tracing</strong> — no longer auto-enabled; add an <code>OpenTelemetryConnector</code> / <code>DatadogConnector</code> or call <code>tracing.enable_tracing(...)</code>. ⚠️</li>
+</ul>
+<p>See the <strong>Upgrade Notes</strong> below for the full list.</p>
+<h2 id="️-upgrade-notes">⬆️ Upgrade Notes</h2>
+<ul>
+<li>
+<p><code>AsyncPipeline</code> has been removed. Its asynchronous capabilities are now part of the single <code>Pipeline</code> class, which provides both a synchronous <code>run</code> method and the asynchronous <code>run_async</code>, <code>run_async_generator</code>, and <code>stream</code> methods (mirroring how components expose <code>run</code> and <code>run_async</code>).</p>
+<p>To migrate, replace <code>AsyncPipeline</code> with <code>Pipeline</code>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#66707B"># Before</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> AsyncPipeline</span></span>
+<span class="line"><span style="color:#0E1116">pipeline </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> AsyncPipeline()</span></span>
+<span class="line"><span style="color:#0E1116">result </span><span style="color:#A0111F">=</span><span style="color:#A0111F"> await</span><span style="color:#0E1116"> pipeline.run_async(data)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B"># After</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Pipeline</span></span>
+<span class="line"><span style="color:#0E1116">pipeline </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Pipeline()</span></span>
+<span class="line"><span style="color:#0E1116">result </span><span style="color:#A0111F">=</span><span style="color:#A0111F"> await</span><span style="color:#0E1116"> pipeline.run_async(data)</span></span></code></pre>
+<p>Serialized pipelines, <code>SuperComponent</code>s, and <code>PipelineTool</code>s are loaded as <code>Pipeline</code> instances.</p>
+<p><code>Pipeline.run</code> runs synchronously and blocks until completion; in an async context use <code>await pipeline.run_async(...)</code>. The former <code>AsyncPipeline.run</code> was a synchronous wrapper around the concurrent engine, so to preserve that behavior use <code>asyncio.run(pipeline.run_async(...))</code>. Note that <code>Pipeline.run</code> executes components sequentially and does not accept <code>concurrency_limit</code>.</p>
+<p>Both synchronous and asynchronous runs are traced under a single <code>haystack.pipeline.run</code> operation name, distinguished by a <code>haystack.pipeline.execution_mode</code> tag (<code>sync</code> or <code>async</code>). Previously, asynchronous runs used the <code>haystack.async_pipeline.run</code> operation name.</p>
+</li>
+<li>
+<p><code>continue_run</code> is now a reserved key in <code>Agent.state_schema</code> (set by an <code>on_exit</code> hook to keep the Agent running). Passing it via the <code>state_schema</code> argument now raises <code>ValueError</code>. Rename any conflicting state key (e.g. <code>my_continue_run</code>) to migrate.</p>
+</li>
+<li>
+<p><code>Agent</code> no longer validates <code>exit_conditions</code> against tool names at initialization. Exit conditions are now evaluated at runtime, so a condition naming a tool that is loaded later — e.g. a tool passed at runtime or one discovered by <code>SearchableToolset</code> — works as expected. Consequently, an unknown exit-condition name no longer raises a <code>ValueError</code> at construction.</p>
+</li>
+<li>
+<p>Tool support is now validated against the tools resolved for each run, not only the tools provided at initialization. Passing tools at runtime via <code>run(tools=...)</code> to a chat generator that does not support tools now raises a <code>TypeError</code> instead of silently ignoring them.</p>
+</li>
+<li>
+<p><code>Agent</code> now treats every Jinja2 template variable in <code>user_prompt</code> and <code>system_prompt</code> as <strong>required by default</strong>. The default of the <code>required_variables</code> init parameter has changed from <code>None</code> (all variables optional) to <code>"*"</code> (all variables required). This aligns <code>Agent</code> with <code>LLM</code>, <code>PromptBuilder</code>, and <code>ChatPromptBuilder</code>.</p>
+<p>To check if you’re affected: look for <code>Agent(...)</code> calls that pass a <code>user_prompt</code> or <code>system_prompt</code> containing template variables without passing <code>required_variables</code>. If those Agents relied on missing variables being silently rendered as empty strings, the behavior depends on how the missing variable was reaching the Agent:</p>
+<ul>
+<li>Calling <code>agent.run()</code> directly without providing a required variable now raises <code>ValueError</code>.</li>
+<li>In a pipeline, if a required variable is neither provided as a user input nor connected from another component, <code>Pipeline.run</code> raises <code>ValueError("Missing mandatory input '&#x3C;var>' for component '&#x3C;name>'.")</code>.</li>
+<li>In a pipeline, if a required variable is connected to a sender that never produces output on a given run (for example, a loop-fed input on the first iteration or a conditional branch that isn’t taken), the pipeline cannot make progress and raises <code>PipelineComponentsBlockedError</code>.</li>
+</ul>
+<p>Migration options:</p>
+<ul>
+<li>To require only a subset of variables, pass <code>required_variables=["var1", "var2"]</code>.</li>
+<li>To preserve the previous “all optional” behavior, explicitly pass <code>required_variables=None</code>.</li>
+<li>To require everything (the new default), no change is needed.</li>
+</ul>
+</li>
+<li>
+<p>Components in Haystack that use external resources now consistently create those resources during warm-up rather than in <code>__init__</code>. As a result, some components that previously raised errors during initialization (for example, because of a missing API key) now raise them during <code>warm_up</code> instead. Similar changes will be rolled out to components in Haystack Core Integrations in the future.</p>
+</li>
+<li>
+<p><code>step_count</code>, <code>token_usage</code>, and <code>tool_call_counts</code> are now reserved keys in <code>Agent.state_schema</code>. Passing any of them via the <code>state_schema</code> argument now raises <code>ValueError</code>. Rename the conflicting state key (e.g. <code>my_token_usage</code>) to migrate.</p>
+</li>
+<li>
+<p>Confirmation strategies now receive the model-requested tool arguments in <code>tool_params</code> rather than the fully-prepared arguments. Values injected from <code>State</code> via a tool’s <code>inputs_from_state</code> mapping (and the <code>State</code> object injected into <code>State</code>-typed parameters) are no longer included in what is presented for confirmation — that injection now happens only at tool execution time. If your <code>ConfirmationUI</code> or <code>ConfirmationPolicy</code> displayed or inspected those state-injected values, it will now see only the arguments the model provided.</p>
+</li>
+<li>
+<p>The hash used to auto-generate <code>Document.id</code> is now computed from a canonical (key-sorted) JSON serialization of <code>meta</code>. Documents with empty <code>meta</code> are unaffected, but most other documents will get different IDs than they did before:</p>
+<ul>
+<li>documents with non-empty <code>meta</code> (the serialization changes from <code>dict</code>’s repr to JSON);</li>
+<li>documents whose <code>meta</code> contains non-JSON-serializable values such as <code>datetime</code> or custom classes (these are now serialized via <code>str(...)</code> rather than <code>repr(...)</code>, e.g. <code>"2024-01-01 00:00:00"</code> instead of <code>"datetime.datetime(2024, 1, 1, 0, 0)"</code>).</li>
+</ul>
+<p>If you rely on auto-generated IDs to match documents already persisted in a <code>DocumentStore</code>, you will need to re-ingest the affected documents (or pass the previous <code>id</code> explicitly when constructing the <code>Document</code>).</p>
+</li>
+<li>
+<p>Pipeline deserialization (<code>Pipeline.load</code> / <code>Pipeline.loads</code> / <code>Pipeline.from_dict</code>) now refuses to import classes from modules outside a trusted-module allowlist. By default the allowlist contains <code>haystack</code>, <code>haystack_integrations</code>, <code>haystack_experimental</code>, <code>builtins</code>, <code>typing</code>, and <code>collections</code>. Pipelines that reference custom components or callables in other packages will fail to load with a <code>DeserializationError</code> until the additional modules are added to the allowlist.</p>
+<p>To restore loading of such pipelines, extend the allowlist via one of:</p>
+<ul>
+<li>per-call kwarg: <code>Pipeline.load(fp, allowed_modules=["mypkg.*"])</code>;</li>
+<li>process-wide programmatic API: <code>from haystack.core.serialization import allow_deserialization_module</code>;</li>
+<li>environment variable: <code>HAYSTACK_DESERIALIZATION_ALLOWLIST="mypkg.*,otherpkg.*"</code>;</li>
+<li>or, if the source of the serialized data is fully trusted, bypass the allowlist with <code>Pipeline.load(fp, unsafe=True)</code>.</li>
+</ul>
+</li>
+<li>
+<p>During pipeline deserialization, <code>default_from_dict</code> now validates the keys of <code>init_parameters</code> against the parent class’s <code>__init__</code> signature before recursing into any nested <code>{"type": "...", "init_parameters": {...}}</code> dictionary. A nested dict whose key is not an accepted parameter name on the parent class is rejected with a <code>DeserializationError</code> <em>before</em> the nested type is imported. Classes whose constructor takes <code>**kwargs</code> are exempt, since their accepted parameter set cannot be statically determined.</p>
+<p>This may surface pre-existing YAML bugs — e.g. typos, leftovers from renamed or removed parameters, or stale snapshots from older Haystack versions. The fix is to update the YAML so each nested-component key matches a real <code>__init__</code> parameter on the parent class.</p>
+</li>
+<li>
+<p><code>PromptBuilder</code> and <code>ChatPromptBuilder</code> now treat every Jinja2 template variable as <strong>required by default</strong>. Previously, variables were optional by default unless explicitly listed in <code>required_variables</code>.</p>
+<p>To check if you’re affected: look for <code>PromptBuilder(...)</code> or <code>ChatPromptBuilder(...)</code> calls in your code that do not pass <code>required_variables</code>. If those components relied on missing variables being silently rendered as empty strings, the behavior depends on how the missing variable was reaching the builder:</p>
+<ul>
+<li>Calling <code>builder.run()</code> directly without providing a required variable now raises <code>ValueError</code>.</li>
+<li>In a pipeline, if a required variable is neither provided as a user input nor connected from another component, <code>Pipeline.run</code> raises <code>ValueError("Missing mandatory input '&#x3C;var>' for component '&#x3C;name>'.")</code>.</li>
+<li>In a pipeline, if a required variable is connected to a sender that never produces output on a given run (for example, a loop-fed input on the first iteration or a conditional branch that isn’t taken), the pipeline cannot make progress and raises <code>PipelineComponentsBlockedError</code>.</li>
+</ul>
+<p>Migration options:</p>
+<ul>
+<li>To require only a subset of variables, pass <code>required_variables=["var1", "var2"]</code>.</li>
+<li>To preserve the previous “all optional” behavior, explicitly pass <code>required_variables=None</code>.</li>
+<li>To require everything (the new default), no change is needed.</li>
+</ul>
+</li>
+<li>
+<p>Human-in-the-Loop tool confirmation on <code>Agent</code> is now expressed as a <code>before_tool</code> hook instead of a dedicated concept. The <code>confirmation_strategies</code> and <code>confirmation_strategy_context</code> parameters have been removed from <code>Agent.__init__</code>, <code>Agent.run</code>, and <code>Agent.run_async</code>. To migrate, wrap your confirmation strategies in the new <code>ConfirmationHook</code>, register it under the <code>before_tool</code> hook point, and pass any request-scoped resources through the generic <code>hook_context</code> run argument instead of <code>confirmation_strategy_context</code>. The Human-in-the-Loop module has also moved from <code>haystack.human_in_the_loop</code> to <code>haystack.hooks.human_in_the_loop</code>, so that it lives alongside the other built-in hooks (such as tool result offloading); update your imports to the new location:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.agents </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Agent</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.hooks.human_in_the_loop </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">    AlwaysAskPolicy,</span></span>
+<span class="line"><span style="color:#0E1116">    BlockingConfirmationStrategy,</span></span>
+<span class="line"><span style="color:#0E1116">    ConfirmationHook,</span></span>
+<span class="line"><span style="color:#0E1116">    RichConsoleUI,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">confirmation_hook </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> ConfirmationHook(</span></span>
+<span class="line"><span style="color:#702C00">    confirmation_strategies</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span></span>
+<span class="line"><span style="color:#032563">        "my_tool"</span><span style="color:#0E1116">: BlockingConfirmationStrategy(</span></span>
+<span class="line"><span style="color:#702C00">            confirmation_policy</span><span style="color:#A0111F">=</span><span style="color:#0E1116">AlwaysAskPolicy(), </span><span style="color:#702C00">confirmation_ui</span><span style="color:#A0111F">=</span><span style="color:#0E1116">RichConsoleUI()</span></span>
+<span class="line"><span style="color:#0E1116">        )</span></span>
+<span class="line"><span style="color:#0E1116">    }</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">agent </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Agent(</span><span style="color:#702C00">chat_generator</span><span style="color:#A0111F">=</span><span style="color:#023B95">...</span><span style="color:#0E1116">, </span><span style="color:#702C00">tools</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[</span><span style="color:#023B95">...</span><span style="color:#0E1116">], </span><span style="color:#702C00">hooks</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span><span style="color:#032563">"before_tool"</span><span style="color:#0E1116">: [confirmation_hook]})</span></span>
+<span class="line"><span style="color:#0E1116">agent.run(</span><span style="color:#702C00">messages</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[</span><span style="color:#023B95">...</span><span style="color:#0E1116">], </span><span style="color:#702C00">hook_context</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span><span style="color:#032563">"websocket"</span><span style="color:#0E1116">: ws})</span></span></code></pre>
+</li>
+<li>
+<p>The agent-specific breakpoint API has been removed. The <code>AgentBreakpoint</code>, <code>ToolBreakpoint</code>, and <code>AgentSnapshot</code> dataclasses are no longer exported from <code>haystack.dataclasses</code>, and the <code>break_point</code>, <code>snapshot</code>, and <code>snapshot_callback</code> parameters have been removed from <code>Agent.run</code> and <code>Agent.run_async</code>. <code>Pipeline.run</code> no longer accepts <code>AgentBreakpoint</code> for its <code>break_point</code> argument, and the <code>agent_snapshot</code> field has been removed from <code>PipelineSnapshot</code>. Pipeline-level breakpoints via <code>Breakpoint</code> and <code>PipelineSnapshot</code> continue to work as before, but pausing and resuming execution inside an Agent (at the chat generator or tool invoker) is no longer supported.</p>
+</li>
+<li>
+<p><code>AzureOCRDocumentConverter</code> has been moved out of Haystack into the <code>azure-form-recognizer-haystack</code> integration package. Install the new package with <code>pip install azure-form-recognizer-haystack</code> and update your imports.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.converters </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> AzureOCRDocumentConverter</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.converters.azure_form_recognizer </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> AzureOCRDocumentConverter</span></span></code></pre>
+</li>
+<li>
+<p>The <code>DatadogTracer</code> has been moved out of Haystack into the <code>datadog-haystack</code> integration package. It is no longer auto-enabled when <code>ddtrace</code> is installed; instead, use the new <code>DatadogConnector</code> component to enable Datadog tracing in your pipeline. Install the new package with <code>pip install datadog-haystack</code>.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">import</span><span style="color:#0E1116"> ddtrace</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> tracing</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.tracing.datadog </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> DatadogTracer</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">tracing.enable_tracing(DatadogTracer(ddtrace.tracer))</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Pipeline</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.connectors.datadog </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> DatadogConnector</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">pipe </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Pipeline()</span></span>
+<span class="line"><span style="color:#0E1116">pipe.add_component(</span><span style="color:#032563">"tracer"</span><span style="color:#0E1116">, DatadogConnector())</span></span></code></pre>
+<p>Alternatively, you can still enable the tracer manually:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">import</span><span style="color:#0E1116"> ddtrace</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> tracing</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.tracing.datadog </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> DatadogTracer</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">tracing.enable_tracing(DatadogTracer(ddtrace.tracer))</span></span></code></pre>
+</li>
+<li>
+<p><code>OpenAIGenerator</code>, <code>AzureOpenAIGenerator</code>, <code>HuggingFaceAPIGenerator</code>, and <code>HuggingFaceLocalGenerator</code> have been removed. Use the Chat Generators instead: <code>OpenAIChatGenerator</code>, <code>AzureOpenAIChatGenerator</code>, <code>HuggingFaceAPIChatGenerator</code>, and <code>HuggingFaceLocalChatGenerator</code>. As of v3.0, all ChatGenerators accept a plain <code>str</code> as input and normalise it to a user message.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIGenerator</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">gen </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> OpenAIGenerator()</span></span>
+<span class="line"><span style="color:#0E1116">text </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> gen.run(</span><span style="color:#032563">"What is NLP?"</span><span style="color:#0E1116">)[</span><span style="color:#032563">"replies"</span><span style="color:#0E1116">][</span><span style="color:#023B95">0</span><span style="color:#0E1116">]          </span><span style="color:#66707B"># str</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators.chat </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIChatGenerator</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">gen </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> OpenAIChatGenerator()</span></span>
+<span class="line"><span style="color:#0E1116">reply </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> gen.run(</span><span style="color:#032563">"What is NLP?"</span><span style="color:#0E1116">)[</span><span style="color:#032563">"replies"</span><span style="color:#0E1116">][</span><span style="color:#023B95">0</span><span style="color:#0E1116">]         </span><span style="color:#66707B"># ChatMessage</span></span>
+<span class="line"><span style="color:#0E1116">text </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> reply.text                                     </span><span style="color:#66707B"># str; metadata is in reply.meta</span></span></code></pre>
+</li>
+<li>
+<p><code>DALLEImageGenerator</code> has been renamed to <code>OpenAIImageGenerator</code> and moved to <code>haystack.components.generators.openai_image_generator</code>. The rename reflects that OpenAI retired the DALL-E model family but the component works with newer image generation models.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> DALLEImageGenerator</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">generator </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> DALLEImageGenerator()</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIImageGenerator</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">generator </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> OpenAIImageGenerator()</span></span></code></pre>
+</li>
+<li>
+<p><code>haystack-experimental</code> is no longer a core dependency of Haystack and is no longer installed automatically with <code>haystack-ai</code>. If your code imports from <code>haystack_experimental</code> (directly or through an integration that relies on it), you must now install it explicitly, for example with <code>pip install haystack-experimental</code>. Installations that do not use <code>haystack_experimental</code> are unaffected.</p>
+</li>
+<li>
+<p><code>HuggingFaceAPIChatGenerator</code>, <code>HuggingFaceAPITextEmbedder</code>, <code>HuggingFaceAPIDocumentEmbedder</code>, and <code>HuggingFaceTEIRanker</code> have been moved out of Haystack into the <code>huggingface-api-haystack</code> integration package. Install the new package with <code>pip install huggingface-api-haystack</code> and update your imports.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators.chat </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> HuggingFaceAPIChatGenerator</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.embedders </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> HuggingFaceAPITextEmbedder, HuggingFaceAPIDocumentEmbedder</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.rankers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> HuggingFaceTEIRanker</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.generators.huggingface_api </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> HuggingFaceAPIChatGenerator</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.embedders.huggingface_api </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">    HuggingFaceAPITextEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">    HuggingFaceAPIDocumentEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.rankers.huggingface_api </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> HuggingFaceTEIRanker</span></span></code></pre>
+</li>
+<li>
+<p><code>DocumentLanguageClassifier</code> and <code>TextLanguageRouter</code> have been moved out of Haystack into the <code>langdetect-haystack</code> integration package. Install the new package with <code>pip install langdetect-haystack</code> and update your imports.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.classifiers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> DocumentLanguageClassifier</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.routers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TextLanguageRouter</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.classifiers.langdetect </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> DocumentLanguageClassifier</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.routers.langdetect </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TextLanguageRouter</span></span></code></pre>
+</li>
+<li>
+<p>The <code>NamedEntityExtractor</code> component (along with the <code>NamedEntityAnnotation</code> and <code>NamedEntityExtractorBackend</code> classes) has been removed from Haystack and moved into dedicated integration packages, one per backend.</p>
+<p>For the Hugging Face backend, install <code>transformers-haystack</code> and update your imports:</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.extractors </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> NamedEntityExtractor</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">extractor </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> NamedEntityExtractor(</span><span style="color:#702C00">backend</span><span style="color:#A0111F">=</span><span style="color:#032563">"hugging_face"</span><span style="color:#0E1116">, </span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#032563">"dslim/bert-base-NER"</span><span style="color:#0E1116">)</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.extractors.transformers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TransformersNamedEntityExtractor</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">extractor </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> TransformersNamedEntityExtractor(</span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#032563">"dslim/bert-base-NER"</span><span style="color:#0E1116">)</span></span></code></pre>
+<p>For the spaCy backend, install <code>spacy-haystack</code> and update your imports:</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.extractors </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> NamedEntityExtractor</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">extractor </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> NamedEntityExtractor(</span><span style="color:#702C00">backend</span><span style="color:#A0111F">=</span><span style="color:#032563">"spacy"</span><span style="color:#0E1116">, </span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#032563">"en_core_web_trf"</span><span style="color:#0E1116">)</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.extractors.spacy </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> SpacyNamedEntityExtractor</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">extractor </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> SpacyNamedEntityExtractor(</span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#032563">"en_core_web_trf"</span><span style="color:#0E1116">)</span></span></code></pre>
+</li>
+<li>
+<p>The <code>OpenAPIConnector</code>, <code>OpenAPIServiceConnector</code> and <code>OpenAPIServiceToFunctions</code> components have been removed from Haystack and moved into the dedicated <code>openapi-haystack</code> integration package.</p>
+<p>Install the package and update your imports:</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.connectors </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAPIConnector, OpenAPIServiceConnector</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.converters </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAPIServiceToFunctions</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.connectors.openapi </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAPIConnector, OpenAPIServiceConnector</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.converters.openapi </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAPIServiceToFunctions</span></span></code></pre>
+<p>These components are a legacy way to connect Haystack to external APIs. For most use cases, consider using the <code>MCPTool</code> instead, which is the modern, standardized way to give pipelines and agents access to external tools and services.</p>
+</li>
+<li>
+<p>The <code>OpenTelemetryTracer</code> has been moved out of Haystack into the <code>opentelemetry-haystack</code> integration package, and the <code>opentelemetry-sdk</code> dependency is no longer installed with Haystack. OpenTelemetry tracing is no longer auto-enabled when <code>opentelemetry-sdk</code> is installed; instead, use the new <code>OpenTelemetryConnector</code> component to enable OpenTelemetry tracing in your pipeline. Install the new package with <code>pip install opentelemetry-haystack</code>.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> opentelemetry </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> trace</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> tracing</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.tracing </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenTelemetryTracer</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">tracing.enable_tracing(OpenTelemetryTracer(trace.get_tracer(</span><span style="color:#032563">"my_application"</span><span style="color:#0E1116">)))</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> opentelemetry </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> trace</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> tracing</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.tracing.opentelemetry </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenTelemetryTracer</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">tracing.enable_tracing(OpenTelemetryTracer(trace.get_tracer(</span><span style="color:#032563">"my_application"</span><span style="color:#0E1116">)))</span></span></code></pre>
+<p>Alternatively, add the <code>OpenTelemetryConnector</code> to your pipeline to enable tracing:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Pipeline</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.connectors.opentelemetry </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenTelemetryConnector</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">pipe </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Pipeline()</span></span>
+<span class="line"><span style="color:#0E1116">pipe.add_component(</span><span style="color:#032563">"tracer"</span><span style="color:#0E1116">, OpenTelemetryConnector())</span></span></code></pre>
+</li>
+<li>
+<p><strong>Breaking change:</strong> <code>haystack.tracing.auto_enable_tracing</code> has been removed (and is no longer called on <code>import haystack</code>). Since Haystack no longer ships a built-in tracing backend, there is nothing to auto-enable. Enable tracing explicitly instead, for example by adding the <code>OpenTelemetryConnector</code> component to your pipeline, or by calling <code>haystack.tracing.enable_tracing(...)</code> with your tracer. The <code>HAYSTACK_AUTO_TRACE_ENABLED</code> environment variable no longer has any effect.</p>
+</li>
+<li>
+<p><code>SearchApiWebSearch</code> has been moved out of Haystack into the <code>searchapi-haystack</code> integration package. Install the new package with <code>pip install searchapi-haystack</code> and update your imports.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.websearch </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> SearchApiWebSearch</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.websearch.searchapi </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> SearchApiWebSearch</span></span></code></pre>
+</li>
+<li>
+<p>The Sentence Transformers components have been moved out of Haystack into the <code>sentence-transformers-haystack</code> integration package. This includes <code>SentenceTransformersTextEmbedder</code>, <code>SentenceTransformersDocumentEmbedder</code>, <code>SentenceTransformersSparseTextEmbedder</code>, <code>SentenceTransformersSparseDocumentEmbedder</code>, <code>SentenceTransformersDocumentImageEmbedder</code>, <code>SentenceTransformersSimilarityRanker</code>, and <code>SentenceTransformersDiversityRanker</code>. Install the new package with <code>pip install sentence-transformers-haystack</code> and update your imports.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.embedders </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersTextEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersDocumentEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersSparseTextEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersSparseDocumentEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.embedders.image </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> SentenceTransformersDocumentImageEmbedder</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.rankers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> SentenceTransformersSimilarityRanker, SentenceTransformersDiversityRanker</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.embedders.sentence_transformers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersTextEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersDocumentEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersSparseTextEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersSparseDocumentEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersDocumentImageEmbedder,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.rankers.sentence_transformers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersSimilarityRanker,</span></span>
+<span class="line"><span style="color:#0E1116">    SentenceTransformersDiversityRanker,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+</li>
+<li>
+<p>Removed the unused <code>serialize_class_instance</code> and <code>deserialize_class_instance</code> functions from <code>haystack.utils.base_serialization</code>. These were internal helpers not used anywhere in Haystack. If you were importing them directly, inline their logic: use <code>{"type": generate_qualified_class_name(type(obj)), "data": obj.to_dict()}</code> to serialize, and <code>obj_class.from_dict(data["data"])</code> (after resolving <code>obj_class</code> with <code>import_class_by_name(data["type"])</code>) to deserialize.</p>
+</li>
+<li>
+<p><code>SerperDevWebSearch</code> has been moved out of Haystack into the <code>serperdev-haystack</code> integration package. Install the new package with <code>pip install serperdev-haystack</code> and update your imports.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.websearch </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> SerperDevWebSearch</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.websearch.serperdev </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> SerperDevWebSearch</span></span></code></pre>
+</li>
+<li>
+<p><code>TikaDocumentConverter</code> has been moved out of Haystack into the <code>tika-haystack</code> integration package. Install the new package with <code>pip install tika-haystack</code> and update your imports.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.converters </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TikaDocumentConverter</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.converters.tika </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TikaDocumentConverter</span></span></code></pre>
+</li>
+<li>
+<p>Removed the <code>ToolInvoker</code> component. Code that imports <code>ToolInvoker</code> from <code>haystack.components.tools</code> or uses it as a standalone Pipeline component must be updated.</p>
+<p>To execute tools in an agentic loop, pass the tools directly to <code>haystack.components.agents.Agent</code>. The Agent now owns tool execution, including tool/toolset warm-up, state injection, streaming callback passthrough, and sync/async tool invocation. The previous <code>tool_invoker_kwargs</code> Agent parameter has been removed; use <code>tool_concurrency_limit</code> and <code>tool_streaming_callback_passthrough</code> instead.</p>
+</li>
+<li>
+<p>Tool results are now always serialized to a string using <code>json.dumps</code> (with <code>ensure_ascii=False</code>, falling back to <code>str</code> only when the result is not JSON-serializable). The <code>ToolInvoker</code>’s <code>convert_result_to_json_string</code> parameter, which defaulted to <code>False</code> and selected <code>str</code>-based serialization, has been removed along with the component. As a result, non-string tool results now appear as JSON rather than Python <code>repr</code> output: for example, a tool returning <code>{"message": "hi"}</code> now produces the string <code>{"message": "hi"}</code> instead of <code>{'message': 'hi'}</code>. Update any code or tests that assert on the previous <code>str</code>-based format.</p>
+</li>
+<li>
+<p><code>HuggingFaceLocalChatGenerator</code>, <code>ExtractiveReader</code>, <code>TransformersZeroShotDocumentClassifier</code>, <code>TransformersTextRouter</code>, and <code>TransformersZeroShotTextRouter</code> have been moved out of Haystack into the <code>transformers-haystack</code> integration package. Install the new package with <code>pip install transformers-haystack</code> and update your imports.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.classifiers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TransformersZeroShotDocumentClassifier</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators.chat </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> HuggingFaceLocalChatGenerator</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.readers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> ExtractiveReader</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.routers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TransformersTextRouter, TransformersZeroShotTextRouter</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.classifiers.transformers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TransformersZeroShotDocumentClassifier</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.generators.transformers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TransformersChatGenerator</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.readers.transformers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TransformersExtractiveReader</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.routers.transformers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">    TransformersTextRouter,</span></span>
+<span class="line"><span style="color:#0E1116">    TransformersZeroShotTextRouter,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span></code></pre>
+</li>
+<li>
+<p>The legacy <code>TransformersSimilarityRanker</code> component has been removed. Use <code>SentenceTransformersSimilarityRanker</code> instead, which provides the same functionality along with async support.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.rankers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> TransformersSimilarityRanker</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">ranker </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> TransformersSimilarityRanker(</span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#032563">"cross-encoder/ms-marco-MiniLM-L-6-v2"</span><span style="color:#0E1116">)</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.rankers </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> SentenceTransformersSimilarityRanker</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">ranker </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> SentenceTransformersSimilarityRanker(</span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#032563">"cross-encoder/ms-marco-MiniLM-L-6-v2"</span><span style="color:#0E1116">)</span></span></code></pre>
+</li>
+<li>
+<p>The <code>user_prompt</code> and <code>system_prompt</code> parameters have been removed from <code>Agent.run</code> / <code>Agent.run_async</code> and <code>LLM.run</code> / <code>LLM.run_async</code>. Both prompts must now be set at initialization time on the component; they can no longer be overridden per-run, including when the component is used inside a pipeline (<code>Pipeline.run(data={"agent": {"user_prompt": ...}})</code> or <code>Pipeline.run(data={"llm": {"user_prompt": ...}})</code> is no longer supported).</p>
+<p><code>system_prompt</code> and <code>user_prompt</code> both accept either a plain string template or an explicit Jinja2 message template. Plain string templates are rendered as a single message with the expected role (<code>system</code> for <code>system_prompt</code>, <code>user</code> for <code>user_prompt</code>). Explicit Jinja2 message templates must contain a single message block and render to exactly one message with the matching role.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#0E1116">agent </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Agent(</span><span style="color:#702C00">chat_generator</span><span style="color:#A0111F">=</span><span style="color:#023B95">...</span><span style="color:#0E1116">, </span><span style="color:#702C00">tools</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[</span><span style="color:#023B95">...</span><span style="color:#0E1116">], </span><span style="color:#702C00">system_prompt</span><span style="color:#A0111F">=</span><span style="color:#032563">"Default system prompt."</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">agent.run(</span><span style="color:#702C00">messages</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[</span><span style="color:#023B95">...</span><span style="color:#0E1116">], </span><span style="color:#702C00">system_prompt</span><span style="color:#A0111F">=</span><span style="color:#032563">"Per-run override."</span><span style="color:#0E1116">)</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#66707B"># Construct a new Agent or LLM with the desired prompt.</span></span>
+<span class="line"><span style="color:#0E1116">agent </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Agent(</span><span style="color:#702C00">chat_generator</span><span style="color:#A0111F">=</span><span style="color:#023B95">...</span><span style="color:#0E1116">, </span><span style="color:#702C00">tools</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[</span><span style="color:#023B95">...</span><span style="color:#0E1116">], </span><span style="color:#702C00">system_prompt</span><span style="color:#A0111F">=</span><span style="color:#032563">"Default system prompt."</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">agent.run(</span><span style="color:#702C00">messages</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[</span><span style="color:#023B95">...</span><span style="color:#0E1116">])</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#66707B"># If you need to build prompts at runtime, construct an Agent without</span></span>
+<span class="line"><span style="color:#66707B"># init prompts and pass the prompt messages through the messages input.</span></span>
+<span class="line"><span style="color:#0E1116">agent </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Agent(</span><span style="color:#702C00">chat_generator</span><span style="color:#A0111F">=</span><span style="color:#023B95">...</span><span style="color:#0E1116">, </span><span style="color:#702C00">tools</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[</span><span style="color:#023B95">...</span><span style="color:#0E1116">])</span></span>
+<span class="line"><span style="color:#0E1116">agent.run(</span><span style="color:#702C00">messages</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[ChatMessage.from_system(</span><span style="color:#032563">"Runtime system prompt."</span><span style="color:#0E1116">), ChatMessage.from_user(</span><span style="color:#032563">"..."</span><span style="color:#0E1116">)])</span></span></code></pre>
+</li>
+<li>
+<p><code>LocalWhisperTranscriber</code> and <code>RemoteWhisperTranscriber</code> have been moved out of Haystack into the <code>whisper-haystack</code> integration package. Install the new package with <code>pip install whisper-haystack</code> and update your imports.</p>
+<p>Before:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.audio </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> LocalWhisperTranscriber</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.audio </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> RemoteWhisperTranscriber</span></span></code></pre>
+<p>After:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.audio.whisper </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> LocalWhisperTranscriber</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack_integrations.components.audio.whisper </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> RemoteWhisperTranscriber</span></span></code></pre>
+<p><code>LocalWhisperTranscriber</code> additionally requires the <code>openai-whisper</code> package (and <code>ffmpeg</code>), which you can install with <code>pip install "openai-whisper>=20231106"</code>.</p>
+</li>
+<li>
+<p>Tools now read a value from the <code>Agent</code>’s <code>State</code> by name <strong>only</strong> when they declare an explicit <code>inputs_from_state</code> mapping. Previously, when a tool had no <code>inputs_from_state</code>, the <code>Agent</code> would implicitly inject a <code>State</code> value into any tool parameter whose name happened to match a <code>State</code> key, on any call where the model did not already supply that argument (LLM-provided arguments always took precedence). This implicit name-matching has been removed. The change applies to every tool type, since <code>ComponentTool</code>, <code>PipelineTool</code>, <code>MCPTool</code>, and others all derive from the base <code>Tool</code> class.</p>
+<p>This is a breaking change. If you relied on a tool parameter being filled from a same-named <code>State</code> key, add an explicit mapping, for example <code>inputs_from_state={"documents": "documents"}</code> to feed the <code>documents</code> state key into the tool’s <code>documents</code> parameter.</p>
+<p>Auto-injection of the full <code>State</code> object into a parameter annotated as <code>State</code> is unchanged and continues to work without any mapping.</p>
+</li>
+<li>
+<p>The <code>raise_on_invalid_filter_syntax</code> utility function has been removed. Its implementation was incorrect and never used across Haystack and Haystack Core Integrations.</p>
+</li>
+<li>
+<p><code>haystack.logging.configure_logging</code> now attaches its formatting handler to Haystack’s own logger namespaces (<code>haystack</code>, <code>haystack_integrations</code> and <code>haystack_experimental</code>) instead of the root logger. This makes Haystack a better-behaved library when it runs next to other services in the same process: the log records of the host application and other libraries are no longer reformatted or duplicated by Haystack. To restore the previous behavior of formatting every log record in the process, call <code>configure_logging(logger_name="")</code>.</p>
+</li>
+<li>
+<p>Importing Haystack no longer configures <code>structlog</code> process-wide. The import-time setup now only installs Haystack’s own scoped logging handler (so Haystack’s logs are still formatted) and leaves the global <code>structlog</code> configuration untouched, so the host application’s own native <code>structlog</code> loggers are no longer reformatted by merely importing Haystack. <code>structlog</code> is configured only when you call <code>configure_logging(configure_structlog=True)</code>.</p>
+</li>
+<li>
+<p>The <code>Agent</code> component now emits a different shape of tracing spans. Previously each iteration of the agent loop produced two child spans via <code>Pipeline._run_component</code> — one for the chat generator and one for the tool invoker — each carrying <code>haystack.component.name</code> and <code>haystack.component.type</code> tags. The agent now opens a single <code>haystack.agent.step</code> span per loop iteration with two nested children: <code>haystack.agent.step.llm</code> (the chat generator call) and <code>haystack.agent.step.tool</code> (the tool invocation, only emitted when tool calls happen). These new spans do NOT carry <code>haystack.component.*</code> tags; instead they expose new content tags <code>haystack.agent.step.llm.input</code>/<code>.output</code> and <code>haystack.agent.step.tool.input</code>/<code>.output</code>.</p>
+<p>Custom tracer backends or <code>SpanHandler</code> implementations that dispatched on <code>component_type == "ToolInvoker"</code> or <code>component_type.endswith("ChatGenerator")</code> for Agent-internal spans will need to be updated to dispatch on the new operation names (<code>haystack.agent.step.llm</code> / <code>haystack.agent.step.tool</code>) instead. The Langfuse integration’s <code>DefaultSpanHandler</code> is affected — see <code>MIGRATION.md</code> for a concrete example of a custom <code>SpanHandler</code> that maps the new operations to Langfuse <code>chain</code> / <code>generation</code> / <code>tool</code> observations.</p>
+</li>
+</ul>
+<h2 id="-new-features">🚀 New Features</h2>
+<ul>
+<li>
+<p>Added an <code>after_tool</code> hook point to the <code>Agent</code>. Hooks registered under <code>after_tool</code> run after tools execute, once their result messages are in <code>state.data["messages"]</code>, and before the exit check and the next LLM call. Use it to rewrite the freshly produced tool-result messages, for example to offload, redact, truncate, or summarize results before the next LLM call sees them. It does not run on the plain-text exit step, where no tools run. Register it like any other hook: <code>hooks={"after_tool": [my_hook]}</code>.</p>
+</li>
+<li>
+<p>Added hooks to the <code>Agent</code>. Pass <code>hooks</code> as a dictionary mapping a hook point to a list of hooks the Agent runs at that point. Each hook receives the live <code>State</code> and influences the run by mutating it in place; hooks for a hook point run in list order, and the same hook can be registered under multiple hook points. Valid hook points are:</p>
+<ul>
+<li><code>before_llm</code>: Runs before each chat-generator call.</li>
+<li><code>before_tool</code>: Runs after the model requests tool calls, before any tools run. After these hooks run, the Agent re-reads the current last message from <code>state["messages"]</code>. If that message contains tool calls, those calls are executed. If it does not, no tools run for that step, no tool-based exit condition is triggered, and the Agent loops back to the next LLM call unless <code>max_agent_steps</code> has been reached.</li>
+<li><code>on_exit</code>: Runs when the Agent is about to stop on an exit condition. An <code>on_exit</code> hook can keep the Agent running by setting the <code>continue_run</code> control flag (<code>state.set("continue_run", True)</code>), usually alongside a message telling the model what to do next. <code>on_exit</code> hooks run when the Agent stops on an exit condition, but not when it stops because <code>max_agent_steps</code> is reached.</li>
+</ul>
+<p>A hook is any object with a <code>run(state)</code> method (optionally <code>run_async(state)</code>); use the <code>@hook</code> decorator to build one from a function. This enables patterns such as building run-time system context, retrieving memories, and requiring a tool to be called before finishing.</p>
+<p>The example below registers one hook at each placement to show what each can do:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> datetime </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> datetime, timezone</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> typing </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Annotated</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.agents </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Agent</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.agents.state </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> State, replace_values</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators.chat </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIChatGenerator</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.dataclasses </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> ChatMessage</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.hooks </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> hook</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.tools </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> tool</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">@tool</span></span>
+<span class="line"><span style="color:#A0111F">def</span><span style="color:#622CBC"> search</span><span style="color:#0E1116">(query: Annotated[</span><span style="color:#023B95">str</span><span style="color:#0E1116">, </span><span style="color:#032563">"The search query"</span><span style="color:#0E1116">]) -> </span><span style="color:#023B95">str</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#032563">    """Search the web."""</span></span>
+<span class="line"><span style="color:#66707B">    # Placeholder: would call a real search API</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#032563"> "Fusion startups reported net-energy-gain milestones this year."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">@hook</span></span>
+<span class="line"><span style="color:#A0111F">def</span><span style="color:#622CBC"> build_context</span><span style="color:#0E1116">(state: State) -> </span><span style="color:#023B95">None</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#66707B">    # before_llm: build run-time system context once, before the first model call.</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> state.get(</span><span style="color:#032563">"step_count"</span><span style="color:#0E1116">) </span><span style="color:#A0111F">==</span><span style="color:#023B95"> 0</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#0E1116">        now </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> datetime.now(timezone.utc).strftime(</span><span style="color:#032563">"%Y-%m-</span><span style="color:#A0111F">%d</span><span style="color:#032563"> %H:%M UTC"</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">        system </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> ChatMessage.from_system(</span><span style="color:#A0111F">f</span><span style="color:#032563">"You are a research assistant. The current time is </span><span style="color:#A0111F">{</span><span style="color:#0E1116">now</span><span style="color:#A0111F">}</span><span style="color:#032563">."</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">        state.set(</span><span style="color:#032563">"messages"</span><span style="color:#0E1116">, [system, </span><span style="color:#A0111F">*</span><span style="color:#0E1116">state.data[</span><span style="color:#032563">"messages"</span><span style="color:#0E1116">]], </span><span style="color:#702C00">handler_override</span><span style="color:#A0111F">=</span><span style="color:#0E1116">replace_values)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">@hook</span></span>
+<span class="line"><span style="color:#A0111F">def</span><span style="color:#622CBC"> audit_tool_calls</span><span style="color:#0E1116">(state: State) -> </span><span style="color:#023B95">None</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#66707B">    # before_tool: see which tools the model is about to run.</span></span>
+<span class="line"><span style="color:#0E1116">    pending </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> state.data[</span><span style="color:#032563">"messages"</span><span style="color:#0E1116">][</span><span style="color:#A0111F">-</span><span style="color:#023B95">1</span><span style="color:#0E1116">].tool_calls</span></span>
+<span class="line"><span style="color:#023B95">    print</span><span style="color:#0E1116">(</span><span style="color:#A0111F">f</span><span style="color:#032563">"about to run: </span><span style="color:#A0111F">{</span><span style="color:#0E1116">[tc.tool_name </span><span style="color:#A0111F">for</span><span style="color:#0E1116"> tc </span><span style="color:#A0111F">in</span><span style="color:#0E1116"> pending]</span><span style="color:#A0111F">}</span><span style="color:#032563">"</span><span style="color:#0E1116">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">@hook</span></span>
+<span class="line"><span style="color:#A0111F">def</span><span style="color:#622CBC"> require_search</span><span style="color:#0E1116">(state: State) -> </span><span style="color:#023B95">None</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#66707B">    # on_exit: keep going until the agent has actually searched.</span></span>
+<span class="line"><span style="color:#A0111F">    if</span><span style="color:#0E1116"> state.get(</span><span style="color:#032563">"tool_call_counts"</span><span style="color:#0E1116">, {}).get(</span><span style="color:#032563">"search"</span><span style="color:#0E1116">, </span><span style="color:#023B95">0</span><span style="color:#0E1116">) </span><span style="color:#A0111F">==</span><span style="color:#023B95"> 0</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#0E1116">        state.set(</span><span style="color:#032563">"messages"</span><span style="color:#0E1116">, [ChatMessage.from_system(</span><span style="color:#032563">"Search before answering."</span><span style="color:#0E1116">)])</span></span>
+<span class="line"><span style="color:#0E1116">        state.set(</span><span style="color:#032563">"continue_run"</span><span style="color:#0E1116">, </span><span style="color:#023B95">True</span><span style="color:#0E1116">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">agent </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Agent(</span></span>
+<span class="line"><span style="color:#702C00">    chat_generator</span><span style="color:#A0111F">=</span><span style="color:#0E1116">OpenAIChatGenerator(</span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#032563">"gpt-5.4-nano"</span><span style="color:#0E1116">),</span></span>
+<span class="line"><span style="color:#702C00">    tools</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[search],</span></span>
+<span class="line"><span style="color:#702C00">    hooks</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span></span>
+<span class="line"><span style="color:#032563">        "before_llm"</span><span style="color:#0E1116">: [build_context],</span></span>
+<span class="line"><span style="color:#032563">        "before_tool"</span><span style="color:#0E1116">: [audit_tool_calls],</span></span>
+<span class="line"><span style="color:#032563">        "on_exit"</span><span style="color:#0E1116">: [require_search],</span></span>
+<span class="line"><span style="color:#0E1116">    },</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">result </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> agent.run(</span><span style="color:#702C00">messages</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[ChatMessage.from_user(</span><span style="color:#032563">"What are the latest developments in fusion energy?"</span><span style="color:#0E1116">)])</span></span>
+<span class="line"><span style="color:#023B95">print</span><span style="color:#0E1116">(result[</span><span style="color:#032563">"last_message"</span><span style="color:#0E1116">].text)</span></span></code></pre>
+<p>Class-based hooks may also implement the optional lifecycle methods <code>warm_up</code> / <code>warm_up_async</code> and <code>close</code> / <code>close_async</code>. The Agent calls them from its own <code>warm_up</code> / <code>warm_up_async</code> and <code>close</code> / <code>close_async</code>, so a hook can defer opening clients or reading credentials until warm-up and release them on close. When a class-based hook should be serializable, store serializable constructor arguments on the hook and rebuild runtime clients from those values. For example, an <code>on_exit</code> hook can grade the Agent’s answer with its own LLM and ask it to improve a weak answer before finishing, warming the judge’s client during the Agent’s warm-up:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> typing </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Any</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.core.serialization </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> default_from_dict, default_to_dict</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">class</span><span style="color:#702C00"> GradeFinalAnswer</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#032563">    """Grade the Agent's answer with an LLM and ask it to improve a weak answer before finishing."""</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">    def</span><span style="color:#023B95"> __init__</span><span style="color:#0E1116">(self, model: </span><span style="color:#023B95">str</span><span style="color:#A0111F"> =</span><span style="color:#032563"> "gpt-5.4-nano"</span><span style="color:#0E1116">):</span></span>
+<span class="line"><span style="color:#023B95">        self</span><span style="color:#0E1116">.model </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> model</span></span>
+<span class="line"><span style="color:#023B95">        self</span><span style="color:#0E1116">._judge </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> OpenAIChatGenerator(</span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#023B95">self</span><span style="color:#0E1116">.model)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">    def</span><span style="color:#622CBC"> warm_up</span><span style="color:#0E1116">(self) -> </span><span style="color:#023B95">None</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#66707B">        # Warm up the judge's own client during the Agent's warm-up.</span></span>
+<span class="line"><span style="color:#023B95">        self</span><span style="color:#0E1116">._judge.warm_up()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">    def</span><span style="color:#622CBC"> run</span><span style="color:#0E1116">(self, state: State) -> </span><span style="color:#023B95">None</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#0E1116">        answer </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> state.data[</span><span style="color:#032563">"messages"</span><span style="color:#0E1116">][</span><span style="color:#A0111F">-</span><span style="color:#023B95">1</span><span style="color:#0E1116">].text </span><span style="color:#A0111F">or</span><span style="color:#032563"> ""</span></span>
+<span class="line"><span style="color:#0E1116">        verdict </span><span style="color:#A0111F">=</span><span style="color:#023B95"> self</span><span style="color:#0E1116">._judge.run(</span></span>
+<span class="line"><span style="color:#702C00">            messages</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[ChatMessage.from_user(</span><span style="color:#A0111F">f</span><span style="color:#032563">"Reply with only PASS or FAIL. Is this answer complete?</span><span style="color:#A0111F">\n\n{</span><span style="color:#0E1116">answer</span><span style="color:#A0111F">}</span><span style="color:#032563">"</span><span style="color:#0E1116">)]</span></span>
+<span class="line"><span style="color:#0E1116">        )[</span><span style="color:#032563">"replies"</span><span style="color:#0E1116">][</span><span style="color:#023B95">0</span><span style="color:#0E1116">].text </span><span style="color:#A0111F">or</span><span style="color:#032563"> ""</span></span>
+<span class="line"><span style="color:#A0111F">        if</span><span style="color:#032563"> "FAIL"</span><span style="color:#A0111F"> in</span><span style="color:#0E1116"> verdict.upper():</span></span>
+<span class="line"><span style="color:#0E1116">            state.set(</span><span style="color:#032563">"messages"</span><span style="color:#0E1116">, [ChatMessage.from_user(</span><span style="color:#032563">"Your answer was incomplete. Please improve it."</span><span style="color:#0E1116">)])</span></span>
+<span class="line"><span style="color:#0E1116">            state.set(</span><span style="color:#032563">"continue_run"</span><span style="color:#0E1116">, </span><span style="color:#023B95">True</span><span style="color:#0E1116">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">    def</span><span style="color:#622CBC"> to_dict</span><span style="color:#0E1116">(self) -> dict[</span><span style="color:#023B95">str</span><span style="color:#0E1116">, Any]:</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> default_to_dict(</span><span style="color:#023B95">self</span><span style="color:#0E1116">, </span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#023B95">self</span><span style="color:#0E1116">.model)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">    @</span><span style="color:#023B95">classmethod</span></span>
+<span class="line"><span style="color:#A0111F">    def</span><span style="color:#622CBC"> from_dict</span><span style="color:#0E1116">(cls, data: dict[</span><span style="color:#023B95">str</span><span style="color:#0E1116">, Any]) -> </span><span style="color:#032563">"GradeFinalAnswer"</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#A0111F">        return</span><span style="color:#0E1116"> default_from_dict(</span><span style="color:#023B95">cls</span><span style="color:#0E1116">, data)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">agent </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Agent(</span><span style="color:#702C00">chat_generator</span><span style="color:#A0111F">=</span><span style="color:#0E1116">OpenAIChatGenerator(</span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#032563">"gpt-5.4-nano"</span><span style="color:#0E1116">), </span><span style="color:#702C00">hooks</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span><span style="color:#032563">"on_exit"</span><span style="color:#0E1116">: [GradeFinalAnswer()]})</span></span>
+<span class="line"><span style="color:#0E1116">result </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> agent.run(</span><span style="color:#702C00">messages</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[ChatMessage.from_user(</span><span style="color:#032563">"Explain how vaccines work."</span><span style="color:#0E1116">)])</span></span>
+<span class="line"><span style="color:#023B95">print</span><span style="color:#0E1116">(result[</span><span style="color:#032563">"last_message"</span><span style="color:#0E1116">].text)</span></span></code></pre>
+</li>
+<li>
+<p>Add native async tool invocation. <code>Tool</code> now accepts an optional <code>async_function</code> (a coroutine function) alongside the existing <code>function</code> field. When <code>Agent.run_async</code> invokes a tool, it now awaits the <code>async_function</code> of Tool if available.</p>
+<p><code>@tool</code> / <code>create_tool_from_function</code> automatically routes <code>async def</code> callables to <code>async_function</code>, so simply decorating an <code>async def</code> produces an async tool:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> typing </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Annotated</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.tools </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> tool</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">@tool</span></span>
+<span class="line"><span style="color:#A0111F">async</span><span style="color:#A0111F"> def</span><span style="color:#622CBC"> weather</span><span style="color:#0E1116">(city: Annotated[</span><span style="color:#023B95">str</span><span style="color:#0E1116">, </span><span style="color:#032563">"The name of the city"</span><span style="color:#0E1116">]) -> </span><span style="color:#023B95">str</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#032563">    """Get the weather for a city."""</span></span>
+<span class="line"><span style="color:#023B95">    ...</span></span></code></pre>
+<p><code>ComponentTool</code> automatically wires an async invoker for components that define <code>run_async</code> (<code>__haystack_supports_async__</code> is <code>True</code>). <code>PipelineTool</code> enables the async path when wrapping an <code>AsyncPipeline</code> and falls back to the threaded sync path when wrapping a regular <code>Pipeline</code>.</p>
+</li>
+<li>
+<p>Added <code>before_run</code> and <code>after_run</code> hook points to the <code>Agent</code>. Hooks registered under <code>before_run</code> run exactly once per run, after the state is initialized and before the first LLM call — use them to rewrite the initial messages or seed state without re-running on every step like <code>before_llm</code> does. Hooks registered under <code>after_run</code> run exactly once per run, after the step loop has ended and before the Agent builds its return value, regardless of whether the run stopped on an exit condition or because <code>max_agent_steps</code> was reached (unlike <code>on_exit</code>); mutations to the state are reflected in the returned <code>messages</code>, <code>last_message</code>, and <code>state_schema</code> outputs. Register them like any other hook: <code>hooks={"before_run": [my_hook], "after_run": [my_other_hook]}</code>.</p>
+</li>
+<li>
+<p>Added a new <code>{% insert %}</code> tag to the Jinja2 string templates used by <code>ChatPromptBuilder</code>. The tag is a placeholder that evaluates an expression to a <code>ChatMessage</code> or a list of <code>ChatMessage</code> objects and expands it into the prompt, so messages provided at runtime can be interleaved with literal <code>{% message %}</code> blocks. For example, you can wrap the runtime messages with a system message above and a templated user message below, then pass the messages (and any template variables) at run time:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.builders </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> ChatPromptBuilder</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.dataclasses </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> ChatMessage</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">template </span><span style="color:#A0111F">=</span><span style="color:#032563"> """</span></span>
+<span class="line"><span style="color:#032563">{% message role="system" %}You are a helpful assistant.{% endmessage %}</span></span>
+<span class="line"><span style="color:#032563">{% insert messages %}</span></span>
+<span class="line"><span style="color:#032563">{% message role="user" %}{{ query }}{% endmessage %}</span></span>
+<span class="line"><span style="color:#032563">"""</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">builder </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> ChatPromptBuilder(</span><span style="color:#702C00">template</span><span style="color:#A0111F">=</span><span style="color:#0E1116">template)</span></span>
+<span class="line"><span style="color:#0E1116">result </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> builder.run(</span></span>
+<span class="line"><span style="color:#702C00">    messages</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[ChatMessage.from_user(</span><span style="color:#032563">"Hi"</span><span style="color:#0E1116">), ChatMessage.from_assistant(</span><span style="color:#032563">"Hello!"</span><span style="color:#0E1116">)],</span></span>
+<span class="line"><span style="color:#702C00">    query</span><span style="color:#A0111F">=</span><span style="color:#032563">"What's the weather?"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#66707B"># result["prompt"] -> [system, user "Hi", assistant "Hello!", user "What's the weather?"]</span></span></code></pre>
+<p>All content types (tool calls, tool call results, images, reasoning, <code>name</code> and <code>meta</code>) round trip without loss. A missing or empty value expands to nothing.</p>
+<p>The expression can be a plain variable (<code>{% insert messages %}</code>), a slice or index (<code>{% insert messages[-1:] %}</code>, <code>{% insert messages[-1] %}</code>), or a combination of variables (<code>{% insert previous + current %}</code>). Multiple <code>{% insert %}</code> tags can be used in a single template, so the runtime messages can be split, reordered, or repeated across different positions.</p>
+</li>
+<li>
+<p>Added <code>MockChatGenerator</code>, a Chat Generator that returns predefined responses without calling any API. It is a deterministic, zero-cost drop-in replacement for real Chat Generators in tests, smoke tests, and quick prototypes. It supports a fixed response, a list of responses cycled across calls (useful to drive Agent-like loops), a <code>response_fn</code> callable for input-dependent replies, and an echo mode (the default) that returns the last user message. It implements the full Chat Generator interface, including <code>run</code>, <code>run_async</code>, streaming callbacks, and serialization.</p>
+</li>
+<li>
+<p>Added <code>MockTextEmbedder</code> and <code>MockDocumentEmbedder</code>, embedders that return deterministic embeddings without calling any API. They are zero-cost drop-in replacements for real embedders in tests, smoke tests, and quick prototypes. By default each embedding is derived from a stable hash of the (prepared) text, so the same text always yields the same unit-length embedding and different texts yield different embeddings, making the mocks usable in retrieval pipelines and reproducible across runs and processes. A fixed <code>embedding</code> vector or a custom <code>embedding_fn</code> callable can be provided instead. Both implement the full embedder interface, including <code>run</code>, <code>run_async</code>, and serialization.</p>
+</li>
+<li>
+<p>Added a <code>reasoning_mode</code> flattened generation kwarg to <code>OpenAIResponsesChatGenerator</code>, which is merged into the <code>reasoning</code> dictionary sent to the OpenAI Responses API. This lets you set the reasoning mode (for example <code>standard</code> or <code>pro</code>, supported since GPT-5.6) without having to construct the nested <code>reasoning</code> dict yourself.</p>
+</li>
+<li>
+<p>Added an <code>include_reasoning_encrypted_content</code> flattened generation kwarg to <code>OpenAIResponsesChatGenerator</code>. Setting it to <code>True</code> appends <code>reasoning.encrypted_content</code> to the <code>include</code> list sent to the OpenAI Responses API, so reasoning items can be reused across multi-turn conversations when the Responses API is used statelessly (for example when <code>store</code> is <code>False</code> or zero data retention is enabled).</p>
+</li>
+<li>
+<p>Added a <code>run_async</code> method to <code>LLMRanker</code>, <code>QueryExpander</code>, <code>LLMMessagesRouter</code> and <code>LLMDocumentContentExtractor</code> so they can run natively in an <code>AsyncPipeline</code>. The method delegates to the chat generator’s <code>run_async</code> method when available. If the chat generator only implements a synchronous <code>run</code> method, it is executed in a thread to avoid blocking the event loop. <code>LLMDocumentContentExtractor</code> processes documents concurrently with <code>asyncio</code>, bounded by <code>max_workers</code>.</p>
+</li>
+<li>
+<p>Added a <code>run_async</code> method to <code>RemoteWhisperTranscriber</code> and <code>OpenAIImageGenerator</code> so they can run natively in an <code>AsyncPipeline</code>. Both components now hold an <code>AsyncOpenAI</code> client alongside the existing synchronous client and call the OpenAI API without blocking the event loop.</p>
+</li>
+<li>
+<p>Added <code>SkillToolset</code>, a <code>Toolset</code> that lets an <code>Agent</code> discover and read “skills” through progressive disclosure, similar to how Claude Code and Codex expose skills. A skill is a directory containing a <code>SKILL.md</code> file with YAML frontmatter (<code>name</code> and <code>description</code>) and a markdown body of instructions, optionally bundling additional reference files. <code>SkillToolset</code> is backed by a <code>SkillStore</code>; use <code>FileSystemSkillStore</code> to load skills from a local directory and add the toolset to an <code>Agent</code>:</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.agents </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Agent</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators.chat </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIChatGenerator</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.tools </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> SkillToolset</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.skill_stores.file_system </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> FileSystemSkillStore</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">skills_toolset </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> SkillToolset(FileSystemSkillStore(</span><span style="color:#032563">"skills/"</span><span style="color:#0E1116">))</span></span>
+<span class="line"><span style="color:#0E1116">agent </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Agent(</span><span style="color:#702C00">chat_generator</span><span style="color:#A0111F">=</span><span style="color:#0E1116">OpenAIChatGenerator(), </span><span style="color:#702C00">tools</span><span style="color:#A0111F">=</span><span style="color:#0E1116">skills_toolset)</span></span></code></pre>
+<p>Skills are discovered when the toolset is warmed up (the <code>Agent</code> does this automatically before a run). The names and descriptions of all discovered skills are baked into the <code>load_skill</code> tool description, so the model can see which skills exist without any system prompt injection. The toolset exposes two tools: <code>load_skill</code> returns a skill’s full instructions on demand, and <code>read_skill_file</code> reads a file bundled with a skill (with path-traversal protection). <code>read_skill_file</code> returns text files as strings, images as <code>ImageContent</code>, and PDFs as <code>FileContent</code>, so an <code>Agent</code> backed by a multimodal chat generator can read a skill’s visual assets — for example a reference screenshot or a showcase PDF — directly.</p>
+<p>Custom stores can back <code>SkillToolset</code> with any storage system (a database, a remote API, …) by implementing the <code>SkillStore</code> protocol.</p>
+</li>
+<li>
+<p>Added tool result offloading for the <code>Agent</code> via the new <code>haystack.hooks.tool_result_offloading</code> module. <code>ToolResultOffloadHook</code> is an <code>after_tool</code> hook that writes selected tool results to a store and replaces them in the conversation with a compact pointer (a reference plus a short preview). The next LLM call sees the reference instead of the full result, which helps manage the context window and is a step towards letting an Agent operate on offloaded results with follow-up tools (e.g. a bash tool that reads the referenced files).</p>
+<p>Configure what gets offloaded, per tool, via <code>offload_strategies</code>:</p>
+<ul>
+<li>Map a tool name, a tuple of tool names, or the wildcard <code>"*"</code> to an <code>OffloadPolicy</code>. More specific keys win over <code>"*"</code>; a tool with no matching key is not offloaded.</li>
+<li>Built-in policies: <code>AlwaysOffload</code>, <code>NeverOffload</code>, and <code>OffloadOverChars</code> (offload when the result exceeds a character threshold).</li>
+<li>For custom conditions, implement the <code>OffloadPolicy</code> protocol (it provides default <code>to_dict</code>/<code>from_dict</code>, so a stateless policy only needs a <code>should_offload</code> method).</li>
+</ul>
+<p>Choose where results are stored:</p>
+<ul>
+<li><code>FileSystemToolResultStore</code> writes results to the local file system.</li>
+<li>Implement the <code>ToolResultStore</code> protocol to target other backends.</li>
+<li>The hook is stateless and can be shared across concurrent runs. In a multi-user server, pass an isolated store per run via the Agent’s <code>hook_context</code> (<code>hook_context={RESULT_STORE_CONTEXT_KEY: per_request_store}</code>) so concurrent users write to separate locations and never read each other’s results.</li>
+</ul>
+<p>What is offloaded:</p>
+<ul>
+<li>Only successful, text results are offloaded. Error results (including <code>before_tool</code> human-in-the-loop rejections) are left in context.</li>
+<li>Non-text results (image or file content) are left in context; supporting only text is a deliberate choice for now. A warning is logged when a non-text result has a matching offload policy.</li>
+<li>Each result is offloaded at most once.</li>
+</ul>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> typing </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Annotated</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.agents </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> Agent</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators.chat </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIChatGenerator</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.dataclasses </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> ChatMessage</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.hooks.tool_result_offloading </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> (</span></span>
+<span class="line"><span style="color:#0E1116">    FileSystemToolResultStore,</span></span>
+<span class="line"><span style="color:#0E1116">    OffloadOverChars,</span></span>
+<span class="line"><span style="color:#0E1116">    ToolResultOffloadHook,</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.tools </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> tool</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#622CBC">@tool</span></span>
+<span class="line"><span style="color:#A0111F">def</span><span style="color:#622CBC"> search</span><span style="color:#0E1116">(query: Annotated[</span><span style="color:#023B95">str</span><span style="color:#0E1116">, </span><span style="color:#032563">"The search query"</span><span style="color:#0E1116">]) -> </span><span style="color:#023B95">str</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#032563">    """Search the web and return the (potentially large) results."""</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#A0111F"> f</span><span style="color:#032563">"... large result for </span><span style="color:#A0111F">{</span><span style="color:#0E1116">query</span><span style="color:#A0111F">}</span><span style="color:#032563"> ..."</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">offload_hook </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> ToolResultOffloadHook(</span></span>
+<span class="line"><span style="color:#702C00">    store</span><span style="color:#A0111F">=</span><span style="color:#0E1116">FileSystemToolResultStore(</span><span style="color:#702C00">root</span><span style="color:#A0111F">=</span><span style="color:#032563">"tool_results"</span><span style="color:#0E1116">),</span></span>
+<span class="line"><span style="color:#702C00">    offload_strategies</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span><span style="color:#032563">"*"</span><span style="color:#0E1116">: OffloadOverChars(</span><span style="color:#023B95">4000</span><span style="color:#0E1116">)},</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">agent </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> Agent(</span></span>
+<span class="line"><span style="color:#702C00">    chat_generator</span><span style="color:#A0111F">=</span><span style="color:#0E1116">OpenAIChatGenerator(</span><span style="color:#702C00">model</span><span style="color:#A0111F">=</span><span style="color:#032563">"gpt-5.4-nano"</span><span style="color:#0E1116">),</span></span>
+<span class="line"><span style="color:#702C00">    tools</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[search],</span></span>
+<span class="line"><span style="color:#702C00">    hooks</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span><span style="color:#032563">"after_tool"</span><span style="color:#0E1116">: [offload_hook]},</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">agent.run(</span><span style="color:#702C00">messages</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[ChatMessage.from_user(</span><span style="color:#032563">"Summarize today's tech news"</span><span style="color:#0E1116">)])</span></span></code></pre>
+</li>
+<li>
+<p>Added <code>AsyncPipeline.stream()</code>, a convenient way to stream LLM chunks from an async application, such as an API endpoint. It runs the pipeline and returns a handle that can be iterated with <code>async for</code> to receive <code>StreamingChunk</code> objects from streaming-capable components as they are produced. After iteration ends, <code>handle.result</code> holds the final pipeline output (the same dict returned by <code>run_async</code>). By default every streaming-capable component is forwarded; pass <code>streaming_components</code> to stream only specific components. If the consumer abandons iteration, the underlying pipeline run is cancelled automatically; pass <code>cancel_on_abandon=False</code> to let it run to completion.</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">import</span><span style="color:#0E1116"> asyncio</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> AsyncPipeline</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.builders </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> ChatPromptBuilder</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators.chat </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIChatGenerator</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.dataclasses </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> ChatMessage</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">pipe </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> AsyncPipeline()</span></span>
+<span class="line"><span style="color:#0E1116">pipe.add_component(</span></span>
+<span class="line"><span style="color:#032563">    "prompt_builder"</span><span style="color:#0E1116">,</span></span>
+<span class="line"><span style="color:#0E1116">    ChatPromptBuilder(</span><span style="color:#702C00">template</span><span style="color:#A0111F">=</span><span style="color:#0E1116">[ChatMessage.from_user(</span><span style="color:#032563">"Tell me about </span><span style="color:#A0111F">{{</span><span style="color:#032563">topic</span><span style="color:#A0111F">}}</span><span style="color:#032563">"</span><span style="color:#0E1116">)]),</span></span>
+<span class="line"><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#0E1116">pipe.add_component(</span><span style="color:#032563">"llm"</span><span style="color:#0E1116">, OpenAIChatGenerator())</span></span>
+<span class="line"><span style="color:#0E1116">pipe.connect(</span><span style="color:#032563">"prompt_builder.prompt"</span><span style="color:#0E1116">, </span><span style="color:#032563">"llm.messages"</span><span style="color:#0E1116">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">async</span><span style="color:#A0111F"> def</span><span style="color:#622CBC"> main</span><span style="color:#0E1116">():</span></span>
+<span class="line"><span style="color:#0E1116">    handle </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> pipe.stream(</span><span style="color:#702C00">data</span><span style="color:#A0111F">=</span><span style="color:#0E1116">{</span><span style="color:#032563">"prompt_builder"</span><span style="color:#0E1116">: {</span><span style="color:#032563">"topic"</span><span style="color:#0E1116">: </span><span style="color:#032563">"Italy"</span><span style="color:#0E1116">}})</span></span>
+<span class="line"><span style="color:#A0111F">    async</span><span style="color:#A0111F"> for</span><span style="color:#0E1116"> chunk </span><span style="color:#A0111F">in</span><span style="color:#0E1116"> handle:</span></span>
+<span class="line"><span style="color:#023B95">        print</span><span style="color:#0E1116">(chunk.content, </span><span style="color:#702C00">end</span><span style="color:#A0111F">=</span><span style="color:#032563">""</span><span style="color:#0E1116">, </span><span style="color:#702C00">flush</span><span style="color:#A0111F">=</span><span style="color:#023B95">True</span><span style="color:#0E1116">)</span></span>
+<span class="line"><span style="color:#A0111F">    return</span><span style="color:#0E1116"> handle.result</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">result </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> asyncio.run(main())</span></span></code></pre>
+</li>
+<li>
+<p>Components and pipelines now have a consistent resource lifecycle for acquiring and releasing resources such as HTTP clients and connections. In addition to the existing <code>warm_up</code>, components can now implement <code>warm_up_async</code> to acquire asynchronous resources, and <code>close</code>/<code>close_async</code> to release them. <code>Pipeline</code> now implements the same lifecycle methods. In addition to the existing <code>warm_up</code>, <code>warm_up_async()</code> runs async warm-up on the serving event loop (falling back to the synchronous <code>warm_up</code>), while <code>close()</code>/<code>close_async()</code> release synchronous and asynchronous resources respectively. Closing is always explicit; pipelines are never closed automatically after a run.</p>
+</li>
+<li>
+<p>Added a <code>shared</code> parameter to <code>InMemoryDocumentStore</code>. When <code>True</code> (the default, matching previous behavior), documents live in process-global storage shared across instances that use the same <code>index</code>. When <code>False</code>, documents are kept instance-local and freed when the instance is garbage collected. Use <code>shared=False</code> for stores that are created frequently (for example, one per request in a served application) to avoid unbounded growth of the process-global storage.</p>
+</li>
+<li>
+<p><code>Pipeline.load</code> / <code>Pipeline.loads</code> / <code>Pipeline.from_dict</code> now accept two new keyword arguments:</p>
+<ul>
+<li><code>allowed_modules: list[str] | None</code> — additional module patterns that may be imported during this deserialization call. Patterns are matched as prefixes (<code>"mypkg"</code> matches <code>mypkg</code> and any submodule) or, if they contain <code>*</code>/<code>?</code>/<code>[</code>, using <code>fnmatch</code> rules.</li>
+<li><code>unsafe: bool = False</code> — when set to <code>True</code>, the deserialization allowlist is bypassed entirely. Only use this when you fully trust the source of the serialized data.</li>
+</ul>
+<p>A new public helper, <code>haystack.core.serialization.allow_deserialization_module(pattern)</code>, extends the process-wide allowlist. The <code>HAYSTACK_DESERIALIZATION_ALLOWLIST</code> environment variable (comma-separated patterns) is read at runtime on every deserialization call.</p>
+</li>
+<li>
+<p>Added <code>ConfirmationHook</code>, a <code>before_tool</code> Agent hook that applies Human-in-the-Loop confirmation strategies to pending tool calls. It confirms, modifies, or rejects the tool calls the model requested before they run by rewriting the conversation in the Agent’s <code>State</code>. Its <code>confirmation_strategies</code> mapping accepts a single tool name, a tuple of tool names, or the wildcard <code>"*"</code> that applies to any tool without a more specific entry, so you can set a default strategy for all tools and override individual ones.</p>
+</li>
+<li>
+<p>Agent hooks may now declare an <code>allowed_hook_points</code> attribute listing the hook points they support. The <code>Agent</code> validates it at construction and raises a <code>ValueError</code> if such a hook is registered under an unsupported hook point. For example, <code>ConfirmationHook</code> sets <code>allowed_hook_points = ("before_tool",)</code>, so registering it under <code>before_llm</code> or <code>on_exit</code> now fails fast instead of silently doing nothing. Hooks that do not declare the attribute can still be registered under any hook point.</p>
+</li>
+<li>
+<p><code>haystack.logging.configure_logging</code> gained three parameters: <code>logger_name</code> to choose which logger(s) the formatting handler is attached to, <code>propagate</code> to control whether Haystack’s loggers propagate their records to ancestor loggers, and <code>configure_structlog</code> to control whether the call configures the process-global <code>structlog</code> (taking over any existing configuration). Set <code>propagate=False</code> to let Haystack fully own the output of its own logs and avoid duplicate log lines when the host application also configures the root logger.</p>
+</li>
+</ul>
+<h2 id="️-enhancement-notes">⚡️ Enhancement Notes</h2>
+<ul>
+<li>
+<p>Adds a <code>status</code> field to each result produced by <code>ContextRelevanceEvaluator</code> and <code>FaithfulnessEvaluator</code>. The field is <code>evaluated</code> for valid results and <code>error</code> for generation or parsing failures continued with <code>raise_on_failure=False</code>.</p>
+</li>
+<li>
+<p>Components that delegate to sub-components in their <code>run_async</code> method (<code>LLMMetadataExtractor</code>, <code>EmbeddingBasedDocumentSplitter</code>, <code>FallbackChatGenerator</code>, <code>TextEmbeddingRetriever</code>, <code>MultiRetriever</code>, <code>MultiQueryTextRetriever</code> and <code>MultiQueryEmbeddingRetriever</code>) now use a shared utility to run the sub-component. If the sub-component only implements a synchronous <code>run</code> method, it is executed in a thread to avoid blocking the event loop. Notably, <code>LLMMetadataExtractor</code> and <code>EmbeddingBasedDocumentSplitter</code> previously fell back to their fully synchronous <code>run</code> method in this case, which blocked the event loop for the duration of the call.</p>
+</li>
+<li>
+<p>Duplicate tool names are now detected at the start of each <code>Agent</code> step (before the chat generator call) instead of only at tool execution, so the error surfaces earlier and the LLM is never sent duplicate tool schemas.</p>
+</li>
+<li>
+<p><code>Pipeline.run</code> now accepts <code>break_point</code> and <code>pipeline_snapshot</code> at the same time. This enables a stepped debugging experience: run until a breakpoint, then resume from the resulting snapshot with a new breakpoint on the next component, pausing again for inspection at each step. The only rejected combination is a <code>break_point</code> targeting the same component and visit count as the snapshot’s break point, since it would trigger again before the resumed component runs and the pipeline could not make any progress.</p>
+</li>
+<li>
+<p><code>ChatMessage.from_dict</code> now also accepts the format Pydantic produces when it auto-serializes <code>ChatMessage</code> as a plain dataclass (e.g. via <code>model_dump</code> on a Pydantic model with <code>ChatMessage</code> fields). In this format, content parts appear without their wrapping key (for example <code>{"tool_name": "search", "arguments": {}}</code> instead of <code>{"tool_call": {"tool_name": "search", "arguments": {}}}</code>) and are identified by their required field names. This makes it possible to round-trip <code>ChatMessage</code> objects that were implicitly serialized as part of larger Pydantic models.</p>
+</li>
+<li>
+<p>Removed duplicated class-import logic between <code>core/serialization.py</code> and <code>utils/type_serialization.py</code>, including the deserialization-allowlist and builtin-type-safety checks, by sharing a single internal implementation. No change to public behavior or to the security checks themselves.</p>
+</li>
+<li>
+<p><code>Agent</code> now exposes three new outputs that are populated automatically during a run and made available alongside <code>messages</code> and <code>last_message</code> in the result dict:</p>
+<ul>
+<li><code>step_count</code> (<code>int</code>): the number of steps the agent ran.</li>
+<li><code>token_usage</code> (<code>dict[str, Any]</code>): aggregated token usage summed across every LLM call in the run</li>
+<li><code>tool_call_counts</code> (<code>dict[str, int]</code>): number of times each tool was invoked, keyed by tool name.</li>
+</ul>
+<p>These fields are added to <code>Agent.state_schema</code> automatically so that tools registered via <code>inputs_from_state</code> can read them mid-run. They are exposed only as Agent outputs so cannot be passed in as inputs to <code>Agent.run</code> / <code>Agent.run_async</code>.</p>
+</li>
+<li>
+<p><code>LLM</code> now exposes a <code>token_usage</code> output alongside <code>messages</code> and <code>last_message</code>. Because <code>LLM</code> never invokes tools and always runs exactly one step, <code>step_count</code> and <code>tool_call_counts</code> inherited from <code>Agent</code> are not exposed on <code>LLM</code>.</p>
+</li>
+<li>
+<p>The <code>haystack.tools</code> package now imports its heavier modules lazily. Importing the package no longer eagerly pulls in <code>ComponentTool</code>, <code>PipelineTool</code>, and <code>SearchableToolset</code> (and their transitive dependencies such as <code>Pipeline</code> and <code>InMemoryDocumentStore</code>); these are resolved on first access instead. This reduces import time when those tools are not used. All public names remain importable from <code>haystack.tools</code> exactly as before.</p>
+</li>
+<li>
+<p>The <code>Agent</code> now emits one <code>haystack.agent.step.tool</code> tracing span per tool call instead of a single span grouping every tool call in a step. Each span carries the tool’s name and description as tags, plus the call arguments and result when content tracing is enabled. This matches the OpenTelemetry and Langfuse convention of a single tool call per span, so traces render one observation per tool invocation.</p>
+</li>
+<li>
+<p><code>LoggingTracer</code> now serializes the log records it emits when a span closes, so a span’s operation name and its tags stay contiguous even when spans are opened and closed from parallel threads (for example, the <code>Agent</code> running tool calls concurrently).</p>
+</li>
+<li>
+<p>Streaming-capable components (<code>OpenAIChatGenerator</code>, <code>OpenAIResponsesGenerator</code>, <code>HuggingFaceAPIChatGenerator</code>, <code>HuggingFaceLocalChatGenerator</code>, <code>Agent</code>) now accept a synchronous streaming callback in asynchronous contexts (<code>run_async</code>). A warning is logged because the callback runs synchronously on the event loop and may block it, but the run proceeds. Async callbacks are still preferred for performance.</p>
+<pre class="astro-code github-light-high-contrast" style="background-color:#ffffff;color:#0e1116; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#A0111F">import</span><span style="color:#0E1116"> asyncio</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.components.generators.chat </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> OpenAIChatGenerator</span></span>
+<span class="line"><span style="color:#A0111F">from</span><span style="color:#0E1116"> haystack.dataclasses </span><span style="color:#A0111F">import</span><span style="color:#0E1116"> ChatMessage, StreamingChunk</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">def</span><span style="color:#622CBC"> print_chunk</span><span style="color:#0E1116">(chunk: StreamingChunk) -> </span><span style="color:#023B95">None</span><span style="color:#0E1116">:</span></span>
+<span class="line"><span style="color:#023B95">    print</span><span style="color:#0E1116">(chunk.content, </span><span style="color:#702C00">end</span><span style="color:#A0111F">=</span><span style="color:#032563">""</span><span style="color:#0E1116">, </span><span style="color:#702C00">flush</span><span style="color:#A0111F">=</span><span style="color:#023B95">True</span><span style="color:#0E1116">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#A0111F">async</span><span style="color:#A0111F"> def</span><span style="color:#622CBC"> main</span><span style="color:#0E1116">():</span></span>
+<span class="line"><span style="color:#0E1116">    llm </span><span style="color:#A0111F">=</span><span style="color:#0E1116"> OpenAIChatGenerator()</span></span>
+<span class="line"><span style="color:#66707B">    # previously this raised; now it logs a warning and streams as expected</span></span>
+<span class="line"><span style="color:#A0111F">    await</span><span style="color:#0E1116"> llm.run_async(</span></span>
+<span class="line"><span style="color:#0E1116">        [ChatMessage.from_user(</span><span style="color:#032563">"Tell me about Italy"</span><span style="color:#0E1116">)],</span></span>
+<span class="line"><span style="color:#702C00">        streaming_callback</span><span style="color:#A0111F">=</span><span style="color:#0E1116">print_chunk,</span></span>
+<span class="line"><span style="color:#0E1116">    )</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#0E1116">asyncio.run(main())</span></span></code></pre>
+</li>
+<li>
+<p>Simplified the pipeline scheduler by removing the <code>DEFER_LAST</code> component priority. Components that previously got <code>DEFER_LAST</code> (those with unresolved lazy-variadic sockets) now share the <code>DEFER</code> priority and are tie-broken via topological order, matching the behavior of all other deferred components. This should not materially change how components are scheduled in a pipeline.</p>
+</li>
+<li>
+<p><code>ToolCallResult</code> can now carry <code>FileContent</code> parts, in addition to <code>TextContent</code> and <code>ImageContent</code>. A <code>Tool</code> can return a file (such as a PDF) as its result so a multimodal chat generator that supports file inputs (for example <code>OpenAIResponsesChatGenerator</code>) passes it straight to the model. Combine this with a tool’s <code>outputs_to_string={"raw_result": True}</code> to keep the content parts intact instead of converting them to a string.</p>
+</li>
+<li>
+<p><code>Toolset</code> gained two methods: <code>get_selectable_tools()</code> returns every tool available for name-based selection (ignoring any active selection restriction, e.g. the one used by <code>SearchableToolset</code>), and <code>spawn()</code> returns an isolated, run-scoped copy of the Toolset. Subclasses with additional run-scoped state can override <code>spawn()</code>.</p>
+</li>
+<li>
+<p><code>SearchableToolset</code> now exposes its full catalog of tools via <code>SearchableToolset.get_selectable_tools()</code>.</p>
+</li>
+<li>
+<p><code>Toolset.warm_up()</code> is now idempotent: warming up a toolset more than once no longer re-warms its tools. Calling <code>Toolset.add()</code> after the toolset has been warmed up now warms up the newly added tool (or toolset) immediately, so it is ready to use without an extra <code>warm_up()</code> call.</p>
+</li>
+<li>
+<p>Removed the use of <code>Pipeline._run_component</code> inside <code>Agent.run</code> and <code>Agent.run_async</code>. The chat generator and tool invoker are now invoked directly via their <code>run</code> / <code>run_async</code> methods, decoupling the Agent from the Pipeline internals.</p>
+</li>
+</ul>
+<h2 id="-security-notes">🔒 Security Notes</h2>
+<ul>
+<li>Fixed a deserialization-allowlist bypass that could allow arbitrary code execution when loading an untrusted pipeline (<code>Pipeline.load</code> / <code>Pipeline.loads</code> / <code>Pipeline.from_dict</code>). The module allowlist was enforced against a string prefix of the serialized handle, while the callable/class resolvers walked attributes from the deepest importable module. Because an allowlisted package can expose another module as an attribute (e.g. a module-scope <code>import os</code> makes <code>haystack.utils.auth.os</code> the standard-library <code>os</code> module), a handle such as <code>haystack.utils.auth.os.system</code> passed the allowlist and resolved to <code>os.system</code>. The allowlist is now enforced against the module each object is <em>actually</em> resolved from — every module hop during attribute resolution is re-checked, and the resolved callable’s/class’s real module must be on the allowlist. Legitimate handles (including harmless builtins such as <code>builtins.print</code>) continue to resolve.</li>
+<li>Loading a pipeline from YAML used to dynamically import any class referenced in the file, which made a crafted YAML capable of causing arbitrary classes to be imported and instantiated by <code>Pipeline.from_dict</code>. Deserialization is now gated by an allowlist of trusted module namespaces (see the upgrade note for how to extend it). In addition, <code>default_from_dict</code> now refuses to recurse into nested <code>{"type": "..."}</code> dictionaries keyed by parameter names that the parent class does not actually accept — blocking attempts to smuggle untrusted classes into unused parameter slots.</li>
+<li>Dangerous builtins such as <code>eval</code>, <code>exec</code>, <code>compile</code>, <code>__import__</code>, <code>open</code>, and <code>getattr</code> can no longer be resolved during deserialization, even though <code>builtins</code> is on the default allowlist. Attempting to deserialize one as a callable, a type annotation, or a nested <code>{"type": ...}</code> class reference raises a <code>DeserializationError</code>. The block can be bypassed with <code>unsafe=True</code> when the source of the serialized data is fully trusted.</li>
+</ul>
+<h2 id="-bug-fixes">🐛 Bug Fixes</h2>
+<ul>
+<li>
+<p><code>Agent</code> now correctly executes tools supplied only at runtime via <code>run(tools=...)</code> / <code>run_async(tools=...)</code> when no tools were provided at initialization. Previously the run stopped after the first LLM call because the step guard checked the init-time tools instead of the tools resolved for the run.</p>
+</li>
+<li>
+<p>Initializing an <code>Agent</code> no longer warms up a <code>SearchableToolset</code>. Previously construction could iterate the tools, and <code>SearchableToolset</code> warms itself up when iterated, so it was warmed up too early. Its warm-up now happens only via <code>Agent.warm_up()</code> or at run time.</p>
+</li>
+<li>
+<p>The <code>haystack.agent.run</code> tracing span’s <code>haystack.agent.tools</code> tag now reflects the tools actually used for the run. Previously it always reported the init-time tools, so it was inconsistent with the run when tools were overridden at runtime via <code>run(tools=...)</code> / <code>run_async(tools=...)</code>.</p>
+</li>
+<li>
+<p>Fixed a bug in <code>Agent</code> (and the underlying tool invocation) where parallel tool calls in a single step did not respect read/write dependencies on <code>State</code>. Tool arguments were prepared once, up front, from the initial state, so a tool reading a <code>State</code> key via <code>inputs_from_state</code> never observed a write made by another tool in the same step via <code>outputs_to_state</code>. For example, two calls to a retrieval tool that both reads and writes the <code>documents</code> key would each see the original documents instead of the second call seeing the first call’s results.</p>
+<p>Tool calls within a step are now scheduled into batches based on their <code>inputs_from_state</code> and <code>outputs_to_state</code> mappings. Calls that only read, or that touch disjoint keys, still run in parallel; a call that reads a key another call writes is run in a later batch, after that write has been merged into <code>State</code>, with its arguments re-prepared so it sees the updated value. Tools that receive the live <code>State</code> object are treated as reading and writing every key and run on their own. The order the LLM requested the calls in no longer affects correctness.</p>
+</li>
+<li>
+<p>AnswerBuilder now treats a <code>[0]</code> document reference as out of range instead of silently attaching the last document. References are 1-based, so <code>[0]</code> produced a negative index that bypassed the out-of-range guard, marking an unrelated document as <code>referenced</code> with a wrong <code>source_index</code>. The same applied to expanded reference ranges starting at 0 (e.g. <code>[0-1]</code>).</p>
+</li>
+<li>
+<p>Fixed a task leak in <code>AsyncPipeline</code> when running components concurrently. Previously, if one component raised an error while sibling components were still running, those in-flight tasks were neither awaited nor cancelled and kept running in the background until the event loop was torn down. They are now cancelled and drained before the original error is re-raised. The same cleanup now also applies when iteration of <code>run_async_generator</code> is stopped early (e.g. the consumer breaks out of the loop and closes the generator) or the run is cancelled: any tasks still in flight are cancelled instead of leaking. Note that cancellation only interrupts components that run natively async. Sync components are offloaded to a worker thread, which cannot be interrupted and runs to completion in the background; its outputs are discarded, so pipeline state stays consistent, but the component’s side effects still complete.</p>
+</li>
+<li>
+<p><code>ComponentTool</code> no longer adds a top-level <code>description</code> key to the generated <code>parameters</code> JSON schema. The wrapped component’s docstring was emitted inside the parameters schema, where LLM providers (OpenAI, Anthropic, Google) do not use it, and for tools wrapping a <code>SuperComponent</code> it produced a confusing auto-generated summary. The parameters schema now only carries per-parameter descriptions, matching plain <code>Tool</code> and function-based tools. The tool-level <code>description</code> is unchanged.</p>
+</li>
+<li>
+<p>Fixed <code>CSVToDocument</code> in <code>conversion_mode="row"</code> crashing the entire batch when a CSV row has more fields than the header (ragged rows, e.g. an unquoted comma inside a value). Surplus values are now stored under an explicit <code>extra_columns</code> metadata key instead of the <code>None</code> key, which previously broke Document id generation and discarded results from all sources.</p>
+</li>
+<li>
+<p>Declare the <code>meta</code> output of <code>LLMEvaluator</code>, <code>ContextRelevanceEvaluator</code>, and <code>FaithfulnessEvaluator</code>, and the <code>individual_scores</code> output of <code>ContextRelevanceEvaluator</code>. These outputs were already returned but not declared, so they could not be connected to other components in a Pipeline.</p>
+</li>
+<li>
+<p>Fixed <code>DocumentRecallEvaluator</code> returning wrong scores when the configured <code>document_comparison_field</code> is missing or empty on some documents. Those documents were considered a match for each other, so unrelated documents could count as correctly retrieved. They are now ignored when computing the score.</p>
+</li>
+<li>
+<p>Improved the validation and compatibility layer of <code>Document</code>:</p>
+<ul>
+<li>since Haystack 2.x, <code>embedding</code> is a list of floats, while it was a NumPy array in 1.x, so a NumPy <code>embedding</code> is converted to a list for backward compatibility. The conversion only happened when <code>embedding</code> was passed as a keyword argument: passed positionally, the array was silently left as is, potentially causing downstream issues.</li>
+<li><code>content</code> type was validated only when passed as a keyword argument.</li>
+<li><code>content</code> type validation was also skipped when the value was falsy, such as <code>0</code> or <code>[]</code>, and failed later with an unrelated error.</li>
+</ul>
+</li>
+<li>
+<p>Fix <code>FilterPolicy.MERGE</code> in <code>InMemoryBM25Retriever</code> and <code>InMemoryEmbeddingRetriever</code> so initialization filters are combined with runtime comparison filters instead of being silently overwritten.</p>
+</li>
+<li>
+<p>Fixed a <code>TypeError</code> raised when filtering documents with the ordering operators (<code>></code>, <code>>=</code>, <code>&#x3C;</code>, <code>&#x3C;=</code>) where both the filter value and the document meta value are <code>datetime</code> objects but one is timezone-aware and the other is naive. The naive/aware reconciliation is now applied to any pair of <code>datetime</code> operands, matching the behavior already used for ISO 8601 string dates.</p>
+</li>
+<li>
+<p>Fixed <code>GeneratedAnswer.from_dict</code> and <code>ExtractedAnswer.from_dict</code> mutating their input dictionary in place. They replaced nested values (<code>documents</code>, <code>document</code>, offsets and <code>meta["all_messages"]</code>) directly inside the passed dictionary, so deserializing the same dictionary a second time received already-parsed objects and raised an <code>AttributeError</code>. Both methods now copy their input before deserializing and are side-effect free.</p>
+</li>
+<li>
+<p>Fixed <code>component_to_dict</code> serialization validation not detecting non-string keys in nested dictionaries. The check only inspected the top-level dictionary, so a non-string key inside a nested <code>init_parameters</code> value passed validation and could later fail during marshalling; nested dictionaries are now validated too.</p>
+</li>
+<li>
+<p>Fixed <code>CountUniqueMetadataByFilterTest.test_count_unique_metadata_by_filter_with_multiple_filters</code> in the document store testing mixins: it called <code>count_documents_by_filter</code> instead of <code>count_unique_metadata_by_filter</code>. The test now exercises the intended method with a compound filter, matching its async counterpart.</p>
+</li>
+<li>
+<p>Fixed <code>_deepcopy_with_exceptions</code> crashing when a value is a <code>namedtuple</code> (or any <code>typing.NamedTuple</code>). The list/tuple/set branch rebuilt the container with <code>type(obj)(&#x3C;generator>)</code>, but a namedtuple’s <code>__new__</code> expects its fields as positional arguments rather than a single iterable, so copying a component input or parameter that contained a namedtuple raised a <code>TypeError</code>. Namedtuples are now rebuilt by unpacking their deep-copied fields.</p>
+</li>
+<li>
+<p>Fixed <code>default_from_dict</code> (and therefore <code>component_from_dict</code>) mutating the caller’s <code>data</code> dictionary in place when deserializing nested objects such as <code>Secret</code> or <code>ComponentDevice</code>. The serialized sub-dictionaries were being replaced by their deserialized instances inside the input dict; the input is now left unchanged, so the same <code>data</code> can be safely deserialized more than once.</p>
+</li>
+<li>
+<p>Fixed <code>deserialize_callable</code> failing for functions decorated with <code>@tool</code> when the decorated function is asynchronous. Such tools store the callable in <code>async_function</code> with <code>function</code> set to <code>None</code>, which previously caused deserialization to raise a <code>DeserializationError</code>. The underlying coroutine function is now resolved correctly.</p>
+</li>
+<li>
+<p>Fixed <code>DocumentCleaner</code> wiping the middle page of a 3-page document when <code>remove_repeated_substrings=True</code>. Header/footer detection compares the pages between the first and last, which is a single page for a 3-page document; its own longest ngram was then treated as a repeated header/footer and removed. Detection now requires at least two pages to compare, so unique content is preserved while genuine repeated headers/footers are still removed.</p>
+</li>
+<li>
+<p>Fixed <code>DocumentTypeRouter</code> misrouting documents whose MIME type contains a regex metacharacter. A declared type such as the standard IANA <code>image/svg+xml</code> was compiled as a regex, so the <code>+</code> was treated as a quantifier and the document fell into <code>unclassified</code> instead of its own bucket. Declared MIME types are now matched by exact equality first, falling back to regex matching so patterns like <code>audio/.*</code> keep working.</p>
+</li>
+<li>
+<p><code>EmbeddingBasedDocumentSplitter</code> now sets <code>split_idx_start</code> in the metadata of every output chunk, consistent with <code>DocumentSplitter</code> and <code>RecursiveDocumentSplitter</code>. Previously the field was absent, causing a <code>KeyError</code> in any downstream code that reads character offsets from splitter output (e.g. highlighting, provenance tracking, overlap recovery).</p>
+</li>
+<li>
+<p>Fixed <code>FileToFileContent</code> sharing a single <code>extra</code> dictionary across all produced <code>FileContent</code> objects when <code>extra</code> is passed as one dict (or left as <code>None</code>). Each <code>FileContent</code> now gets its own copy, so mutating one file’s <code>extra</code> no longer leaks into the others.</p>
+</li>
+<li>
+<p>Fixed a bug where configuring an <code>Agent</code> confirmation strategy could make a tool run with stale arguments. HITL confirmation prepared and baked each tool’s final arguments up front (injecting <code>inputs_from_state</code> values from the state at the start of the tool calling step), which defeated the per-batch argument preparation in tool execution: a tool that reads a state key written by another tool in the same step would run with the pre-step value instead of the freshly produced one. HITL confirmation now operates on the model-requested arguments and leaves state injection to tool execution, so dependent tools again receive the correct values.</p>
+</li>
+<li>
+<p>Fixed a <code>KeyError</code> raised by the human-in-the-loop confirmation strategies when a chat model hallucinated a tool call whose name is not in the agent’s tools. Such tool calls now bypass confirmation and pass through unchanged, so the tool-calling code reports the unknown tool uniformly via <code>ToolNotFoundException</code> (respecting <code>raise_on_failure</code>) instead of crashing.</p>
+</li>
+<li>
+<p>Fixed <code>JSONConverter</code> crashing on a malformed JSON source when it is configured with <code>content_key</code> and no <code>jq_schema</code>. The non-jq branch called <code>json.loads</code> without a guard, so a single invalid <code>.json</code> file raised an unhandled <code>JSONDecodeError</code> and aborted the whole run. Invalid JSON is now caught, logged, and skipped, matching the behavior of the <code>jq_schema</code> path.</p>
+</li>
+<li>
+<p>Fixed <code>MarkdownHeaderSplitter</code> dropping content when <code>keep_headers=False</code>. The secondary split re-stripped a leading header with a non-anchored search, which matched the first <code>#</code> line anywhere in the body (an embedded lower-level header, or a <code>#</code> comment inside a fenced code block) and discarded everything before it. The match is now anchored to the start of the content, so only a genuine leading header is stripped.</p>
+</li>
+<li>
+<p>Fix the <code>max_runs_per_component</code> limit on <code>Pipeline</code> and <code>AsyncPipeline</code> so that a component is now stopped when its number of runs reaches <code>max_runs_per_component</code> rather than when it strictly exceeds it. Previously, a component could run one more time than the configured limit before <code>PipelineMaxComponentRuns</code> was raised. This only affected pipelines with loops. The check is also skipped for <code>BLOCKED</code> components, since they cannot run anyway and should not trigger the error.</p>
+</li>
+<li>
+<p>Fixed <code>ChatMessage.from_openai_dict_format</code> crashing on zero-argument tool calls. OpenAI-compatible servers (vLLM, llama.cpp, Ollama, LM Studio, …) may send an empty string or omit the <code>arguments</code> field for a tool call that takes no arguments; this previously raised <code>json.JSONDecodeError</code> or <code>KeyError</code>. Such tool calls are now parsed into a <code>ToolCall</code> with empty <code>arguments</code>.</p>
+</li>
+<li>
+<p><code>request_with_retry</code> and <code>async_request_with_retry</code> now honor a custom <code>timeout</code> on every retry attempt. Previously the <code>timeout</code> was consumed on the first attempt and any subsequent retry silently fell back to the default of 10 seconds.</p>
+</li>
+<li>
+<p><code>SearchableToolset</code> now builds its internal BM25 <code>InMemoryDocumentStore</code> with <code>shared=False</code>, so its search index is freed together with the toolset instead of accumulating in <code>InMemoryDocumentStore</code>’s process-global storage. Previously, repeatedly constructing a <code>SearchableToolset</code> (for example, building an <code>Agent</code> per request in a served application) leaked one storage partition per instance for the lifetime of the process.</p>
+</li>
+<li>
+<p><code>Document.id</code> is now deterministic regardless of the insertion order of keys in <code>meta</code>. Previously the hash was built from <code>dict</code>’s repr, which reflects insertion order, so two documents with the same content and the same <code>meta</code> could get different IDs depending on how the <code>meta</code> dict was constructed. This silently broke <code>DuplicatePolicy.SKIP</code> / <code>FAIL</code> and any cache or dedup table keyed on the document ID whenever upstream code produced <code>meta</code> in different orders.</p>
+</li>
+<li>
+<p>Fixed <code>MetaFieldGroupingRanker</code> crashing with an uncaught <code>TypeError</code> when a group contained <code>sort_docs_by</code> values of mutually non-comparable types (for example an <code>int</code> and a <code>str</code>). The sort is now wrapped in a <code>try</code>/<code>except</code>, so in that case the group’s original insertion order is kept and a warning is logged, mirroring the behavior of <code>MetaFieldRanker</code>.</p>
+</li>
+<li>
+<p>Remove zero-frequency vocabulary entries after deleting documents from <code>InMemoryDocumentStore</code> so previous document history no longer changes BM25Okapi scores for the active corpus.</p>
+</li>
+<li>
+<p><code>haystack.logging.configure_logging</code> no longer freezes the log level at import time. Previously the level was captured once when the function ran (at <code>import haystack</code>), so a log level set later by the application was ignored for <code>structlog</code>-native loggers. The effective level is now read on every log call.</p>
+</li>
+<li>
+<p>Fixed the logger in <code>haystack.utils.requests_utils</code> being named after the module’s file path instead of <code>haystack.utils.requests_utils</code>, which kept its records outside the <code>haystack</code> logger namespace.</p>
+</li>
+<li>
+<p><code>haystack.logging.getLogger</code> is now idempotent. Previously, calling it more than once for the same logger name wrapped the already-wrapped logger methods again, which caused the log message to be run through <code>str.format</code> once per call. As a result a field value containing <code>{...}</code> could be re-interpolated and pull in the value of another field. Each logger is now patched only once.</p>
+</li>
+<li>
+<p>The patched <code>findCaller</code> used to determine the source of a log entry no longer prints to stdout and no longer masks errors with a misleading <code>NameError</code>, matching structlog’s own <code>findCaller</code> implementation.</p>
+</li>
+<li>
+<p><code>SearchableToolset</code> now raises a <code>ValueError</code> during <code>warm_up()</code> when its catalog contains tools with duplicate names. Previously duplicates were silently collapsed, which could cause a search hit to resolve to the wrong tool.</p>
+</li>
+<li>
+<p><code>SearchableToolset</code> serialization now preserves the catalog shape: a catalog passed as a single <code>Toolset</code> round-trips back to a <code>Toolset</code> (previously it was always rebuilt as a list). Serialization now reuses <code>serialize_tools_or_toolset</code> / <code>deserialize_tools_or_toolset_inplace</code>.</p>
+</li>
+<li>
+<p>Runtime tool-name selection via <code>Agent.run(tools=["tool_a", "tool_b"])</code> now resolves correctly when a <code>SearchableToolset</code> is configured. Previously the <code>SearchableToolset</code> was flattened into a single-item list (just its search tool), which broke its search and lazy-loading behavior.</p>
+</li>
+<li>
+<p>A <code>Toolset</code> is no longer mutated in place during an <code>Agent</code> run. Each run now operates on an isolated per-run copy of the configured <code>Toolset</code> (via the new <code>Toolset.spawn()</code> method). This makes concurrent runs that share the same <code>Toolset</code> instance safe: per-run state such as the active tool-name selection, and a <code>SearchableToolset</code>’s discovered tools, can no longer leak or collide across runs.</p>
+</li>
+<li>
+<p><code>Agent</code> now warms up tools and toolsets passed at runtime via <code>Agent.run(tools=...)</code> / <code>Agent.run_async(tools=...)</code>, not only the tools provided at initialization.</p>
+</li>
+<li>
+<p>Combining two toolsets with <code>+</code> produces an internal <code>_ToolsetWrapper</code> that can now be serialized and deserialized correctly. <code>to_dict()</code>/<code>from_dict()</code> preserve each wrapped toolset (via its own <code>to_dict()</code>), and the wrapper’s <code>warm_up()</code> is now idempotent.</p>
+</li>
+</ul>
+<h2 id="-big-thank-you-to-everyone-who-contributed-to-this-release">💙 Big thank you to everyone who contributed to this release!</h2>
+<p>@Aarkin7, @Amnah199, @anakin87, @bilgeyucel, @bogdankostic, @camgrimsec, @charliesheh, @chuenchen309, @davidsbatista, @eeshsaxena, @greymoth-jp, @hoangsonww, @hxaxd, @immuhammadfurqan, @jialiuyang, @jinhaosong-source, @julian-risch, @milljer, @mustafakhokhar, @omborda2002, @Osamaali313, @Otis0408, @RajanChavada, @rautaditya2606, @SeCuReDmE-main-dev, @sjrl, @tstadel, @Vedant-Agarwal, @vidigoat</p>
+<hr>
+<blockquote>
+<p><strong>Source</strong> <a href="https://github.com/deepset-ai/haystack">deepset-ai/haystack</a> · <code>v3.0.0</code> · 2026-07-20 · <a href="https://github.com/deepset-ai/haystack/releases/tag/v3.0.0">upstream release</a></p>
+</blockquote>
+<p><em>Mirrored verbatim for indexing. All rights belong to the upstream project.</em></p></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes come from the upstream project and are kept in full below. The upgrade verdict, diagram and analysis on this page are written by STAGS. Copyright remains with the upstream authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/haystack/3.1.0"> <span class="k">← Next</span> <span class="t">v3.1.0</span> </a> <a href="/releases/haystack/2.31.0"> <span class="k">Previous →</span> <span class="t">v2.31.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/deepset-ai/haystack/releases/tag/v3.0.0" target="_blank" rel="noopener"> <span>Original on GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/deepset-ai/haystack" target="_blank" rel="noopener"> <span>deepset-ai/haystack</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">On this page</summary> <nav> <a href="#highlights" class>Highlights</a><a href="#️-highlights" class>⭐️ Highlights</a><a href="#-a-more-capable-adaptable-agent" class="lv3">🤖 A more capable, adaptable Agent</a><a href="#-built-in-introspection-and-observability" class="lv3">🔎 Built-in introspection and observability</a><a href="#-a-core-built-for-serving-first-class-async" class="lv3">⚡ A core built for serving: first-class async</a><a href="#-a-leaner-faster-moving-framework-️" class="lv3">🧱 A leaner, faster-moving framework ⚠️</a><a href="#-chat-generators-everywhere-legacy-generators-removed-️" class="lv3">💬 Chat Generators everywhere (legacy Generators removed) ⚠️</a><a href="#-safer-pipeline-loading-️" class="lv3">🔒 Safer pipeline loading ⚠️</a><a href="#-testing-without-the-api-bill" class="lv3">🧪 Testing without the API bill</a><a href="#a-few-smaller-breaking-changes-to-know-about" class="lv3">A few smaller breaking changes to know about</a><a href="#️-upgrade-notes" class>⬆️ Upgrade Notes</a><a href="#-new-features" class>🚀 New Features</a><a href="#️-enhancement-notes" class>⚡️ Enhancement Notes</a><a href="#-security-notes" class>🔒 Security Notes</a><a href="#-bug-fixes" class>🐛 Bug Fixes</a><a href="#-big-thank-you-to-everyone-who-contributed-to-this-release" class>💙 Big thank you to everyone who contributed to this release!</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Version history</summary> <ul class="rail-list"> <li> <a href="/releases/haystack/3.5.0"> <span class="v">v3.5.0</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/haystack/2.31.1"> <span class="v">v2.31.1</span> <span class="d">26-11-03</span> </a> </li><li> <a href="/releases/haystack/3.4.1"> <span class="v">v3.4.1</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/haystack/3.4.0"> <span class="v">v3.4.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/haystack/3.3.0"> <span class="v">v3.3.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/haystack/3.2.0"> <span class="v">v3.2.0</span> <span class="d">26-09-24</span> </a> </li><li> <a href="/releases/haystack/3.1.1"> <span class="v">v3.1.1</span> <span class="d">26-09-03</span> </a> </li><li> <a href="/releases/haystack/3.1.0"> <span class="v">v3.1.0</span> <span class="d">26-08-24</span> </a> </li> </ul> <a href="/releases/haystack" class="mono rail-all"> View all 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, published daily.</p> </div> <div class="footer-col"> <h3>Track</h3> <ul> <li><a href="/releases">Releases</a></li> <li><a href="/projects">Projects</a></li> <li><a href="/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Archive</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Chinese archive</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Technical notes</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privacy policy</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes belong to their upstream projects.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Search releases"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Search releases, projects, versions…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

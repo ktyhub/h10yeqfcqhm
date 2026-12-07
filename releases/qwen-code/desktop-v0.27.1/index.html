@@ -1,0 +1,594 @@
+<!DOCTYPE html><html lang="en" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>qwen-code desktop-v0.27.1 — STAGS NextStack</title><meta name="description" content="docs(providers): document Wally under OpenAI-compatible providers · fix(core): share one gh runner and name an unusable view directory · fix(telemetry): report OpenAI cache_write_tokens as cache creation"><meta name="keywords" content="open source release notes, release tracker, changelog aggregator, breaking changes, deprecation tracker, Kafka releases, Spring Boot releases, Kubernetes releases"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/releases/qwen-code/desktop-v0.27.1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/releases.xml"><link rel="alternate" hreflang="en" href="https://www.stags.cn/releases/qwen-code/desktop-v0.27.1/"><link rel="alternate" hreflang="zh-Hans" href="https://www.stags.cn/zh/release_note/qwen-code/qwen-code_desktop-v0.27.1"><link rel="alternate" hreflang="x-default" href="https://www.stags.cn/releases/qwen-code/desktop-v0.27.1/"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="qwen-code desktop-v0.27.1 — STAGS NextStack"><meta property="og:description" content="docs(providers): document Wally under OpenAI-compatible providers · fix(core): share one gh runner and name an unusable view directory · fix(telemetry): report OpenAI cache_write_tokens as cache creation"><meta property="og:url" content="https://www.stags.cn/releases/qwen-code/desktop-v0.27.1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_BR"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="ru_RU"><meta property="og:locale:alternate" content="tr_TR"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="ar_SA"><meta property="og:locale:alternate" content="sv_SE"><meta property="og:locale:alternate" content="bg"><meta property="og:locale:alternate" content="bn"><meta property="og:locale:alternate" content="ca"><meta property="og:locale:alternate" content="cs"><meta property="og:locale:alternate" content="da"><meta property="og:locale:alternate" content="el"><meta property="og:locale:alternate" content="fi"><meta property="og:locale:alternate" content="hi"><meta property="og:locale:alternate" content="hr"><meta property="og:locale:alternate" content="hu"><meta property="og:locale:alternate" content="ms"><meta property="og:locale:alternate" content="nl"><meta property="og:locale:alternate" content="no"><meta property="og:locale:alternate" content="pl"><meta property="og:locale:alternate" content="ro"><meta property="og:locale:alternate" content="sk"><meta property="og:locale:alternate" content="sr"><meta property="og:locale:alternate" content="ta"><meta property="og:locale:alternate" content="th"><meta property="og:locale:alternate" content="uk"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"en","description":"STAGS indexes release notes from infrastructure and AI projects — breaking changes, deprecations and migrations — in one English-first feed.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/releases/qwen-code/desktop-v0.27.1/#article","headline":"qwen-code desktop-v0.27.1 release notes","datePublished":"2026-11-09","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/QwenLM/qwen-code"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.DZ4dxpE1.css">
+<style>.ad-slot[data-astro-cid-fgwukgf6]{margin:var(--s10) 0 0;padding-top:var(--s5);border-top:1px solid var(--line)}.ad-slot-label[data-astro-cid-fgwukgf6]{margin-bottom:var(--s3);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4)}.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{display:block;min-height:100px}@media(min-width:640px){.ad-slot[data-astro-cid-fgwukgf6] ins.adsbygoogle{min-height:250px}}
+</style></head> <body> <a class="skip" href="#main">Skip to content</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/" class="brand" aria-label="STAGS NextStack — Open-source release intelligence"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/releases">Releases</a><a href="/projects">Projects</a><a href="/topics">Topics</a><a href="/compare">Compare</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/releases" class="navmenu-item">Releases</a><a href="/projects" class="navmenu-item">Projects</a><a href="/topics" class="navmenu-item">Topics</a><a href="/compare" class="navmenu-item">Compare</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Search releases"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Search</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Language"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">EN</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Language"> <p class="langmenu-head">Language</p> <a class="langmenu-item" href="/releases/qwen-code/desktop-v0.27.1/" hreflang="en" lang="en" aria-current="true" data-on="true"> <span class="langmenu-label">English</span> <span class="langmenu-code">EN</span> </a><a class="langmenu-item" href="/zh/release_note/qwen-code/qwen-code_desktop-v0.27.1" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a><a class="langmenu-item" href="/ja/releases/qwen-code/desktop-v0.27.1/" hreflang="ja" lang="ja" data-on="false"> <span class="langmenu-label">日本語</span> <span class="langmenu-code">日</span> </a><a class="langmenu-item" href="/de/releases/qwen-code/desktop-v0.27.1/" hreflang="de" lang="de" data-on="false"> <span class="langmenu-label">Deutsch</span> <span class="langmenu-code">DE</span> </a><a class="langmenu-item" href="/fr/releases/qwen-code/desktop-v0.27.1/" hreflang="fr" lang="fr" data-on="false"> <span class="langmenu-label">Français</span> <span class="langmenu-code">FR</span> </a><a class="langmenu-item" href="/es/releases/qwen-code/desktop-v0.27.1/" hreflang="es" lang="es" data-on="false"> <span class="langmenu-label">Español</span> <span class="langmenu-code">ES</span> </a><a class="langmenu-item" href="/pt/releases/qwen-code/desktop-v0.27.1/" hreflang="pt-BR" lang="pt-BR" data-on="false"> <span class="langmenu-label">Português</span> <span class="langmenu-code">PT</span> </a><a class="langmenu-item" href="/ko/releases/qwen-code/desktop-v0.27.1/" hreflang="ko" lang="ko" data-on="false"> <span class="langmenu-label">한국어</span> <span class="langmenu-code">한</span> </a><a class="langmenu-item" href="/it/releases/qwen-code/desktop-v0.27.1/" hreflang="it" lang="it" data-on="false"> <span class="langmenu-label">Italiano</span> <span class="langmenu-code">IT</span> </a><a class="langmenu-item" href="/ru/releases/qwen-code/desktop-v0.27.1/" hreflang="ru" lang="ru" data-on="false"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/tr/releases/qwen-code/desktop-v0.27.1/" hreflang="tr" lang="tr" data-on="false"> <span class="langmenu-label">Türkçe</span> <span class="langmenu-code">TR</span> </a><a class="langmenu-item" href="/id/releases/qwen-code/desktop-v0.27.1/" hreflang="id" lang="id" data-on="false"> <span class="langmenu-label">Bahasa Indonesia</span> <span class="langmenu-code">ID</span> </a><a class="langmenu-item" href="/vi/releases/qwen-code/desktop-v0.27.1/" hreflang="vi" lang="vi" data-on="false"> <span class="langmenu-label">Tiếng Việt</span> <span class="langmenu-code">VI</span> </a><a class="langmenu-item" href="/ar/releases/qwen-code/desktop-v0.27.1/" hreflang="ar" lang="ar" data-on="false"> <span class="langmenu-label">العربية</span> <span class="langmenu-code">ع</span> </a><a class="langmenu-item" href="/sv/releases/qwen-code/desktop-v0.27.1/" hreflang="sv" lang="sv" data-on="false"> <span class="langmenu-label">Svenska</span> <span class="langmenu-code">SV</span> </a><a class="langmenu-item" href="/bg/releases/qwen-code/desktop-v0.27.1/" hreflang="bg" lang="bg" data-on="false"> <span class="langmenu-label">български</span> <span class="langmenu-code">BG</span> </a><a class="langmenu-item" href="/bn/releases/qwen-code/desktop-v0.27.1/" hreflang="bn" lang="bn" data-on="false"> <span class="langmenu-label">বাংলা</span> <span class="langmenu-code">BN</span> </a><a class="langmenu-item" href="/ca/releases/qwen-code/desktop-v0.27.1/" hreflang="ca" lang="ca" data-on="false"> <span class="langmenu-label">català</span> <span class="langmenu-code">CA</span> </a><a class="langmenu-item" href="/cs/releases/qwen-code/desktop-v0.27.1/" hreflang="cs" lang="cs" data-on="false"> <span class="langmenu-label">čeština</span> <span class="langmenu-code">CS</span> </a><a class="langmenu-item" href="/da/releases/qwen-code/desktop-v0.27.1/" hreflang="da" lang="da" data-on="false"> <span class="langmenu-label">dansk</span> <span class="langmenu-code">DA</span> </a><a class="langmenu-item" href="/el/releases/qwen-code/desktop-v0.27.1/" hreflang="el" lang="el" data-on="false"> <span class="langmenu-label">Ελληνικά</span> <span class="langmenu-code">EL</span> </a><a class="langmenu-item" href="/fi/releases/qwen-code/desktop-v0.27.1/" hreflang="fi" lang="fi" data-on="false"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/hi/releases/qwen-code/desktop-v0.27.1/" hreflang="hi" lang="hi" data-on="false"> <span class="langmenu-label">हिन्दी</span> <span class="langmenu-code">HI</span> </a><a class="langmenu-item" href="/hr/releases/qwen-code/desktop-v0.27.1/" hreflang="hr" lang="hr" data-on="false"> <span class="langmenu-label">hrvatski</span> <span class="langmenu-code">HR</span> </a><a class="langmenu-item" href="/hu/releases/qwen-code/desktop-v0.27.1/" hreflang="hu" lang="hu" data-on="false"> <span class="langmenu-label">magyar</span> <span class="langmenu-code">HU</span> </a><a class="langmenu-item" href="/ms/releases/qwen-code/desktop-v0.27.1/" hreflang="ms" lang="ms" data-on="false"> <span class="langmenu-label">Melayu</span> <span class="langmenu-code">MS</span> </a><a class="langmenu-item" href="/nl/releases/qwen-code/desktop-v0.27.1/" hreflang="nl" lang="nl" data-on="false"> <span class="langmenu-label">Nederlands</span> <span class="langmenu-code">NL</span> </a><a class="langmenu-item" href="/no/releases/qwen-code/desktop-v0.27.1/" hreflang="no" lang="no" data-on="false"> <span class="langmenu-label">norsk</span> <span class="langmenu-code">NO</span> </a><a class="langmenu-item" href="/pl/releases/qwen-code/desktop-v0.27.1/" hreflang="pl" lang="pl" data-on="false"> <span class="langmenu-label">polski</span> <span class="langmenu-code">PL</span> </a><a class="langmenu-item" href="/ro/releases/qwen-code/desktop-v0.27.1/" hreflang="ro" lang="ro" data-on="false"> <span class="langmenu-label">română</span> <span class="langmenu-code">RO</span> </a><a class="langmenu-item" href="/sk/releases/qwen-code/desktop-v0.27.1/" hreflang="sk" lang="sk" data-on="false"> <span class="langmenu-label">slovenčina</span> <span class="langmenu-code">SK</span> </a><a class="langmenu-item" href="/sr/releases/qwen-code/desktop-v0.27.1/" hreflang="sr" lang="sr" data-on="false"> <span class="langmenu-label">српски</span> <span class="langmenu-code">SR</span> </a><a class="langmenu-item" href="/ta/releases/qwen-code/desktop-v0.27.1/" hreflang="ta" lang="ta" data-on="false"> <span class="langmenu-label">தமிழ்</span> <span class="langmenu-code">TA</span> </a><a class="langmenu-item" href="/th/releases/qwen-code/desktop-v0.27.1/" hreflang="th" lang="th" data-on="false"> <span class="langmenu-label">ไทย</span> <span class="langmenu-code">TH</span> </a><a class="langmenu-item" href="/uk/releases/qwen-code/desktop-v0.27.1/" hreflang="uk" lang="uk" data-on="false"> <span class="langmenu-label">українська</span> <span class="langmenu-code">UK</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/">Home</a> <span class="sep">/</span> <a href="/releases">Releases</a> <span class="sep">/</span> <a href="/releases/qwen-code">qwen-code</a> </nav> <h1 class="detail-title"> <span class="p">qwen-code</span> desktop-v0.27.1 </h1> <div class="byline" role="group" aria-label="文章信息"> <span class="by-author"> <span>STAGS 研究组</span> </span> <span class="by-role">Editorial</span>  <span class="sep" aria-hidden="true"></span> <span>1677 words · 8 min read</span>  <span class="by-mode mode-mirror">Verbatim mirror</span> </div> <div class="detail-meta"> <span class="chip chip--release">release</span> <span><span class="k">Published</span>Nov 9, 2026</span>  <span class="sep" aria-hidden="true"></span> <a href="https://github.com/QwenLM/qwen-code" target="_blank" rel="noopener"> <span class="k">Source</span>QwenLM/qwen-code </a>   <span class="sep" aria-hidden="true"></span> <a href="/zh/release_note/qwen-code/qwen-code_desktop-v0.27.1"> Chinese translation </a>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/releases/qwen-code/desktop-v0.27.1/">Copy link</button> </div> </header> <div class="article-body">     <figure data-strength="strong" aria-labelledby="map-h" class="diagram"> <span id="change-architecture" class="anchor-keep" aria-hidden="true"></span> <h2 id="map-h">Change architecture</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 1180" width="100%" role="img" aria-label="Change Architecture：qwen-code desktop-v0.27.1" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"></path></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">qwen-code desktop-v0.27.1 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"></rect>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"></rect>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"></rect>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"></rect>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">CLI/UI/docs/</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="187.9" cy="70" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">providers</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Wally undocume</text>
+<text x="189.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">documented und</text>
+<text x="189.9" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16529</text>
+<rect x="217.9" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="223.8" cy="70" r="5" fill="var(--live)"></circle>
+<text x="231.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">daemon do</text>
+<text x="231.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">channel auto-a</text>
+<text x="225.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="231.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">documented ses</text>
+<text x="225.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16541</text>
+<rect x="253.8" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="259.8" cy="70" r="5" fill="var(--live)"></circle>
+<text x="267.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">tools doc</text>
+<text x="267.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">web search MCP</text>
+<text x="261.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="267.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">You.com free M</text>
+<text x="261.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14000</text>
+<rect x="289.8" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="295.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="303.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">channels </text>
+<text x="303.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">self-pushed he</text>
+<text x="297.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="303.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">documented wit</text>
+<text x="297.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16577</text>
+<rect x="325.7" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="331.6" cy="70" r="5" fill="var(--live)"></circle>
+<text x="339.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">design do</text>
+<text x="339.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="333.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="339.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">proposal for i</text>
+<text x="333.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16564</text>
+<rect x="361.6" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="367.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="375.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">cli LSP s</text>
+<text x="375.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">LSP not user-c</text>
+<text x="369.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="375.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">enabled via us</text>
+<text x="369.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14613</text>
+<rect x="397.5" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="403.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="411.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">cli Node </text>
+<text x="411.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">silent Wasm me</text>
+<text x="405.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="411.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">warn without d</text>
+<text x="405.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#15321</text>
+<rect x="433.5" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="439.4" cy="70" r="5" fill="var(--live)"></circle>
+<text x="447.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">cli merge</text>
+<text x="447.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">dead REPLACE d</text>
+<text x="441.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="447.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">removed</text>
+<text x="441.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12613</text>
+<rect x="469.4" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="475.3" cy="70" r="5" fill="var(--live)"></circle>
+<text x="483.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">desktop w</text>
+<text x="483.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">saved web prev</text>
+<text x="477.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="483.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">restored</text>
+<text x="477.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14597</text>
+<rect x="505.3" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="511.2" cy="70" r="5" fill="var(--live)"></circle>
+<text x="519.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">web-shell</text>
+<text x="519.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">mixed-directio</text>
+<text x="513.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="519.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">isolated</text>
+<text x="513.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14035</text>
+<rect x="541.2" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="547.2" cy="70" r="5" fill="var(--live)"></circle>
+<text x="555.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">agents ba</text>
+<text x="555.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">fixed default</text>
+<text x="549.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="555.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">default backgr</text>
+<text x="549.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#15178</text>
+<rect x="577.2" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="583.1" cy="70" r="5" fill="var(--live)"></circle>
+<text x="591.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">qqbot for</text>
+<text x="591.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">bot-authored m</text>
+<text x="585.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="591.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">opt-in forward</text>
+<text x="585.1" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#15904</text>
+<rect x="613.1" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="627.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">review fi</text>
+<text x="627.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">accepted silen</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="627.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">refused by nam</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14824</text>
+<rect x="649.0" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="654.9" cy="70" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">cli headl</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">results draine</text>
+<text x="656.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">emitted before</text>
+<text x="656.9" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13885</text>
+<rect x="684.9" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="690.8" cy="70" r="5" fill="var(--live)"></circle>
+<text x="698.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">cli Live </text>
+<text x="698.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">unsettled afte</text>
+<text x="692.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="698.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">settled</text>
+<text x="692.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13835</text>
+<rect x="720.8" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="726.8" cy="70" r="5" fill="var(--live)"></circle>
+<text x="734.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">web-shell</text>
+<text x="734.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">unrouted</text>
+<text x="728.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="734.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">routed by sess</text>
+<text x="728.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12384</text>
+<rect x="756.8" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="762.7" cy="70" r="5" fill="var(--live)"></circle>
+<text x="770.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">web-shell</text>
+<text x="770.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">polled all wor</text>
+<text x="764.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="770.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">narrowed to di</text>
+<text x="764.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16550</text>
+<rect x="792.7" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="798.6" cy="70" r="5" fill="var(--live)"></circle>
+<text x="806.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">web-shell</text>
+<text x="806.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">persisted</text>
+<text x="800.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="806.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">not persisted</text>
+<text x="800.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12285</text>
+<rect x="828.6" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="834.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="842.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">web-shell</text>
+<text x="842.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">stale after al</text>
+<text x="836.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="842.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">refreshed</text>
+<text x="836.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#15311</text>
+<rect x="864.5" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="870.5" cy="70" r="5" fill="var(--live)"></circle>
+<text x="878.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">extension</text>
+<text x="878.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">reset on servi</text>
+<text x="872.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="878.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">persisted acro</text>
+<text x="872.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14022</text>
+<rect x="900.5" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="906.4" cy="70" r="5" fill="var(--live)"></circle>
+<text x="914.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">managed-a</text>
+<text x="914.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">read different</text>
+<text x="908.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="914.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">reads the conf</text>
+<text x="908.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16364</text>
+<rect x="936.4" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="942.3" cy="70" r="5" fill="var(--live)"></circle>
+<text x="950.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">startup c</text>
+<text x="950.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">unnamed shell</text>
+<text x="944.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="950.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">active shell n</text>
+<text x="944.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16491</text>
+<rect x="972.3" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="978.2" cy="70" r="5" fill="var(--live)"></circle>
+<text x="986.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">channels </text>
+<text x="986.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">operator templ</text>
+<text x="980.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="986.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">bound sessions</text>
+<text x="980.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16576</text>
+<rect x="1008.2" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1014.2" cy="70" r="5" fill="var(--live)"></circle>
+<text x="1022.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">web-shell</text>
+<text x="1022.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">productScope g</text>
+<text x="1016.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1022.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">gating removed</text>
+<text x="1016.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16554</text>
+<rect x="1044.2" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1050.1" cy="70" r="5" fill="var(--live)"></circle>
+<text x="1058.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">cli A2A a</text>
+<text x="1058.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">flaky poll fai</text>
+<text x="1052.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1058.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">stabilized</text>
+<text x="1052.1" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16555</text>
+<rect x="1080.1" y="54" width="23.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"></circle>
+<text x="1094.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">sdk-types</text>
+<text x="1094.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">overflowed tim</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1094.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">clamped to tim</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14676</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Business flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="223.8" cy="202" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">managed-a</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">attached Sessi</text>
+<text x="225.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">never-attached</text>
+<text x="225.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14561</text>
+<rect x="253.8" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="295.7" cy="202" r="5" fill="var(--live)"></circle>
+<text x="267.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">managed-a</text>
+<text x="267.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">required Hook </text>
+<text x="297.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="267.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">proven without</text>
+<text x="297.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16116</text>
+<rect x="325.7" y="186" width="59.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="367.5" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="339.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">serve pro</text>
+<text x="339.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">duplicated for</text>
+<text x="369.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="339.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">shared with in</text>
+<text x="369.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16543</text>
+<rect x="397.5" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="439.4" cy="202" r="5" fill="var(--live)"></circle>
+<text x="411.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">channels </text>
+<text x="411.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">memory extract</text>
+<text x="441.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="411.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">skipped on cha</text>
+<text x="441.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16565</text>
+<rect x="469.4" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="511.2" cy="202" r="5" fill="var(--live)"></circle>
+<text x="483.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">memory ba</text>
+<text x="483.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">stopped silent</text>
+<text x="513.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="483.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">reports why it</text>
+<text x="513.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13466</text>
+<rect x="541.2" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="583.1" cy="202" r="5" fill="var(--live)"></circle>
+<text x="555.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">batch rea</text>
+<text x="555.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">generic output</text>
+<text x="585.1" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="555.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">provider-speci</text>
+<text x="585.1" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#15181</text>
+<rect x="613.1" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="654.9" cy="202" r="5" fill="var(--live)"></circle>
+<text x="627.1" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI extern</text>
+<text x="627.1" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">shared runners</text>
+<text x="656.9" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="627.1" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">routed directl</text>
+<text x="656.9" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16551</text>
+<rect x="684.9" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="726.8" cy="202" r="5" fill="var(--live)"></circle>
+<text x="698.9" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI main r</text>
+<text x="698.9" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">timed-out runs</text>
+<text x="728.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="698.9" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">reported as ti</text>
+<text x="728.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16280</text>
+<rect x="756.8" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="798.6" cy="202" r="5" fill="var(--live)"></circle>
+<text x="770.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI failur</text>
+<text x="770.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">elsewhere, san</text>
+<text x="800.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="770.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">runs on ECS, s</text>
+<text x="800.6" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16462</text>
+<rect x="828.6" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="870.5" cy="202" r="5" fill="var(--live)"></circle>
+<text x="842.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI deskto</text>
+<text x="842.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">already-publis</text>
+<text x="872.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="842.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">hardened</text>
+<text x="872.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12184</text>
+<rect x="900.5" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="942.3" cy="202" r="5" fill="var(--live)"></circle>
+<text x="914.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI core r</text>
+<text x="914.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">multiple gh ru</text>
+<text x="944.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="914.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">one shared gh </text>
+<text x="944.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16545</text>
+<rect x="972.3" y="186" width="59.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1014.2" cy="202" r="5" fill="var(--accent)"></circle>
+<text x="986.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI epheme</text>
+<text x="986.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">lower cap</text>
+<text x="1016.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="986.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">raised to 64 p</text>
+<text x="1016.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16591</text>
+<rect x="1044.2" y="186" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"></circle>
+<text x="1058.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Hosted Se</text>
+<text x="1058.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1058.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">design proposa</text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16564</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="307.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">lsp diagn</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">attributed imp</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">attributed to </text>
+<text x="309.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14117</text>
+<rect x="337.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">telemetry</text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">cache_write_to</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">reported as ca</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16454</text>
+<rect x="493.3" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"></circle>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">core web </text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">not input-base</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">based on pendi</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14313</text>
+<rect x="649.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">core comp</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">per-selector</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">shared for equ</text>
+<text x="776.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#15318</text>
+<rect x="804.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="930.3" cy="334" r="5" fill="var(--live)"></circle>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">sdk-java </text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">bookkeeping an</text>
+<text x="932.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">kept out of ho</text>
+<text x="932.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#15286</text>
+<rect x="960.3" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="334" r="5" fill="var(--accent)"></circle>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">channels </text>
+<text x="974.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no role guidan</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="974.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">role guidance </text>
+<text x="1088.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#16576</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, ind</text>
+<path d="M95 558L95 570" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="385.5" cy="466" r="5" fill="var(--live)"></circle>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">compressi</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">fragmented by </text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">shared for equ</text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#15318</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">host cach</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">polluted by re</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">isolated</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#15286</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="852.5" cy="466" r="5" fill="var(--live)"></circle>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">daemon UR</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">rejected crede</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">not persisted</text>
+<text x="854.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12285</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"></rect>
+<circle cx="1086.0" cy="466" r="5" fill="var(--live)"></circle>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CDP recon</text>
+<text x="896.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">volatile</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">persisted acro</text>
+<text x="1088.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14022</text>
+<rect x="20" y="568" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="568" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="568" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="608" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User (unchanged background)</text>
+<text x="36" y="632" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Stable user-</text>
+<path d="M95 690L95 702" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="582" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="196.0" y="610" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">web search M</text>
+<text x="196.0" y="638" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="649.0" y="582" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="610" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">desktop UI s</text>
+<text x="663.0" y="638" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="700" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="700" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="700" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="740" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application (unchanged background)</text>
+<text x="36" y="764" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Stable flows</text>
+<path d="M95 822L95 834" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="714" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="196.0" y="742" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">session orch</text>
+<text x="196.0" y="770" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="649.0" y="714" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="742" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">deployment p</text>
+<text x="663.0" y="770" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="832" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="832" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="832" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="872" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability (unchanged background)</text>
+<text x="36" y="896" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Stable engin</text>
+<path d="M95 954L95 966" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"></path>
+<rect x="182.0" y="846" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="196.0" y="874" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">core agent e</text>
+<text x="196.0" y="902" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="649.0" y="846" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="874" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">plugin toolc</text>
+<text x="663.0" y="902" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="964" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<rect x="20" y="964" width="150" height="124" rx="10" fill="var(--surface)"></rect>
+<rect x="160" y="964" width="10" height="124" fill="var(--surface)"></rect>
+<text x="36" y="1004" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data (unchanged background)</text>
+<text x="36" y="1028" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Stable stora</text>
+<rect x="182.0" y="978" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="196.0" y="1006" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">session stor</text>
+<text x="196.0" y="1034" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="649.0" y="978" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"></rect>
+<text x="663.0" y="1006" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">config data </text>
+<text x="663.0" y="1034" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="1106" width="1120" height="58" rx="8" fill="var(--paper-2)"></rect>
+<rect x="20" y="1106" width="5" height="58" rx="2" fill="var(--amber)"></rect>
+<text x="42" y="1130" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="1152" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A broad maintenance release: mostly fixes across CLI, web-shell, CI, and managed-agent flows, plus a few opt-in features (LSP setting, forwardBotMessages, configurable background execution) and docs additions; low-risk but wide-reaching upgrade.</text>
+</svg></div> <figcaption>Drawn by STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1 id="qwen-code-desktop-v0271">qwen-code desktop-v0.27.1</h1>
+<!-- Release notes generated using configuration in .github/release.yml at c2eccf7459c8d6d4b2a5df3733d2f3833153763b -->
+
+<h2 id="whats-changed">What’s Changed</h2>
+<ul>
+<li>docs(providers): document Wally under OpenAI-compatible providers by @sanchitmonga22 in <a href="https://github.com/QwenLM/qwen-code/pull/16529">https://github.com/QwenLM/qwen-code/pull/16529</a></li>
+<li>fix(core): share one gh runner and name an unusable view directory by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16545">https://github.com/QwenLM/qwen-code/pull/16545</a></li>
+<li>fix(telemetry): report OpenAI cache_write_tokens as cache creation by @2SinceJuly in <a href="https://github.com/QwenLM/qwen-code/pull/16454">https://github.com/QwenLM/qwen-code/pull/16454</a></li>
+<li>feat(core): name the active shell in the startup context by @2SinceJuly in <a href="https://github.com/QwenLM/qwen-code/pull/16491">https://github.com/QwenLM/qwen-code/pull/16491</a></li>
+<li>docs(daemon): document session-scoped permission vote for channel auto-approve by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16541">https://github.com/QwenLM/qwen-code/pull/16541</a></li>
+<li>test(cli): stop a flaky A2A approval poll from failing the whole shard by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16555">https://github.com/QwenLM/qwen-code/pull/16555</a></li>
+<li>fix(ci): route external PR CI directly to disposable runners by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16551">https://github.com/QwenLM/qwen-code/pull/16551</a></li>
+<li>feat(qqbot): add opt-in forwardBotMessages for bot-authored messages by @Eric-GoodBoy-Tech in <a href="https://github.com/QwenLM/qwen-code/pull/15904">https://github.com/QwenLM/qwen-code/pull/15904</a></li>
+<li>fix(channels): skip memory extraction and follow-up suggestions on channel turns by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16565">https://github.com/QwenLM/qwen-code/pull/16565</a></li>
+<li>fix(ci): report timed-out main CI runs instead of letting cancelled hide them by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16280">https://github.com/QwenLM/qwen-code/pull/16280</a></li>
+<li>fix(web-shell): refresh standalone sessions after allocation by @ZedingZhang in <a href="https://github.com/QwenLM/qwen-code/pull/15311">https://github.com/QwenLM/qwen-code/pull/15311</a></li>
+<li>fix(batch): report provider-specific output budgets in readiness checks by @Jun516 in <a href="https://github.com/QwenLM/qwen-code/pull/15181">https://github.com/QwenLM/qwen-code/pull/15181</a></li>
+<li>fix(core): share compression cache for equivalent model selectors by @xxwtiancai in <a href="https://github.com/QwenLM/qwen-code/pull/15318">https://github.com/QwenLM/qwen-code/pull/15318</a></li>
+<li>fix(desktop): restore saved web previews by @zonemeen in <a href="https://github.com/QwenLM/qwen-code/pull/14597">https://github.com/QwenLM/qwen-code/pull/14597</a></li>
+<li>fix(managed-agent): create a never-attached Session for its first automation verb (#14548) by @xxwtiancai in <a href="https://github.com/QwenLM/qwen-code/pull/14561">https://github.com/QwenLM/qwen-code/pull/14561</a></li>
+<li>fix(memory): report why a background memory agent stopped by @everyoneexe in <a href="https://github.com/QwenLM/qwen-code/pull/13466">https://github.com/QwenLM/qwen-code/pull/13466</a></li>
+<li>fix(web-shell): do not persist rejected daemon URL credentials by @lorenzozanee in <a href="https://github.com/QwenLM/qwen-code/pull/12285">https://github.com/QwenLM/qwen-code/pull/12285</a></li>
+<li>fix(core): base web terminal backpressure on pending input by @dakjdakd in <a href="https://github.com/QwenLM/qwen-code/pull/14313">https://github.com/QwenLM/qwen-code/pull/14313</a></li>
+<li>fix(cli): emit headless results before draining memory by @xxwtiancai in <a href="https://github.com/QwenLM/qwen-code/pull/13885">https://github.com/QwenLM/qwen-code/pull/13885</a></li>
+<li>fix(lsp): Attribute diagnostics to explicit extension owners by @loglapa in <a href="https://github.com/QwenLM/qwen-code/pull/14117">https://github.com/QwenLM/qwen-code/pull/14117</a></li>
+<li>fix(cli): settle Live call stops after failure by @GoldArowana in <a href="https://github.com/QwenLM/qwen-code/pull/13835">https://github.com/QwenLM/qwen-code/pull/13835</a></li>
+<li>fix(cli): remove dead REPLACE mergeStrategy declarations for modelProviders and providerProtocol by @liwenjie200543 in <a href="https://github.com/QwenLM/qwen-code/pull/12613">https://github.com/QwenLM/qwen-code/pull/12613</a></li>
+<li>fix(ci): run the failure patrol on ECS and time its sandbox image pull separately by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16462">https://github.com/QwenLM/qwen-code/pull/16462</a></li>
+<li>refactor(serve): share the prompt admission with in-process callers by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16543">https://github.com/QwenLM/qwen-code/pull/16543</a></li>
+<li>fix(managed-agent): let —check read the configuration the server reads by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16364">https://github.com/QwenLM/qwen-code/pull/16364</a></li>
+<li>fix(ci): keep sdk-java resolver bookkeeping and in-house jars out of the host cache (#15281) by @qwen-code-dev-bot in <a href="https://github.com/QwenLM/qwen-code/pull/15286">https://github.com/QwenLM/qwen-code/pull/15286</a></li>
+<li>fix(web-shell): narrow sidebarless live-state polling to displayed workspaces by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16550">https://github.com/QwenLM/qwen-code/pull/16550</a></li>
+<li>fix(cli): warn about Node 24/25 Wasm memory spikes without disabling AST checks by @Willam2004 in <a href="https://github.com/QwenLM/qwen-code/pull/15321">https://github.com/QwenLM/qwen-code/pull/15321</a></li>
+<li>feat(agents): make default background execution configurable by @ZedingZhang in <a href="https://github.com/QwenLM/qwen-code/pull/15178">https://github.com/QwenLM/qwen-code/pull/15178</a></li>
+<li>fix(extension): persist CDP reconnect backoff across service worker restarts by @he-yufeng in <a href="https://github.com/QwenLM/qwen-code/pull/14022">https://github.com/QwenLM/qwen-code/pull/14022</a></li>
+<li>feat(cli): enable LSP through a user-scoped setting and env pair by @BigDaddy1337 in <a href="https://github.com/QwenLM/qwen-code/pull/14613">https://github.com/QwenLM/qwen-code/pull/14613</a></li>
+<li>fix(web-shell): isolate mixed-direction Markdown text by @hahahahahayesyeseys in <a href="https://github.com/QwenLM/qwen-code/pull/14035">https://github.com/QwenLM/qwen-code/pull/14035</a></li>
+<li>docs(tools): add You.com free MCP to the web search MCP services by @brainsparker in <a href="https://github.com/QwenLM/qwen-code/pull/14000">https://github.com/QwenLM/qwen-code/pull/14000</a></li>
+<li>fix(review): refuse the findings artifact by name and print the expected schema by @ZedingZhang in <a href="https://github.com/QwenLM/qwen-code/pull/14824">https://github.com/QwenLM/qwen-code/pull/14824</a></li>
+<li>fix(sdk-typescript): clamp an overflowing session-spawn deadline to the timer ceiling by @Bug-killer-prog in <a href="https://github.com/QwenLM/qwen-code/pull/14676">https://github.com/QwenLM/qwen-code/pull/14676</a></li>
+<li>fix(web-shell): route standalone reloads by session source type by @cactuser-Lu in <a href="https://github.com/QwenLM/qwen-code/pull/12384">https://github.com/QwenLM/qwen-code/pull/12384</a></li>
+<li>fix(ci): harden the already-published desktop probe by @lorenzozanee in <a href="https://github.com/QwenLM/qwen-code/pull/12184">https://github.com/QwenLM/qwen-code/pull/12184</a></li>
+<li>fix(web-shell): remove productScope gating on managed provider capabilities by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16554">https://github.com/QwenLM/qwen-code/pull/16554</a></li>
+<li>docs(channels): document self-pushed head echoes and scope their suppression by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16577">https://github.com/QwenLM/qwen-code/pull/16577</a></li>
+<li>docs(design): propose idle parking for resident Hosted Sessions by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16564">https://github.com/QwenLM/qwen-code/pull/16564</a></li>
+<li>fix(managed-agent): prove A3 rewritten command recovery without Hook rerun by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16116">https://github.com/QwenLM/qwen-code/pull/16116</a></li>
+<li>feat(channels): give bound sessions role guidance without operator templates by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16576">https://github.com/QwenLM/qwen-code/pull/16576</a></li>
+<li>ci: raise the ephemeral runner slot cap to 64 per host by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16591">https://github.com/QwenLM/qwen-code/pull/16591</a></li>
+<li>test(managed-agent): make the preflight tests pin what they claim by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16589">https://github.com/QwenLM/qwen-code/pull/16589</a></li>
+<li>fix(channels): journal GitHub mentions added by editing an older comment by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16588">https://github.com/QwenLM/qwen-code/pull/16588</a></li>
+<li>feat(ci): switch review runner day pool to a numeric count over hz runners by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16544">https://github.com/QwenLM/qwen-code/pull/16544</a></li>
+<li>feat(ci): support HTTP proxy in ephemeral runner containers by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16592">https://github.com/QwenLM/qwen-code/pull/16592</a></li>
+<li>test(serve): drive the reconcile probe through the Broker’s real rejection path by @2SinceJuly in <a href="https://github.com/QwenLM/qwen-code/pull/16568">https://github.com/QwenLM/qwen-code/pull/16568</a></li>
+<li>fix(serve): refuse to validate a restored worktree whose lock is not held by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16593">https://github.com/QwenLM/qwen-code/pull/16593</a></li>
+<li>refactor(serve): move the restore’s worktree reconciliation into a helper by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16583">https://github.com/QwenLM/qwen-code/pull/16583</a></li>
+<li>feat(serve): add the daemon PR watch store foundation by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16590">https://github.com/QwenLM/qwen-code/pull/16590</a></li>
+<li>fix(ci): check out all of .github for owner assignment by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16599">https://github.com/QwenLM/qwen-code/pull/16599</a></li>
+<li>feat(acp-bridge): expose replay projection watermark by @chiga0 in <a href="https://github.com/QwenLM/qwen-code/pull/16538">https://github.com/QwenLM/qwen-code/pull/16538</a></li>
+<li>fix(ci): stop ephemeral runner slots from wedging and alert on stalls by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16597">https://github.com/QwenLM/qwen-code/pull/16597</a></li>
+<li>feat(web-shell): expose Channel delivery targets in Scheduled Tasks by @jkxiao in <a href="https://github.com/QwenLM/qwen-code/pull/16524">https://github.com/QwenLM/qwen-code/pull/16524</a></li>
+<li>docs(memory): document external context_search MCP setup by @vshulcz in <a href="https://github.com/QwenLM/qwen-code/pull/16041">https://github.com/QwenLM/qwen-code/pull/16041</a></li>
+<li>fix(cli): accept explicitly named Local Control addresses outside RFC 1918/3927 by @pomelo-nwu in <a href="https://github.com/QwenLM/qwen-code/pull/14140">https://github.com/QwenLM/qwen-code/pull/14140</a></li>
+<li>fix(web-shell): keep footer actions stable during inline rename by @Jun516 in <a href="https://github.com/QwenLM/qwen-code/pull/15182">https://github.com/QwenLM/qwen-code/pull/15182</a></li>
+<li>test(acp-bridge): pin background activity and scope spy cleanup by @Oscar-Williams in <a href="https://github.com/QwenLM/qwen-code/pull/12243">https://github.com/QwenLM/qwen-code/pull/12243</a></li>
+<li>fix(web-shell): show file changes in standalone sessions by @zonemeen in <a href="https://github.com/QwenLM/qwen-code/pull/15070">https://github.com/QwenLM/qwen-code/pull/15070</a></li>
+<li>fix(web-shell): keep the first prompt running when switching sessions during creation by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16582">https://github.com/QwenLM/qwen-code/pull/16582</a></li>
+<li>fix(mcp): name the capped server timeout in App read timeout warnings by @tonydzi in <a href="https://github.com/QwenLM/qwen-code/pull/13312">https://github.com/QwenLM/qwen-code/pull/13312</a></li>
+<li>fix(channels): read GitHub comments of the cursor’s own second once by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16606">https://github.com/QwenLM/qwen-code/pull/16606</a></li>
+<li>feat(web-shell): add workspace collapse controls and drag sorting by @ytahdn in <a href="https://github.com/QwenLM/qwen-code/pull/16197">https://github.com/QwenLM/qwen-code/pull/16197</a></li>
+<li>fix(web-shell): scope file changes to the session workspace by @ytahdn in <a href="https://github.com/QwenLM/qwen-code/pull/16102">https://github.com/QwenLM/qwen-code/pull/16102</a></li>
+<li>feat(web-shell): label rendered artifact cards Preview and strengthen the details UI-language prompt by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16587">https://github.com/QwenLM/qwen-code/pull/16587</a></li>
+<li>docs(serve): state the worktree lock key rule and the restore’s lock-mismatch 500 by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16601">https://github.com/QwenLM/qwen-code/pull/16601</a></li>
+<li>fix(managed-agent): clear the SpotBugs null dereference in preflight by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16600">https://github.com/QwenLM/qwen-code/pull/16600</a></li>
+<li>fix(ci): stop cross-job qwen-home pollution from killing PR review by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16618">https://github.com/QwenLM/qwen-code/pull/16618</a></li>
+<li>fix(web-shell): reload an e2e boot aborted by host network churn by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16595">https://github.com/QwenLM/qwen-code/pull/16595</a></li>
+<li>fix(ci): exponential backoff on rate-limited runner registration by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16608">https://github.com/QwenLM/qwen-code/pull/16608</a></li>
+<li>feat(daemon): expose last user prompt time and session sorting by @samuelhsin in <a href="https://github.com/QwenLM/qwen-code/pull/14654">https://github.com/QwenLM/qwen-code/pull/14654</a></li>
+<li>test(cli): pin that the trust store is forwarded, not mounted by @qwen-code-dev-bot in <a href="https://github.com/QwenLM/qwen-code/pull/16401">https://github.com/QwenLM/qwen-code/pull/16401</a></li>
+<li>feat(serve): observe bound PRs and detect state transitions behind an off switch by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16611">https://github.com/QwenLM/qwen-code/pull/16611</a></li>
+<li>feat(managed-agent): add Session resource and agent-trace diagnostics by @doudouOUC in <a href="https://github.com/QwenLM/qwen-code/pull/16640">https://github.com/QwenLM/qwen-code/pull/16640</a></li>
+<li>test(ci): pin the stall alert to one per stall episode by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16650">https://github.com/QwenLM/qwen-code/pull/16650</a></li>
+<li>fix(web-shell): label proxied daemon failures instead of an empty 500 by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16610">https://github.com/QwenLM/qwen-code/pull/16610</a></li>
+<li>fix(ci): cover hz hosts in the fleet qwen update and pin both prefixes by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16619">https://github.com/QwenLM/qwen-code/pull/16619</a></li>
+<li>fix(web-shell): close managed host integration gaps left by the host mount entry by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16200">https://github.com/QwenLM/qwen-code/pull/16200</a></li>
+<li>fix(managed-agent): fail preflight rows this process cannot verify by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16639">https://github.com/QwenLM/qwen-code/pull/16639</a></li>
+<li>fix(channels): post the GitHub error comment only after the last attempt by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16631">https://github.com/QwenLM/qwen-code/pull/16631</a></li>
+<li>fix(ci): quarantine a qwen-home neither rm nor sudo can reclaim by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16627">https://github.com/QwenLM/qwen-code/pull/16627</a></li>
+<li>feat(ci): give the autofix address agent failed-check evidence by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16659">https://github.com/QwenLM/qwen-code/pull/16659</a></li>
+<li>fix(channels): stop paying for a CI aggregate a failure already decided by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16665">https://github.com/QwenLM/qwen-code/pull/16665</a></li>
+<li>refactor(web-shell): share session view reset state by @qwen-code-dev-bot in <a href="https://github.com/QwenLM/qwen-code/pull/15060">https://github.com/QwenLM/qwen-code/pull/15060</a></li>
+<li>fix(web-shell): keep Open for managed artifacts the default panel cannot preview by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16645">https://github.com/QwenLM/qwen-code/pull/16645</a></li>
+<li>fix(serve): clean a worktree checkout after more than one reset by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16643">https://github.com/QwenLM/qwen-code/pull/16643</a></li>
+<li>test(ci): keep the visuals publisher and the failure reporter off the pool by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16561">https://github.com/QwenLM/qwen-code/pull/16561</a></li>
+<li>ci: route the web-shell visuals capture for fork PRs to the disposable pool by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16617">https://github.com/QwenLM/qwen-code/pull/16617</a></li>
+<li>test(ci): pin the stall alert re-arm after a recovery by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16660">https://github.com/QwenLM/qwen-code/pull/16660</a></li>
+<li>feat(serve): drain bound-PR watch pending transitions behind an off switch by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16656">https://github.com/QwenLM/qwen-code/pull/16656</a></li>
+<li>test(managed-agent): give the diagnostics surface probes a session body by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16694">https://github.com/QwenLM/qwen-code/pull/16694</a></li>
+<li>fix(web-shell): harden the dev daemon probe and proxy error attribution by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16663">https://github.com/QwenLM/qwen-code/pull/16663</a></li>
+<li>fix(web-shell): keep transcript visible during session resync by @chiga0 in <a href="https://github.com/QwenLM/qwen-code/pull/16688">https://github.com/QwenLM/qwen-code/pull/16688</a></li>
+<li>feat(managed-agent): persist Session model statistics and request context by @doudouOUC in <a href="https://github.com/QwenLM/qwen-code/pull/16641">https://github.com/QwenLM/qwen-code/pull/16641</a></li>
+<li>fix(ci): self-heal ephemeral runner slots wedged by orphaned resource piles by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16628">https://github.com/QwenLM/qwen-code/pull/16628</a></li>
+<li>test(cli): give two serve-side CI waits real poll budgets by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16699">https://github.com/QwenLM/qwen-code/pull/16699</a></li>
+<li>fix(ci): add bounded, idempotent retry to the SDK release branch push by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16705">https://github.com/QwenLM/qwen-code/pull/16705</a></li>
+<li>test(serve): pin the worktree ownership lock key derivations together by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16646">https://github.com/QwenLM/qwen-code/pull/16646</a></li>
+<li>perf(managed-agent): read each restore resource once on a cold Workspace load by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16625">https://github.com/QwenLM/qwen-code/pull/16625</a></li>
+<li>feat(managed-agent): add archive and MCP self-service installation by @doudouOUC in <a href="https://github.com/QwenLM/qwen-code/pull/16500">https://github.com/QwenLM/qwen-code/pull/16500</a></li>
+<li>test(ci): isolate the checkout hook fixture from the release runner git config by @qwen-code-dev-bot in <a href="https://github.com/QwenLM/qwen-code/pull/16684">https://github.com/QwenLM/qwen-code/pull/16684</a></li>
+<li>feat(channels): protect the GitHub mention lane from watch budget spend by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16701">https://github.com/QwenLM/qwen-code/pull/16701</a></li>
+<li>feat(managed-agent): persist Session execution diagnostics by @doudouOUC in <a href="https://github.com/QwenLM/qwen-code/pull/16642">https://github.com/QwenLM/qwen-code/pull/16642</a></li>
+<li>test(web-shell): let a boot retry outlast a network-change abort storm by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16717">https://github.com/QwenLM/qwen-code/pull/16717</a></li>
+<li>feat(channels): deliver bound-PR comments to every session that did not post them by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16602">https://github.com/QwenLM/qwen-code/pull/16602</a></li>
+<li>fix(web-shell): let hosts own the composer add menu by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16715">https://github.com/QwenLM/qwen-code/pull/16715</a></li>
+<li>feat(web-shell): show scheduled task workspace when the picker is hidden by @jkxiao in <a href="https://github.com/QwenLM/qwen-code/pull/16630">https://github.com/QwenLM/qwen-code/pull/16630</a></li>
+<li>test(channels): pin the watch budget recovery edge against repeat rows by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16721">https://github.com/QwenLM/qwen-code/pull/16721</a></li>
+<li>test(cli): cover the Ink TUI’s Goal, notification, cron and teammate turns by @qqqys in <a href="https://github.com/QwenLM/qwen-code/pull/16704">https://github.com/QwenLM/qwen-code/pull/16704</a></li>
+<li>fix(managed): Allow short browser tokens in Web gateway by @doudouOUC in <a href="https://github.com/QwenLM/qwen-code/pull/16723">https://github.com/QwenLM/qwen-code/pull/16723</a></li>
+<li>test(cli): derive the upload cleanup budget from the lane test timeout by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16711">https://github.com/QwenLM/qwen-code/pull/16711</a></li>
+<li>test: deflake the temp-name watcher and auto-open disarm suites by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16697">https://github.com/QwenLM/qwen-code/pull/16697</a></li>
+<li>feat(mods): run the prompts a Mod submits in the OpenTUI terminal by @qqqys in <a href="https://github.com/QwenLM/qwen-code/pull/16426">https://github.com/QwenLM/qwen-code/pull/16426</a></li>
+<li>feat(web-shell): add sidebar multi-select with bulk pin and archive by @deggs7 in <a href="https://github.com/QwenLM/qwen-code/pull/16702">https://github.com/QwenLM/qwen-code/pull/16702</a></li>
+<li>fix(stats): include time to first token in output speed by @qqqys in <a href="https://github.com/QwenLM/qwen-code/pull/16716">https://github.com/QwenLM/qwen-code/pull/16716</a></li>
+<li>feat(managed-agent): add opt-in personal memory backed by Mem0 by @doudouOUC in <a href="https://github.com/QwenLM/qwen-code/pull/16488">https://github.com/QwenLM/qwen-code/pull/16488</a></li>
+<li>fix(ci): only delete label-recovered registrations GitHub reports offline by @yiliang114 in <a href="https://github.com/QwenLM/qwen-code/pull/16713">https://github.com/QwenLM/qwen-code/pull/16713</a></li>
+<li>fix(ci): stop staling branches for eslint ignores they never excluded by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16706">https://github.com/QwenLM/qwen-code/pull/16706</a></li>
+<li>test(core): let the heavy title log test outlast a contended host by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16730">https://github.com/QwenLM/qwen-code/pull/16730</a></li>
+<li>fix(core): stop the renewal timer before reacquireWriter drops the grant by @wenshao in <a href="https://github.com/QwenLM/qwen-code/pull/16720">https://github.com/QwenLM/qwen-code/pull/16720</a></li>
+<li>fix(subscription): restore model switching and align session recovery by @liuxuely0626 in <a href="https://github.com/QwenLM/qwen-code/pull/16738">https://github.com/QwenLM/qwen-code/pull/16738</a></li>
+</ul>
+<h2 id="new-contributors">New Contributors</h2>
+<ul>
+<li>@sanchitmonga22 made their first contribution in <a href="https://github.com/QwenLM/qwen-code/pull/16529">https://github.com/QwenLM/qwen-code/pull/16529</a></li>
+<li>@everyoneexe made their first contribution in <a href="https://github.com/QwenLM/qwen-code/pull/13466">https://github.com/QwenLM/qwen-code/pull/13466</a></li>
+<li>@brainsparker made their first contribution in <a href="https://github.com/QwenLM/qwen-code/pull/14000">https://github.com/QwenLM/qwen-code/pull/14000</a></li>
+<li>@vshulcz made their first contribution in <a href="https://github.com/QwenLM/qwen-code/pull/16041">https://github.com/QwenLM/qwen-code/pull/16041</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a href="https://github.com/QwenLM/qwen-code/compare/desktop-v0.27.0...desktop-v0.27.1">https://github.com/QwenLM/qwen-code/compare/desktop-v0.27.0…desktop-v0.27.1</a></p>
+<hr>
+<blockquote>
+<p><strong>Source</strong> <a href="https://github.com/QwenLM/qwen-code">QwenLM/qwen-code</a> · <code>desktop-v0.27.1</code> · 2026-11-09 · <a href="https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.27.1">upstream release</a></p>
+</blockquote>
+<p><em>Mirrored verbatim for indexing. All rights belong to the upstream project.</em></p></section>     </div> <p class="muted attribution" style="margin-top:var(--s8);font-size:12.5px;border-top:1px solid var(--line);padding-top:var(--s4)"> Release notes come from the upstream project and are kept in full below. The upgrade verdict, diagram and analysis on this page are written by STAGS. Copyright remains with the upstream authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/qwen-code/sdk-typescript-v0.1.29"> <span class="k">← Next</span> <span class="t">sdk-typescript-v0.1.29</span> </a> <a href="/releases/qwen-code/0.27.1"> <span class="k">Previous →</span> <span class="t">v0.27.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement" data-astro-cid-fgwukgf6><div class="ad-slot-label" data-astro-cid-fgwukgf6>Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true" data-astro-cid-fgwukgf6></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail"> <div class="rail-card"> <div class="rail-title">Source</div> <ul class="rail-list"> <li> <a href="https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.27.1" target="_blank" rel="noopener"> <span>Original on GitHub</span> <span class="d">↗</span> </a> </li> <li> <a href="https://github.com/QwenLM/qwen-code" target="_blank" rel="noopener"> <span>QwenLM/qwen-code</span> <span class="d">↗</span> </a> </li> </ul> </div> <details class="rail-card rail-fold rail-toc" data-rail-fold> <summary class="rail-title">On this page</summary> <nav> <a href="#change-architecture" class>Change Architecture</a><a href="#whats-changed" class>What’s Changed</a><a href="#new-contributors" class>New Contributors</a> </nav> </details> <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Version history</summary> <ul class="rail-list"> <li> <a href="/releases/qwen-code/desktop-v0.28.4"> <span class="v">desktop-v0.28.4</span> <span class="d">26-11-22</span> </a> </li><li> <a href="/releases/qwen-code/0.28.4"> <span class="v">v0.28.4</span> <span class="d">26-11-22</span> </a> </li><li> <a href="/releases/qwen-code/0.28.3"> <span class="v">v0.28.3</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/qwen-code/sdk-typescript-v0.1.35"> <span class="v">sdk-typescript-v0.1.35</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/qwen-code/desktop-v0.28.0"> <span class="v">desktop-v0.28.0</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/qwen-code/0.28.0"> <span class="v">v0.28.0</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/qwen-code/sdk-typescript-v0.1.34"> <span class="v">sdk-typescript-v0.1.34</span> <span class="d">26-11-15</span> </a> </li><li> <a href="/releases/qwen-code/desktop-v0.27.4"> <span class="v">desktop-v0.27.4</span> <span class="d">26-11-15</span> </a> </li> </ul> <a href="/releases/qwen-code" class="mono rail-all"> View all 40 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Open-source release intelligence, published daily.</p> </div> <div class="footer-col"> <h3>Track</h3> <ul> <li><a href="/releases">Releases</a></li> <li><a href="/projects">Projects</a></li> <li><a href="/releases.xml">RSS feed</a></li> </ul> </div> <div class="footer-col"> <h3>Archive</h3> <ul> <li><a href="/zh/release_note" hreflang="zh-Hans">Chinese archive</a></li> <li><a href="/zh/chapters/" hreflang="zh-Hans">Technical notes</a></li> <li><a href="/zh/downloads/">Stags Tracker</a></li> </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy">Privacy policy</a></li> <li><a href="/releases.xml">RSS</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS</span> <span>Release notes belong to their upstream projects.</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Search releases"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--ink-4);flex:none"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Search releases, projects, versions…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span style="margin-left:auto" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 961px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>
