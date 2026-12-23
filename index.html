@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STAGS 开源版本订阅桌面端 · Stags Tracker for macOS</title>
+  <meta name="description" content="Stags Tracker 是面向 macOS 的桌面应用，由 IDEA 插件 Stags 演化而来。按仓库全名或关键词订阅 GitHub 项目，追踪 Release、Issue 与 Pull Request，每 15 分钟检查更新并以未读徽标和应用内提示提醒，完全免费。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.stags.cn/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="STAGS">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="STAGS 开源版本订阅桌面端 · Stags Tracker for macOS">
+  <meta property="og:description" content="Stags Tracker 是面向 macOS 的桌面应用，由 IDEA 插件 Stags 演化而来。按仓库全名或关键词订阅 GitHub 项目，追踪 Release、Issue 与 Pull Request，每 15 分钟检查更新并以未读徽标和应用内提示提醒，完全免费。">
+  <meta property="og:url" content="https://www.stags.cn/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png">
+  <meta property="og:image:alt" content="Stags Tracker 应用图标">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png">
+  <style>
+/* ============================================================
+ * Stags Tracker 单页官网 · 自包含样式源
+ * 由 scripts/release-tracker/build_landing_dist.sh 内联进 index.html
+ * 令牌为 site/src/styles/themes/editorial.css 的等值子集（零新增令牌/色值/断点/@layer）
+ * 组件层只写 var(--...)，新增仅 .land-slip* 与 .land-flow 两组规则
+ * ============================================================ */
+@layer tokens, base, layout, components, utilities;
+
+@layer tokens {
+:root {
+  --paper: #ffffff;
+  --paper-2: #f6f8fa;
+  --surface: #ffffff;
+  --ink: #1f2328;
+  --ink-2: #59636e;
+  --ink-3: #59636e;
+  --ink-4: #818b98;
+  --line: #d1d9e0;
+  --line-2: #afb8c1;
+  --accent: #0969da;
+  --accent-ink: #0757ba;
+  --live: #1a7f37;
+  --live-wash: #dafbe1;
+  --footer-bg: #f6f8fa;
+  --footer-fg: #1f2328;
+  --footer-fg-muted: #59636e;
+  --footer-rule: #d1d9e0;
+  --surface-feature: #f6f8fa;
+  --fg-primary: var(--ink);
+  --fg-secondary: var(--ink-2);
+  --fg-tertiary: var(--ink-3);
+  --rule-hairline: var(--line);
+  --rule-strong: var(--line-2);
+  --origin-anchor: var(--accent);
+  --trust-surface: var(--surface-feature);
+  --trust-ink: var(--fg-secondary);
+  --trust-link: var(--accent-ink);
+  --control-edge: #d1d9e0;
+  --hover-bg: color-mix(in srgb, var(--paper-2) 60%, var(--surface));
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --fs-display: clamp(3.25rem, 7vw, 6rem);
+  --fs-h2: clamp(1.65rem, 2.6vw, 2.25rem);
+  --fs-lede: clamp(1.0625rem, 1.5vw, 1.25rem);
+  --fs-body-lg: 1.0625rem;
+  --fs-meta: 0.6875rem;
+  --lh-display: 1.02;
+  --lh-title: 1.12;
+  --lh-body: 1.75;
+  --lh-tight: 1.45;
+  --track-display: -0.05em;
+  --track-title: -0.035em;
+  --track-meta: 0.14em;
+  --track-eyebrow: 0.12em;
+  --track-label: 0.08em;
+  --fs-display-mobile: clamp(2rem, 8.5vw, 2.75rem);
+  --lh-body-sm: 1.6;
+  --weight-display: 600;
+  --weight-meta: 500;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s16: 64px;
+  --space-section: clamp(64px, 7vw, 96px);
+  --page-max: 1240px;
+  --page-gutter: clamp(24px, 5vw, 56px);
+  --measure: 68ch;
+  --measure-lede: 48ch;
+  --header-h: 68px;
+  --hero-cols: minmax(0, 1.65fr) minmax(280px, 0.75fr);
+  --hero-gap: clamp(40px, 6vw, 88px);
+  --hero-pad-top: clamp(56px, 6vw, 96px);
+  --hero-pad-bottom: clamp(40px, 5vw, 64px);
+  --feature-rule: 2px;
+  --tick-width: 48px;
+  --hero-aside-offset: 8px;
+  --hero-title-measure-mobile: 18ch;
+  --brand-mark-size: 26px;
+  --icon-lg: 20px;
+  --icon-stroke: 1.6;
+  --diagram-min: 640px;
+  --radius-control: 6px;
+  --radius-round: 999px;
+  --border-hairline: 1px solid var(--rule-hairline);
+  --border-strong: 1px solid var(--rule-strong);
+  --focus-ring: 2px solid var(--accent);
+  --rule-width: 1px;
+  --border-control: 1px solid var(--control-edge);
+  --shadow-menu: 0 0 0 1px #d1d9e040, 0 6px 12px -3px #25292e0a, 0 6px 18px 0 #25292e1f;
+  --gutter: var(--page-gutter);
+  --hdr: var(--header-h);
+  --focus-ring-on-dark: 2px solid #0969da;
+  --fs-10: 0.625rem;
+--fs-11: 0.6875rem;
+  --fs-12: 0.75rem;
+--fs-13: 0.8125rem;
+  --fs-135: 0.84375rem;
+--fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
+--fs-16: 1rem;
+--fs-19: 1.1875rem;
+  --px2: 2px;
+  --px3: 3px;
+  --px6: 6px;
+  --px8: 8px;
+  --px9: 9px;
+  --px10: 10px;
+  --px16: 16px;
+  --px18: 18px;
+  --px20: 20px;
+  --px38: 38px;
+  --px44: 44px;
+  --px64: 64px;
+  --px9999: 9999px;
+  --px190: 190px;
+  --px260: 260px;
+  --motion-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --tone-blue: #0969da;
+  --tone: var(--tone-blue);
+  --tone-wash: color-mix(in srgb, var(--tone) 10%, var(--surface));
+  --proj-logo-sz: clamp(64px, 8vw, 96px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d1117;
+    --paper-2: #161b22;
+    --surface: #161b22;
+    --surface-feature: #161b22;
+    --ink: #e6edf3;
+    --ink-2: #8b949e;
+    --ink-3: #8b949e;
+    --ink-4: #6e7681;
+    --line: #30363d;
+    --line-2: #3d444d;
+    --accent: #58a6ff;
+    --accent-ink: #79c0ff;
+    --live: #3fb950;
+    --live-wash: #12261e;
+    --footer-bg: #161b22;
+    --footer-fg: #e6edf3;
+    --footer-fg-muted: #8b949e;
+    --footer-rule: #30363d;
+    --control-edge: #30363d;
+    --hover-bg: color-mix(in srgb, var(--paper-2) 60%, var(--surface));
+    --tone-blue: #58a6ff;
+  }
+}
+/* 真实图标白底例外：沿用 --paper 浅色原值 #ffffff，仅作用于 .proj-logo 展签牌，
+   不新增令牌名、不新增色值；深色下不让图标四角不透明白露出方角。 */
+@media (prefers-color-scheme: dark) {
+  .proj-logo { --paper: #ffffff; }
+}
+}
+
+@layer base {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+  scroll-padding-top: calc(var(--hdr) + var(--px20));
+}
+/* 原生 <details> 展开态点锚点不会自动收起：把落点抬到面板下方 */
+html:has(.navmenu[open]) {
+  scroll-padding-top: calc(var(--header-h) + var(--px260));
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-16);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--px2);
+  border-radius: var(--px2);
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: var(--weight-display);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+.skip {
+  position: absolute;
+  left: calc(-1 * var(--px9999));
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--px10) var(--px16);
+  z-index: 200;
+}
+.skip:focus {
+  left: var(--px8);
+  top: var(--px8);
+}
+}
+
+@layer layout {
+.wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.hero {
+  padding: var(--hero-pad-top) 0 var(--hero-pad-bottom);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: var(--hero-cols);
+  gap: var(--hero-gap);
+  align-items: start;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  font-weight: var(--weight-display);
+  max-width: 14ch;
+  text-wrap: balance;
+  margin: var(--s5) 0 0;
+}
+.hero-lead {
+  margin-top: var(--s5);
+  max-width: var(--measure-lede);
+  font-size: var(--fs-lede);
+  line-height: var(--lh-body);
+  color: var(--ink-2);
+}
+.hero-aside {
+  padding: var(--s6);
+  background: var(--surface-feature);
+}
+.hero-aside-rule {
+  width: var(--tick-width);
+  height: var(--px2);
+  background: var(--rule-strong);
+  margin-bottom: var(--hero-aside-offset);
+}
+
+main {
+  counter-reset: editorial-section;
+}
+main > section.wrap {
+  counter-increment: editorial-section;
+}
+.section {
+  padding: var(--space-section) 0;
+}
+.section-hd {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s6);
+  padding-bottom: var(--s4);
+  border-bottom: var(--border-hairline);
+}
+.section-hd::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(-1 * var(--rule-width));
+  width: var(--tick-width);
+  height: var(--px2);
+  background: var(--accent);
+}
+.section-hd::after {
+  content: counter(editorial-section, decimal-leading-zero);
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: var(--s4);
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--fg-tertiary);
+}
+.section-hd h2 {
+  font-family: var(--serif);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-title);
+  letter-spacing: var(--track-title);
+}
+.section-hd .eyebrow {
+  margin-bottom: var(--s2);
+}
+}
+
+@layer components {
+/* ---- 通用元件（复用 _controls.css / _misc.css / _detail.css） ---- */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.eyebrow::before {
+  content: "";
+  width: var(--px18);
+  height: var(--rule-width);
+  background: var(--ink-4);
+}
+.mono {
+  font-family: var(--mono);
+}
+.rail-title {
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+  margin-bottom: var(--s3);
+}
+.hero-aside .rail-title {
+  margin: 0 0 var(--s3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  height: var(--px38);
+  padding: 0 var(--s4);
+  font-size: var(--fs-14);
+  font-weight: var(--weight-meta);
+  border-radius: var(--radius-control);
+  border: var(--border-control);
+  cursor: pointer;
+  transition: var(--motion-fast);
+  white-space: nowrap;
+}
+.btn--solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn--solid:hover {
+  background: var(--ink-2);
+}
+.btn--ghost {
+  border-color: var(--control-edge);
+  color: var(--ink-2);
+  background: transparent;
+}
+.btn--ghost:hover {
+  border-color: var(--control-edge);
+  color: var(--ink);
+}
+.dot {
+  width: var(--px6);
+  height: var(--px6);
+  border-radius: var(--radius-round);
+  background: var(--live);
+  box-shadow: 0 0 0 var(--px3) var(--live-wash);
+  flex: none;
+}
+
+/* ---- T1 刊头（复用 _header.css，壳层收敛后无 .hdr-tools） ---- */
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border-bottom: var(--border-hairline);
+}
+.hdr-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px9);
+  flex: none;
+}
+.brand-mark {
+  width: var(--brand-mark-size);
+  height: var(--brand-mark-size);
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+  font-weight: var(--weight-meta);
+  border-radius: var(--radius-control);
+  line-height: 1;
+  flex: none;
+}
+.brand-main {
+  font-family: var(--serif);
+  font-size: var(--fs-19);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--ink);
+}
+.brand-sub {
+  font-size: var(--fs-10);
+  font-weight: var(--weight-meta);
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--ink-3);
+  border-left: var(--rule-width) solid var(--ink-4);
+  padding-left: var(--px9);
+  margin-left: 1px;
+  white-space: nowrap;
+}
+.brand:hover .brand-mark {
+  background: var(--ink-2);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  margin-left: var(--s2);
+}
+.nav a {
+  padding: var(--px6) var(--px10);
+  font-size: var(--fs-14);
+  color: var(--ink-2);
+  border-radius: var(--radius-control);
+  transition: var(--motion-fast);
+}
+.nav a:hover {
+  color: var(--ink);
+  background: var(--hover-bg);
+}
+.navmenu {
+  display: none;
+  position: relative;
+  flex: none;
+}
+.navmenu-btn {
+  width: var(--px44);
+  height: var(--px44);
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.navmenu-btn::-webkit-details-marker {
+  display: none;
+}
+.navmenu-btn:hover {
+  background: var(--paper-2);
+}
+.navmenu-btn:focus-visible {
+  outline: var(--px2) solid var(--accent);
+  outline-offset: var(--px2);
+}
+.navmenu-btn svg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  stroke-width: var(--icon-stroke);
+}
+.navmenu-panel {
+  position: absolute;
+  top: calc(100% + var(--px8));
+  right: calc(-1 * var(--gutter));
+  min-width: var(--px190);
+  display: flex;
+  flex-direction: column;
+  padding: var(--s2);
+  background: var(--surface);
+  border: var(--border-control);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-menu);
+}
+.navmenu-item {
+  display: flex;
+  align-items: center;
+  min-height: var(--px44);
+  padding: 0 var(--s3);
+  font-size: var(--fs-15);
+  color: var(--ink-2);
+  border-radius: var(--radius-control);
+}
+.navmenu-item:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+/* ---- 页脚（复用 _footer.css，保留 T1 版权纯文本） ---- */
+.site-footer {
+  position: relative;
+  margin-top: var(--space-section);
+  padding: var(--s16) 0 var(--s10);
+  background: var(--footer-bg);
+  color: var(--footer-fg);
+  border-top: var(--border-hairline);
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--tick-width);
+  height: var(--px2);
+  background: var(--rule-strong);
+}
+.site-footer .brand-main {
+  color: var(--footer-fg);
+}
+.site-footer .brand-mark {
+  background: var(--footer-fg);
+  color: var(--footer-bg);
+}
+.site-footer .brand-sub {
+  color: var(--footer-fg-muted);
+  border-inline-start-color: var(--footer-rule);
+}
+.footer-btm {
+  margin-top: var(--s10);
+  padding-top: var(--s4);
+  border-top: var(--border-hairline);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  flex-wrap: wrap;
+  font-size: var(--fs-12);
+  color: var(--footer-fg-muted);
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+}
+.footer-btm a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--px44);
+  color: var(--trust-link);
+  text-decoration: underline;
+  text-underline-offset: var(--px2);
+}
+.footer-btm a:hover {
+  color: var(--accent-ink);
+}
+.site-footer :focus-visible {
+  outline: var(--focus-ring-on-dark);
+  outline-offset: var(--px2);
+}
+
+/* ---- 项目官网组件（复用 _projects.css / _trust.css） ---- */
+.proj-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--proj-logo-sz);
+  height: var(--proj-logo-sz);
+  padding: var(--s4);
+  border: var(--border-hairline);
+  border-radius: var(--radius-control);
+  background: var(--paper); /* 深色模式由令牌层白底例外承接 */
+}
+.proj-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.proj-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s4);
+  margin: 0;
+  width: 100%;
+}
+.proj-facts dt {
+  font-family: var(--mono);
+  font-size: var(--fs-10);
+  font-weight: var(--weight-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+}
+.proj-facts dd {
+  margin: var(--s1) 0 0;
+  font-size: var(--fs-15);
+  color: var(--fg-primary);
+}
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s6);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cap {
+  padding-top: var(--s4);
+  border-top: var(--border-hairline);
+}
+.cap-no {
+  font-family: var(--mono);
+  font-size: var(--fs-11);
+  color: var(--fg-tertiary);
+}
+.cap h3 {
+  font-family: var(--sans);
+  font-size: var(--fs-16);
+  font-weight: var(--weight-display);
+  margin: var(--s2) 0 var(--s2);
+}
+.cap p {
+  font-size: var(--fs-135);
+  line-height: var(--lh-body-sm);
+  color: var(--fg-secondary);
+  margin: 0;
+}
+.fit-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s8);
+}
+.fit-col ul {
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+}
+.fit-col li {
+  font-size: var(--fs-15);
+  line-height: var(--lh-body-sm);
+  padding-block: var(--s2);
+}
+.fit-col--for li {
+  padding-inline-start: var(--s3);
+  border-inline-start: var(--feature-rule) solid var(--live);
+}
+.fit-col--not li {
+  padding-inline-start: var(--s3);
+  border-inline-start: var(--feature-rule) solid var(--rule-strong);
+  color: var(--fg-secondary);
+}
+.arch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--s8);
+  align-items: start;
+}
+.arch {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.arch-scroll {
+  overflow-x: auto;
+  padding: var(--s5);
+  border: var(--border-hairline);
+  border-radius: var(--radius-control);
+  background: var(--surface-feature);
+}
+.arch-scroll:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--px2);
+}
+.arch-scroll svg {
+  display: block;
+  min-width: var(--diagram-min);
+  width: 100%;
+  height: auto;
+}
+.arch-scroll svg text {
+  fill: var(--ink);
+}
+.arch-scroll svg .core,
+.arch-scroll svg [data-core="1"] {
+  stroke: var(--tone);
+  fill: var(--tone-wash);
+}
+.arch figcaption {
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--fg-tertiary);
+}
+.arch-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.arch-steps li {
+  display: flex;
+  gap: var(--s2);
+  font-size: var(--fs-13);
+  line-height: var(--lh-tight);
+}
+.arch-no {
+  font-family: var(--mono);
+  font-size: var(--fs-11);
+  color: var(--fg-tertiary);
+  flex: none;
+}
+.proj-cta {
+  padding-block: var(--s2);
+}
+.proj-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin: var(--s6) 0 0;
+}
+.proj-cta-note {
+  margin: var(--s4) 0 0;
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--fg-tertiary);
+}
+.trust-source {
+  position: relative;
+  margin-block-start: var(--s8);
+  padding: var(--s4) var(--s5);
+  border: var(--border-strong);
+  background: var(--trust-surface);
+  color: var(--trust-ink);
+}
+.trust-source::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--tick-width);
+  height: var(--px2);
+  background: var(--rule-strong);
+}
+.trust-source-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-block-end: var(--s3);
+}
+.trust-source-eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  font-weight: var(--weight-meta);
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+}
+.trust-source-dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+}
+.trust-source-dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2);
+  padding-block-end: var(--s2);
+  border-bottom: var(--border-hairline);
+}
+.trust-source-dl dt {
+  font-family: var(--mono);
+  font-size: var(--fs-10);
+  font-weight: var(--weight-meta);
+  letter-spacing: var(--track-meta);
+  text-transform: uppercase;
+  color: var(--fg-tertiary);
+}
+.trust-source-dl dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-12);
+  color: var(--trust-ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---- 新增最小组 1：Hero 订阅单概念示意 ---- */
+.land-slip {
+  margin-block-start: var(--s4);
+}
+.land-slip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-block: var(--s3);
+  border-top: var(--border-hairline);
+}
+.land-slip-row:last-child {
+  border-bottom: var(--border-hairline);
+}
+.land-slip-row--active {
+  border-inline-start: var(--feature-rule) solid var(--origin-anchor);
+  padding-inline-start: var(--s3);
+}
+.land-slip-name {
+  font-family: var(--sans);
+  font-size: var(--fs-12);
+  color: var(--fg-primary);
+}
+.land-slip-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--fg-tertiary);
+  white-space: nowrap;
+}
+.land-slip-note {
+  margin-top: var(--s4);
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--track-label);
+}
+.land-prose {
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body);
+  color: var(--fg-secondary);
+  max-width: var(--measure);
+}
+.land-prose p + p {
+  margin-top: var(--s4);
+}
+.land-icon-note {
+  margin-top: var(--s3);
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--fg-tertiary);
+  letter-spacing: var(--track-label);
+}
+.land-facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s5);
+  margin-top: var(--s5);
+}
+
+/* ---- 新增最小组 2：工作方式 SVG 文字与节点 ---- */
+.land-flow .node {
+  rx: var(--radius-control);
+  fill: var(--paper-2);
+  stroke: var(--line-2);
+  stroke-width: var(--feature-rule);
+}
+.land-flow .ttl {
+  font-family: var(--sans);
+  font-size: var(--fs-13);
+  font-weight: var(--weight-display);
+  fill: var(--ink);
+}
+.land-flow .desc {
+  font-family: var(--sans);
+  font-size: var(--fs-11);
+  fill: var(--ink-3);
+}
+.land-flow .arrow {
+  stroke: var(--ink-4);
+  stroke-width: var(--feature-rule);
+  fill: none;
+}
+
+/* 中文：字距语汇按既有规则不 uppercase（沿用 _trust.css / _projects.css CJK 选择器） */
+:is(html[lang^="zh"]) :is(.eyebrow, .rail-title, .trust-source-eyebrow, .trust-source-dl dt, .proj-facts dt) {
+  text-transform: none;
+  letter-spacing: var(--track-label);
+}
+
+/* ---- 响应式：只用既有 960 / 720 / 640 / 400 ---- */
+@media (max-width: 959px) {
+  .proj-logo {
+    width: var(--px64);
+    height: var(--px64);
+  }
+  .cap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arch-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+  }
+}
+@media (max-width: 720px) {
+  .hdr-inner {
+    gap: var(--s2);
+  }
+  .nav {
+    display: none;
+  }
+  .navmenu {
+    display: block;
+    margin-left: auto; /* .hdr-tools 不渲染，补右对齐 */
+  }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s10);
+  }
+  .hero h1 {
+    font-size: var(--fs-display-mobile);
+    max-width: var(--hero-title-measure-mobile);
+    text-wrap: balance;
+  }
+  .section-hd::after {
+    display: none;
+  }
+  .fit-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s6);
+  }
+}
+@media (max-width: 640px) {
+  .brand-sub {
+    display: none;
+  }
+  .cap-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proj-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proj-cta-row .btn {
+    flex: 1 1 100%;
+    min-height: var(--px44);
+    justify-content: center;
+  }
+}
+@media (max-width: 400px) {
+  .hero h1 {
+    overflow-wrap: anywhere;
+  }
+  .proj-cta-row .btn {
+    white-space: nowrap;
+  }
+}
+}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.stags.cn/#website",
+        "name": "STAGS",
+        "url": "https://www.stags.cn/",
+        "inLanguage": "zh-CN",
+        "description": "Stags Tracker 是面向 macOS 的桌面应用，由 IDEA 插件 Stags 演化而来。按仓库全名或关键词订阅 GitHub 项目，追踪 Release、Issue 与 Pull Request，每 15 分钟检查更新并以未读徽标和应用内提示提醒，完全免费。",
+        "publisher": { "@id": "https://www.stags.cn/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://www.stags.cn/#org",
+        "name": "STAGS",
+        "alternateName": "NextStack",
+        "url": "https://www.stags.cn/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.stags.cn/#webpage",
+        "url": "https://www.stags.cn/",
+        "name": "STAGS 开源版本订阅桌面端",
+        "description": "Stags Tracker 是面向 macOS 的桌面应用，由 IDEA 插件 Stags 演化而来。按仓库全名或关键词订阅 GitHub 项目，追踪 Release、Issue 与 Pull Request，每 15 分钟检查更新并以未读徽标和应用内提示提醒，完全免费。",
+        "inLanguage": "zh-CN",
+        "isPartOf": { "@id": "https://www.stags.cn/#website" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Stags Tracker",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 10.15+",
+        "softwareVersion": "1.0.1",
+        "downloadUrl": "https://www.stags.cn/downloads/Stags-Tracker-macOS.zip",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "image": "https://www.stags.cn/img/stags-tracker-icon.png",
+        "description": "Stags Tracker 是面向 macOS 的桌面应用，由 IDEA 插件 Stags 演化而来。按仓库全名或关键词订阅 GitHub 项目，追踪 Release、Issue 与 Pull Request，每 15 分钟检查更新并以未读徽标和应用内提示提醒，完全免费。",
+        "publisher": { "@id": "https://www.stags.cn/#org" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="hdr">
+    <div class="wrap hdr-inner">
+      <a href="/" class="brand" aria-label="STAGS NextStack — Stags Tracker macOS 版">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-main">STAGS</span>
+        <span class="brand-sub" aria-hidden="true">NextStack</span>
+      </a>
+      <nav class="nav" aria-label="本页导航">
+        <a href="#what">价值</a>
+        <a href="#features">能力</a>
+        <a href="#how">工作方式</a>
+        <a href="#fit">适用</a>
+        <a href="#sources">来源</a>
+      </nav>
+      <details class="navmenu">
+        <summary class="navmenu-btn" aria-label="打开菜单">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </summary>
+        <div class="navmenu-panel" role="group" aria-label="本页导航">
+          <a href="#what" class="navmenu-item">价值</a>
+          <a href="#features" class="navmenu-item">能力</a>
+          <a href="#how" class="navmenu-item">工作方式</a>
+          <a href="#fit" class="navmenu-item">适用</a>
+          <a href="#sources" class="navmenu-item">来源</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">STAGS · Stags Tracker</p>
+          <h1 id="hero-title">把关注的 GitHub 仓库，收进一台桌面应用</h1>
+          <p class="hero-lead">Stags Tracker 从 IDEA 插件 Stags 演化而来，是独立运行在 macOS 上的订阅追踪工具。把在意的仓库加入列表，版本与讨论的变化会在本机及时浮现。</p>
+          <div class="proj-cta-row">
+            <a class="btn btn--solid" href="/downloads/Stags-Tracker-macOS.zip" download="Stags-Tracker-macOS.zip">下载 macOS 版 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost" href="#fit">看它适合谁 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="proj-cta-note">v1.0.1 · 6.6 MB · 完全免费 · macOS 10.15+</p>
+        </div>
+        <aside class="hero-aside" aria-label="订阅单概念示意">
+          <div class="hero-aside-rule" aria-hidden="true"></div>
+          <p class="rail-title">订阅单 · 概念示意</p>
+          <div class="land-slip">
+            <div class="land-slip-row land-slip-row--active">
+              <span class="land-slip-name">关注的项目</span>
+              <span class="land-slip-tag"><span class="dot" aria-hidden="true"></span>提醒</span>
+            </div>
+            <div class="land-slip-row">
+              <span class="land-slip-name">版本更新</span>
+              <span class="land-slip-tag"><span class="dot" aria-hidden="true"></span>提醒</span>
+            </div>
+            <div class="land-slip-row">
+              <span class="land-slip-name">桌面端收到通知</span>
+              <span class="land-slip-tag"><span class="dot" aria-hidden="true"></span>提醒</span>
+            </div>
+          </div>
+          <p class="land-slip-note">概念示意 · 非产品截图</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap section" id="what" tabindex="-1" aria-labelledby="what-title">
+      <div class="section-hd">
+        <div>
+          <p class="eyebrow">POSITIONING</p>
+          <h2 id="what-title">它是什么</h2>
+        </div>
+      </div>
+      <div class="fit-pair">
+        <div class="land-prose">
+          <p>Stags Tracker 是一款独立安装的 macOS 桌面应用，源头是 IDEA 插件 Stags。它把关注的 GitHub 仓库动态集中到本机，让版本与讨论的变化有处可查。</p>
+          <p>订阅、检查与提醒都在应用内完成；已经拉取的 Release 留在本地，断网时也能回看。</p>
+        </div>
+        <div class="land-facts">
+          <div class="proj-logo">
+            <img src="https://www.stags.cn/img/stags-tracker-icon.png" alt="Stags Tracker 应用图标" width="1024" height="1024" loading="lazy" decoding="async">
+          </div>
+          <p class="land-icon-note">Stags Tracker 应用图标 · 非界面截图</p>
+          <dl class="proj-facts">
+            <div><dt>产品形态</dt><dd>macOS 桌面应用</dd></div>
+            <div><dt>技术渊源</dt><dd>由 IDEA 插件 Stags 演化</dd></div>
+            <div><dt>获取方式</dt><dd>完全免费</dd></div>
+            <div><dt>运行环境</dt><dd>macOS 10.15+，Intel / Apple Silicon</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features" tabindex="-1" aria-labelledby="features-title">
+      <div class="section-hd">
+        <div>
+          <p class="eyebrow">CAPABILITIES</p>
+          <h2 id="features-title">核心能力</h2>
+        </div>
+      </div>
+      <div class="cap-grid">
+        <article class="cap">
+          <p class="cap-no">01</p>
+          <h3>仓库订阅</h3>
+          <p>输入仓库全名，或用关键词搜索找到目标，把 Release、Issue 与 Pull Request 的动向收在同一处。</p>
+        </article>
+        <article class="cap">
+          <p class="cap-no">02</p>
+          <h3>更新提醒</h3>
+          <p>侧边栏的未读徽标与应用内提示标出变化，应用每 15 分钟自动检查一次。</p>
+        </article>
+        <article class="cap">
+          <p class="cap-no">03</p>
+          <h3>离线缓存</h3>
+          <p>已经拉取到本地的 Release 会保留下来，断网时仍可回看。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="how" tabindex="-1" aria-labelledby="how-title">
+      <div class="section-hd">
+        <div>
+          <p class="eyebrow">WORKFLOW</p>
+          <h2 id="how-title">工作方式</h2>
+        </div>
+      </div>
+      <div class="arch-layout">
+        <figure class="arch">
+          <div class="arch-scroll" role="img" aria-label="Stags Tracker 订阅、更新检测与提醒流程示意" tabindex="0">
+            <svg class="land-flow" viewBox="0 0 1160 652" aria-hidden="true" focusable="false">
+              <rect class="node" x="40" y="226" width="300" height="200"></rect>
+              <text class="ttl" x="190" y="312" text-anchor="middle">添加订阅</text>
+              <text class="desc" x="190" y="352" text-anchor="middle">按仓库全名或关键词</text>
+              <path class="arrow" d="M350 326 H410 M400 318 L410 326 L400 334"></path>
+              <rect class="node core" x="430" y="226" width="300" height="200"></rect>
+              <text class="ttl" x="580" y="312" text-anchor="middle">检查更新</text>
+              <text class="desc" x="580" y="352" text-anchor="middle">每 15 分钟自动检测</text>
+              <path class="arrow" d="M740 326 H800 M790 318 L800 326 L790 334"></path>
+              <rect class="node" x="820" y="226" width="300" height="200"></rect>
+              <text class="ttl" x="970" y="312" text-anchor="middle">桌面提醒</text>
+              <text class="desc" x="970" y="352" text-anchor="middle">未读徽标与应用内提示</text>
+            </svg>
+          </div>
+          <figcaption class="mono">流程示意 · 非产品截图</figcaption>
+        </figure>
+        <ol class="arch-steps">
+          <li><span class="arch-no">01</span><span>按仓库全名或关键词添加订阅。</span></li>
+          <li><span class="arch-no">02</span><span>每 15 分钟自动检查 Release、Issue 与 Pull Request 的变化。</span></li>
+          <li><span class="arch-no">03</span><span>侧边栏未读徽标与应用内提示标出更新。</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap section" id="fit" tabindex="-1" aria-labelledby="fit-title">
+      <div class="section-hd">
+        <div>
+          <p class="eyebrow">FIT</p>
+          <h2 id="fit-title">适用人群</h2>
+        </div>
+      </div>
+      <div class="fit-pair">
+        <div class="fit-col fit-col--for">
+          <p class="eyebrow">适合</p>
+          <ul>
+            <li>关注 GitHub 仓库动态，希望把分散的更新集中查看的开发者</li>
+            <li>希望在 macOS 本机及时看到更新提示的用户</li>
+            <li>需要在离线时回看已拉取 Release 的用户</li>
+          </ul>
+        </div>
+        <div class="fit-col fit-col--not">
+          <p class="eyebrow">不适用</p>
+          <ul>
+            <li>需要非 macOS 原生客户端的用户（当前仅提供 macOS 版）</li>
+            <li>需要与 IDEA 插件版 Stags 数据互通的用户（目前暂不互通）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="sources" tabindex="-1" aria-labelledby="sources-title">
+      <div class="section-hd">
+        <div>
+          <p class="eyebrow">SOURCES</p>
+          <h2 id="sources-title">关于与来源</h2>
+        </div>
+      </div>
+      <div class="trust-source">
+        <div class="trust-source-hd">
+          <p class="trust-source-eyebrow">来源与核验</p>
+        </div>
+        <dl class="trust-source-dl">
+          <div><dt>产品</dt><dd>Stags Tracker — GitHub 订阅追踪（macOS）</dd></div>
+          <div><dt>当前版本</dt><dd>v1.0.1 · 完全免费</dd></div>
+          <div><dt>系统要求</dt><dd>macOS 10.15+，Intel / Apple Silicon（Rosetta 2 转译），需访问 github.com 与 api.github.com</dd></div>
+          <div><dt>数据读取</dt><dd>github.com 与 api.github.com</dd></div>
+          <div><dt>内容性质</dt><dd>原创中文说明，无采集与机翻</dd></div>
+          <div><dt>安装包</dt><dd>/downloads/Stags-Tracker-macOS.zip</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section" id="next" tabindex="-1" aria-labelledby="next-title">
+      <div class="section-hd">
+        <div>
+          <p class="eyebrow">NEXT</p>
+          <h2 id="next-title">下一步</h2>
+        </div>
+      </div>
+      <div class="proj-cta">
+        <div class="proj-cta-row">
+          <a class="btn btn--solid" href="/downloads/Stags-Tracker-macOS.zip" download="Stags-Tracker-macOS.zip">下载 macOS 版 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="#sources">关于与来源 <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="proj-cta-note">v1.0.1 · 完全免费 · macOS 10.15+</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-btm">
+        <span>© 2026 STAGS NextStack</span>
+        <span>保留所有权利</span>
+        <a href="#top">回到顶部</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
